@@ -766,6 +766,110 @@
     .num-unit { font-weight: 600; color: var(--muted); font-size: 14px; }
     .num-parsed { font-size: 12.5px; color: var(--primary-dark); font-family: var(--mono); }
 
+    .part-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #eef2ff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      margin: 6px 0 2px;
+    }
+    .part-divider.part-tl {
+      background: #fff1f2;
+      border-color: #c42736;
+      color: #c42736;
+      margin-top: 14px;
+    }
+    .nav-item.nav-tl { font-size: 11px; letter-spacing: -0.02em; border-style: dashed; }
+
+    .essay-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .essay-subbox {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .essay-subhead {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .essay-part-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-top: 7px;
+    }
+    .essay-part-row.ep-ok { border-color: var(--good); background: var(--good-bg); }
+    .essay-part-row.ep-bad { border-color: var(--bad); background: var(--bad-bg); }
+    .essay-part-label { font-size: 13.5px; font-weight: 650; flex: 1 1 210px; }
+    .essay-part-input {
+      width: 155px;
+      padding: 6px 10px;
+      border: 1.5px solid #cbd0e0;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .essay-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1.5px solid #cbd0e0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+    .rubric-box {
+      background: #eef2ff;
+      border: 1px solid var(--primary);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      margin-top: 7px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .rubric-item.checked { border-color: var(--good); background: var(--good-bg); }
+    .rubric-item input { margin-top: 3px; accent-color: var(--good); transform: scale(1.18); flex: 0 0 auto; }
+
     /* Footer & Explanation */
     .q-footer {
       display: flex;
@@ -1003,6 +1107,7 @@
   </div>
 </div>
 
+<script src="ck-exams-data.js"></script>
 <script>
 /* =========================================================================
    1. MATH & NORMAL APPROXIMATION UTILITIES
@@ -1793,447 +1898,7 @@ const EXAMS = {
     ]
   },
 
-  ck1: {
-    id: "ck1",
-    group: "Cuối kỳ (Tuần 1–15)",
-    title: "Đề luyện Cuối kỳ 01 — Tổng hợp toàn học phần (CLO1–CLO4)",
-    shortTitle: "Đề CK-01",
-    subtitle: "Đúng trọng số thi Cuối kỳ theo Đề cương MAT1052: 90 phút · 12 câu · CLO1 20% · CLO2 20% · CLO3 40% · CLO4 20%.",
-    durationMin: 90,
-    scope: "Tuần 1–15",
-    clos: {
-      CLO1: { label: "CLO1 · Khám phá & Hồi quy mô tả (20%)", weight: 2.0, minutes: 16 },
-      CLO2: { label: "CLO2 · Bayes & CLT (20%)", weight: 2.0, minutes: 18 },
-      CLO3: { label: "CLO3 · KTC, Bootstrap & Kiểm định giả thuyết (40%)", weight: 4.0, minutes: 36 },
-      CLO4: { label: "CLO4 · Nhân quả, Lấy mẫu, Hồi quy bội & ML (20%)", weight: 2.0, minutes: 20 }
-    },
-    questions: [
-      {
-        id: "CK1-01", clo: "CLO1", week: "Tuần 01–03", pts: 1.0, minutes: 8, type: "tf4",
-        prompt: `<p>So sánh điểm thi của <strong>150 sinh viên lớp Offline</strong> và <strong>50 sinh viên lớp Online</strong> bằng biểu đồ histogram chồng nhau dùng tần số đếm (<code>count</code>). Ở khoảng điểm <code>[10, 15)</code>, lớp Offline có <code>30</code> sinh viên còn lớp Online có <code>15</code> sinh viên.</p>
-                 <p>Đánh giá 4 phát biểu sau:</p>`,
-        statements: [
-          {
-            text: "a) Trên biểu đồ tần số (count), cột [10, 15) của Offline cao gấp đôi Online nên tỷ lệ sinh viên Offline đạt khoảng điểm này cũng gấp đôi lớp Online.",
-            ans: false,
-            why: "Tỷ lệ ở lớp Offline là 30/150 = 20%, nhỏ hơn tỷ lệ ở lớp Online 15/50 = 30%! Sai lệch xảy ra do hai cỡ mẫu chênh 3 lần."
-          },
-          {
-            text: "b) Chuyển trục tung sang mật độ (density) để tổng diện tích mỗi nhóm bằng 1 giúp so sánh công bằng hai phân phối có cỡ mẫu chênh lệch (150 vs 50).",
-            ans: true,
-            why: "Chuẩn hóa diện tích loại bỏ ảnh hưởng của sự chênh lệch cỡ mẫu."
-          },
-          {
-            text: "c) Biến <code>hinh_thuc_hoc</code> (Offline/Online) là biến phân loại định danh, không có ý nghĩa khi tính giá trị trung bình mẫu.",
-            ans: true,
-            why: "Biến định danh không có phép toán số học trên nhãn."
-          },
-          {
-            text: "d) Trong <code>plotnine</code>, viết <code>aes(x='diem', alpha=0.5)</code> là cú pháp đúng để làm mờ cố định toàn bộ cột xuống 50%.",
-            ans: false,
-            why: "Hằng số thẩm mỹ (setting) như alpha=0.5 phải đặt bên ngoài aes(), trong geom_histogram(..., alpha=0.5)."
-          }
-        ],
-        steps: `Tổng hợp: <strong>Sai – Đúng – Đúng – Sai</strong>.<br>Không bao giờ đọc trực tiếp histogram tần số (count) để so sánh tỷ trọng giữa hai nhóm có tổng mẫu khác nhau (150 vs 50).`,
-        trap: "Nhìn chiều cao cột count (30 vs 15) rồi kết luận tỷ lệ nhóm 1 gấp đôi nhóm 2.",
-        source: "Tuần 01–03 · Slide Tuần 01 & 03 · Problem Set 01, 03"
-      },
-      {
-        id: "CK1-02", clo: "CLO1", week: "Tuần 04", pts: 1.0, minutes: 8, type: "num", unit: "lỗi", tol: 0.01, ans: 21.6,
-        prompt: `<p>Khảo sát <code>n = 40</code> sinh viên lập trình: số giờ tự học <code>x</code> có <code>x̄ = 80 giờ, sₓ = 10</code>; số lỗi biên dịch <code>y</code> có <code>ȳ = 24 lỗi, sᵧ = 6</code>; hệ số tương quan <code>r = −0.8</code>.</p>
-                 <p>Viết đường hồi quy tuyến tính OLS dự báo <code>y</code> theo <code>x</code> và tính số lỗi dự báo tại <strong>x = 85 giờ</strong>.</p>`,
-        steps: `• Hệ số góc: b₁ = r·${frac("sᵧ","sₓ")} = −0.8 × ${frac(6,10)} = <strong>−0.48</strong>.<br>
-                • Hệ số chặn: b₀ = ȳ − b₁x̄ = 24 − (−0.48)×80 = 24 + 38.4 = <strong>62.4</strong>.<br>
-                • Dự báo tại x = 85: ŷ(85) = 62.4 − 0.48 × 85 = 62.4 − 40.8 = <strong>21.6</strong> lỗi.`,
-        trap: "Đảo ngược tỷ số sₓ/sᵧ thành sᵧ/sₓ sai chiều hoặc quên dấu âm của r = −0.8.",
-        source: "Tuần 04 · Slide Tuần 04 (OLS qua x̄, ȳ, sₓ, sᵧ, r) · Problem Set 04 · STAT20 Ch.11"
-      },
-      {
-        id: "CK1-03", clo: "CLO2", week: "Tuần 05", pts: 1.0, minutes: 9, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.6129,
-        viz: () => SVG_DIAGRAMS.bayes_tree("0.60", "0.40", "0.05", "0.10", "Máy M", "Máy N", "Lỗi"),
-        prompt: `<p>Nhà máy có hai dây chuyền: dây chuyền <strong>M</strong> sản xuất <code>60%</code> sản lượng với tỷ lệ phế phẩm <code>5%</code>; dây chuyền <strong>N</strong> sản xuất <code>40%</code> sản lượng với tỷ lệ phế phẩm <code>10%</code>.</p>
-                 <p>Lấy ngẫu nhiên 1 sản phẩm kiểm tra và thấy nó <strong>ĐẠT CHUẨN (không lỗi)</strong>. Tính xác suất <strong>P(M | Không lỗi)</strong> (nhập <code>19/31</code> hoặc <code>0.6129</code>).</p>`,
-        steps: `• Chú ý dữ kiện là <strong>KHÔNG LỖI</strong>:<br>
-                – P(M ∩ Không lỗi) = 0.60 × (1 − 0.05) = 0.60 × 0.95 = <strong>0.57</strong>.<br>
-                – P(N ∩ Không lỗi) = 0.40 × (1 − 0.10) = 0.40 × 0.90 = <strong>0.36</strong>.<br>
-                – P(Không lỗi) = 0.57 + 0.36 = <strong>0.93</strong>.<br>
-                • Bayes: P(M | Không lỗi) = ${frac(0.57, 0.93)} = ${frac(19, 31)} ≈ <strong>0.6129</strong>.`,
-        trap: "Đọc lướt rồi tính nhầm thành P(M | Lỗi) = 0.03/0.07 ≈ 0.4286!",
-        source: "Tuần 05 · Slide Tuần 05 (Xác suất hậu nghiệm Bayes) · Problem Set 05 · STAT20 Ch.15"
-      },
-      {
-        id: "CK1-04", clo: "CLO2", week: "Tuần 07", pts: 1.0, minutes: 9, type: "mcq",
-        viz: () => SVG_DIAGRAMS.normal_tail("432 kg", "450 kg (Z=1.0)", 1.0, "450 kg (Z=+1)", "CLT cho tổng khối lượng S₃₆ ~ N(432, 18²)"),
-        prompt: `<p>Khối lượng mỗi kiện hàng là biến ngẫu nhiên độc lập cùng phân phối với <code>μ = 12 kg</code> và <code>σ = 3 kg</code>. Một xe chở <code>n = 36</code> kiện, tổng khối lượng là <strong>S₃₆ = ∑Xᵢ</strong>. Biết <code>Φ(1.0) ≈ 0.8413</code>.</p>
-                 <p>Độ lệch chuẩn <code>SD(S₃₆)</code> và xác suất xe vượt tải <code>P(S₃₆ &gt; 450 kg)</code> lần lượt là bao nhiêu?</p>`,
-        options: [
-          "SD(S₃₆) = 108 kg và xác suất khoảng 0.4338.",
-          "SD(S₃₆) = 18 kg và xác suất khoảng 0.1587 (chuẩn hóa Z = (450−432)/18 = 1.0).",
-          "SD(S₃₆) = 0.5 kg và xác suất gần bằng 0.",
-          "SD(S₃₆) = 18 kg và xác suất khoảng 0.8413."
-        ],
-        ans: 1,
-        steps: `• E(S₃₆) = 36 × 12 = <strong>432 kg</strong>.<br>
-                • Var(S₃₆) = 36 × 3² = 324 ⇒ SD(S₃₆) = ${mSqrt(36)} · σ = 6 × 3 = <strong>18 kg</strong>.<br>
-                • Theo CLT, Z = ${frac("450 − 432", 18)} = +1.0 ⇒ P(S₃₆ &gt; 450) ≈ 1 − Φ(1.0) = 1 − 0.8413 = <strong>0.1587</strong>.`,
-        trap: `Nhân nhầm độ lệch chuẩn 36 × 3 = 108 (phương sai mới cộng tuyến tính, SD nhân ${mSqrt("n")}) hoặc chia ${frac(3, mSqrt(36))} = 0.5 (đó là của trung bình, không phải của tổng).`,
-        source: "Tuần 07 · Slide Tuần 07 (CLT cho tổng & trung bình mẫu) · Problem Set 07 · STAT20 Ch.19–20"
-      },
-      {
-        id: "CK1-05", clo: "CLO3", week: "Tuần 09", pts: 0.8, minutes: 7, type: "num", unit: "người (số nguyên)", tol: 0.1, ans: 601,
-        prompt: `<p>Nhóm nghiên cứu cần lập khoảng tin cậy <strong>95%</strong> (<code>z₀.₀₂₅ = 1.96</code>) để ước lượng tỷ lệ người dùng ủng hộ tính năng mới với sai số biên tối đa không quá <strong>E = 0.04</strong> (±4%).</p>
-                 <p>Do chưa có khảo sát sơ bộ nên áp dụng cận bảo thủ <code>p₀ = 0.5</code>. Cỡ mẫu <strong>n nhỏ nhất</strong> cần thu thập là bao nhiêu?</p>`,
-        steps: `• Công thức xác định cỡ mẫu cho tỷ lệ:<br>
-                n ≥ ${frac("z² · p₀(1 − p₀)", "E²")} = ${frac("1.96² × 0.5 × 0.5", "0.04²")} = ${frac(0.9604, 0.0016)} = <strong>600.25</strong>.<br>
-                • Luôn làm tròn <strong>lên</strong> số nguyên tiếp theo để đảm bảo E ≤ 0.04 ⇒ <strong>n = 601</strong>.`,
-        trap: "Làm tròn xuống thành 600 (khi đó sai số biên đạt 1.96·0.5/√600 ≈ 0.04001 > 0.04!).",
-        source: "Tuần 09 · Slide Tuần 09 (Khoảng tin cậy tỷ lệ & tính cỡ mẫu tối thiểu) · Problem Set 09"
-      },
-      {
-        id: "CK1-06", clo: "CLO3", week: "Tuần 09–10", pts: 0.8, minutes: 7, type: "tf4",
-        prompt: `<p>Đo tuổi thọ một mẫu ngẫu nhiên <strong>n = 25</strong> viên pin từ tổng thể xấp xỉ chuẩn chưa biết phương sai, hoặc áp dụng <strong>bootstrap B = 10 000</strong> lần.</p>
-                 <p>Đánh giá 4 khẳng định sau:</p>`,
-        statements: [
-          {
-            text: "a) Khi lập khoảng tin cậy cho trung bình μ bằng phân phối t-Student ở <code>n = 25</code>, ta dùng bậc tự do <code>df = n − 1 = 24</code>.",
-            ans: true,
-            why: "Một mẫu ước lượng μ thay σ bằng s mất 1 bậc tự do ⇒ df = n − 1 = 24."
-          },
-          {
-            text: "b) Nếu 25 viên pin ban đầu chỉ lấy từ duy nhất một lô hàng tốt (thiên lệch chọn mẫu), việc tăng số lần bootstrap lên B = 10 000 sẽ sửa sạch sai số chọn mẫu đó.",
-            ans: false,
-            why: "Bootstrap chỉ ước lượng sai số chuẩn dựa trên mẫu đang có; rác vào thì rác ra, nó không sửa được selection bias."
-          },
-          {
-            text: "c) Khoảng tin cậy 95% cho tuổi thọ trung bình μ thu được là (480, 520) giờ có nghĩa là có 95% số viên pin trong tổng thể có tuổi thọ từ 480 đến 520 giờ.",
-            ans: false,
-            why: "Khoảng tin cậy 95% là cho <em>trung bình tổng thể μ</em> theo nghĩa tần suất lặp lại lấy mẫu, không phải khoảng phủ 95% cá thể."
-          },
-          {
-            text: "d) Với cùng độ tin cậy và độ lệch chuẩn biết trước, muốn giảm một nửa bề rộng sai số biên ME thì cần tăng cỡ mẫu n lên gấp 4 lần.",
-            ans: true,
-            why: "Do ME tỷ lệ nghịch với √n nên muốn ME/2 cần √(4n) = 2√n."
-          }
-        ],
-        steps: `Tổng hợp: <strong>Đúng – Sai – Sai – Đúng</strong>.<br>Nhớ rõ hai ranh giới quan trọng: (1) Bootstrap không cứu được mẫu bị thiên lệch chọn lựa; (2) KTC dành cho tham số tổng thể μ, không phải cho từng viên pin riêng lẻ.`,
-        trap: "Tin rằng tăng B bootstrap làm tăng thông tin mẫu gốc, hoặc đọc KTC như khoảng chứa 95% phần tử dữ liệu.",
-        source: "Tuần 09–10 · Slide Tuần 09 & 10 (t-CI, diễn giải đúng KTC & giới hạn Bootstrap) · Problem Set 09–10"
-      },
-      {
-        id: "CK1-07", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 2.0,
-        viz: () => SVG_DIAGRAMS.normal_tail("p₀ = 0.60", "p̂ = 0.68 (Z=2.0)", 2.0, "Z = +2.0", "Phân phối rỗng dưới H₀: p = 0.60"),
-        prompt: `<p>Kiểm định giả thuyết một phía cho tỷ lệ tổng thể: H₀: p = 0.60 đối đầu H<sub>A</sub>: p &gt; 0.60.</p>
-                 <p>Một mẫu ngẫu nhiên cỡ <code>n = 150</code> ghi nhận <code>x = 102</code> trường hợp thành công. Tính thống kê kiểm định <strong>Z</strong>.</p>`,
-        steps: `• Tỷ lệ mẫu: p̂ = ${frac(102, 150)} = <strong>0.68</strong>.<br>
-                • Vì là kiểm định giả thuyết (chứ không phải lập KTC), sai số chuẩn tính dưới <strong>H₀ (p₀ = 0.60)</strong>:<br>
-                SE₀ = ${mSqrt(frac("0.60 × 0.40", 150))} = ${mSqrt(frac(0.24, 150))} = ${mSqrt("0.0016")} = <strong>0.04</strong>.<br>
-                • Thống kê Z = ${frac("0.68 − 0.60", 0.04)} = ${frac(0.08, 0.04)} = <strong>2.0</strong>.`,
-        trap: `Lấy p̂ = 0.68 thay vào công thức sai số chuẩn ${mSqrt(frac("0.68 × 0.32", 150))} ≈ 0.0381 — cách đó chỉ dùng khi tính KTC không giả định H₀.`,
-        source: "Tuần 10 · Slide Tuần 10 (Kiểm định một tỷ lệ & SE dưới H₀) · Problem Set 10"
-      },
-      {
-        id: "CK1-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 2.4,
-        prompt: `<p>Thử nghiệm đo chỉ số trước và sau phác đồ trên cùng <strong>n = 9</strong> bệnh nhân (kiểm định <em>t</em> ghép cặp). Hiệu số dᵢ = Sauᵢ − Trướcᵢ có trung bình d̄ = 2.4 và độ lệch chuẩn mẫu hiệu chỉnh (<code>ddof=1</code>) s<sub>D</sub> = 3.0.</p>
-                 <p>Tính thống kê kiểm định <strong>T</strong> cho cặp giả thuyết H₀: μ<sub>D</sub> = 0 vs H<sub>A</sub>: μ<sub>D</sub> ≠ 0.</p>`,
-        steps: `• Quy về kiểm định t một mẫu trên dãy 9 hiệu số dᵢ (df = n − 1 = 8):<br>
-                • SE(d̄) = ${frac("s<sub>D</sub>", mSqrt("n"))} = ${frac(3.0, mSqrt(9))} = ${frac(3.0, 3)} = <strong>1.0</strong>.<br>
-                • T = ${frac("d̄ − 0", "SE(d̄)")} = ${frac(2.4, 1.0)} = <strong>2.4</strong>.`,
-        trap: `Xử lý nhầm thành 2 mẫu độc lập n₁ = n₂ = 9 (chia cho ${mSqrt(`${frac("3²", 9)} + ${frac("3²", 9)}`)}), hoặc quên chia s<sub>D</sub> cho ${mSqrt("n")} = 3.`,
-        source: "Tuần 11 · Slide Tuần 11 (Paired t-test vs Two-sample t-test) · Problem Set 11 · STAT20 Ch.24–25"
-      },
-      {
-        id: "CK1-09", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 7, type: "mcq",
-        viz: () => SVG_DIAGRAMS.chi2_tail(12.6, 9.488, 4),
-        prompt: `<p>Kiểm định tính độc lập χ² trên một bảng liên hợp <strong>3 hàng × 3 cột</strong> (mọi ô có tần số kỳ vọng E<sub>ij</sub> ≥ 5) thu được χ²<sub>qs</sub> = 12.6. Giá trị tới hạn ở α = 0.05 là χ²<sub>0.05; 4</sub> = 9.488. Ngoài ra, phân tích lực kiểm định cho biết xác suất lỗi loại II là β = 0.18.</p>
-                 <p>Kết luận nào dưới đây <strong>ĐÚNG ĐẦY ĐỦ</strong>?</p>`,
-        options: [
-          "Bậc tự do df = 3×3 = 9; vì 12.6 &gt; 9.488 nên chấp nhận H₀ và lực kiểm định bằng 0.18.",
-          "Bậc tự do df = (3−1)(3−1) = 4; vì 12.6 &gt; 9.488 nên bác bỏ H₀ (hai biến phụ thuộc) ở mức α = 0.05; lực kiểm định Power = 1 − β = 0.82.",
-          "Điều kiện kiểm định χ² là mọi tần số quan sát Oᵢⱼ ≥ 5; Power = 1 − α = 0.95.",
-          "Không thể bác bỏ H₀ vì 12.6 chưa vượt quá 3×9.488."
-        ],
-        ans: 1,
-        steps: `• Bậc tự do bảng r × c: df = (3 − 1)(3 − 1) = <strong>4</strong>.<br>
-                • Thống kê χ²<sub>qs</sub> = 12.6 &gt; χ²<sub>0.05; 4</sub> = 9.488 (tức p-value &lt; 0.05) ⇒ <strong>bác bỏ H₀</strong>.<br>
-                • Lực kiểm định (Power = xác suất bác bỏ đúng H₀ khi H<sub>A</sub> thật sự đúng) = 1 − β = 1 − 0.18 = <strong>0.82</strong>.<br>
-                • Lưu ý: điều kiện ≥ 5 kiểm tra trên tần số <em>kỳ vọng</em> E<sub>ij</sub>, không phải O<sub>ij</sub>.`,
-        trap: "Nhầm Power = 1 − α (thực tế là 1 − β), nhầm điều kiện E ≥ 5 thành O ≥ 5, hoặc tính df = r·c − 1.",
-        source: "Tuần 11 · Slide Tuần 11 (Chi-bình phương độc lập & Lực kiểm định) · Problem Set 11 · STAT20 Ch.25–26"
-      },
-      {
-        id: "CK1-10", clo: "CLO4", week: "Tuần 12", pts: 0.7, minutes: 6, type: "num", unit: "điểm", tol: 0.01, ans: 7.2,
-        prompt: `<p>Đánh giá tác động nhân quả ATE của một khóa học (giả định đủ điều kiện phân tầng chuẩn hóa) với biến nền duy nhất chia học viên thành 2 tầng:</p>
-                 <table class="data-table">
-                   <tr><th class="left">Tầng nền tảng</th><th>Tỷ trọng trong tổng thể</th><th>Hiệu ứng điều trị trong tầng (Δ)</th></tr>
-                   <tr><td class="left"><strong>Nền Cao</strong></td><td>40%</td><td>+6.0 điểm</td></tr>
-                   <tr><td class="left"><strong>Nền Thấp</strong></td><td>60%</td><td>+8.0 điểm</td></tr>
-                 </table>
-                 <p>Tính hiệu ứng điều trị trung bình chuẩn hóa <strong>ATE</strong> trên toàn bộ tổng thể.</p>`,
-        steps: `• Công thức chuẩn hóa (Standardization / Stratification) gộp theo trọng số tổng thể P(S = s):<br>
-                ATE = P(Cao)·Δ_Cao + P(Thấp)·Δ_Thấp = 0.40 × 6.0 + 0.60 × 8.0 = 2.4 + 4.8 = <strong>7.2 điểm</strong>.`,
-        trap: "Lấy trung bình cộng đơn thuần (6 + 8)/2 = 7.0 mà quên trọng số cơ cấu 40% vs 60% của tổng thể.",
-        source: "Tuần 12 · Slide Tuần 12 (Suy luận nhân quả, chuẩn hóa theo tầng) · Problem Set 12"
-      },
-      {
-        id: "CK1-11", clo: "CLO4", week: "Tuần 13–14", pts: 0.7, minutes: 7, type: "tf4",
-        prompt: `<p>Đánh giá 4 phát biểu tổng hợp về lấy mẫu, nghiên cứu quan sát và hồi quy bội (Tuần 13–14):</p>`,
-        statements: [
-          {
-            text: "a) Chọn mẫu cụm (cluster sampling) bằng cách bốc ngẫu nhiên 8 lớp từ 40 lớp rồi khảo sát tất cả sinh viên trong 8 lớp đó thường có sai số chuẩn lớn hơn chọn mẫu ngẫu nhiên đơn (SRS) cùng cỡ mẫu, do sinh viên cùng lớp có tương quan nội cụm.",
-            ans: true,
-            why: "Các phần tử cùng cụm giống nhau hơn giữa các cụm nên lượng thông tin độc lập giảm so với SRS."
-          },
-          {
-            text: "b) Trong nghiên cứu bệnh-chứng (case-control), tỷ số số chênh (Odds Ratio, OR) ước lượng hợp lý mối liên hệ, nhưng tỷ lệ bệnh thô trong mẫu không phản ánh nguy cơ mắc bệnh thật P(Bệnh) của quần thể.",
-            ans: true,
-            why: "Vì nhà nghiên cứu tự ấn định trước số ca Bệnh và số ca Đối chứng trong mẫu."
-          },
-          {
-            text: `c) Một mô hình OLS có <code>n = 25</code> quan sát, <code>p = 3</code> biến giải thích, <code>RSS = 105</code> và <code>TSS = 600</code> sẽ có hệ số xác định hiệu chỉnh <code>R²<sub>hiệu chỉnh</sub> = 0.80</code>.`,
-            ans: true,
-            why: `R²<sub>hiệu chỉnh</sub> = 1 − ${frac(frac(105, "25 − 3 − 1"), frac(600, "25 − 1"))} = 1 − ${frac(frac(105, 21), frac(600, 24))} = 1 − ${frac(5, 25)} = 0.80.`
-          },
-          {
-            text: `d) Khi gọi <code>statsmodels</code> hàm <code>variance_inflation_factor(X.values, i)</code> để đo đa cộng tuyến VIF, ta truyền thẳng ma trận các biến giải thích X mà không cần cột hằng số vẫn luôn thu được đúng công thức ${frac(1, "1 − R<sub>j</sub>²")}.`,
-            ans: false,
-            why: "Hàm VIF của statsmodels yêu cầu ma trận có cột hằng <code>add_constant(X)</code>; nếu thiếu cột hằng, hồi quy phụ đi qua gốc tọa độ làm sai lệch VIF."
-          }
-        ],
-        steps: `Tổng hợp: <strong>Đúng – Đúng – Đúng – Sai</strong>.<br>Đặc biệt lưu ý công thức bậc tự do <code>n − p − 1</code> của R²<sub>hiệu chỉnh</sub> và yêu cầu <code>sm.add_constant(X)</code> khi tính VIF trong Python.`,
-        trap: "Tính <code>R²<sub>hiệu chỉnh</sub></code> dùng sai bậc tự do <code>n − p</code> thay vì <code>n − p − 1</code>, hoặc bỏ quên cột hằng khi kiểm tra VIF.",
-        source: "Tuần 13–14 · Slide Tuần 13 & 14 (Cluster sampling, Case-control, R²_adj & VIF) · Problem Set 13–14"
-      },
-      {
-        id: "CK1-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.8182,
-        prompt: `<p>Đánh giá mô hình phân loại nhị phân trên tập kiểm tra gồm <code>100</code> mẫu, thu được ma trận nhầm lẫn:</p>
-                 <table class="data-table">
-                   <tr><th></th><th>Dự báo Dương (1)</th><th>Dự báo Âm (0)</th></tr>
-                   <tr><th class="left">Thực tế Dương (1)</th><td>TP = 18</td><td>FN = 6</td></tr>
-                   <tr><th class="left">Thực tế Âm (0)</th><td>FP = 2</td><td>TN = 74</td></tr>
-                 </table>
-                 <p>Tính điểm <strong>F1-score</strong> (nhập thập phân như <code>0.8182</code> hoặc phân số <code>9/11</code>).</p>`,
-        steps: `• Precision = ${frac("TP", "TP + FP")} = ${frac(18, "18 + 2")} = ${frac(18, 20)} = <strong>0.90</strong>.<br>
-                • Recall = ${frac("TP", "TP + FN")} = ${frac(18, "18 + 6")} = ${frac(18, 24)} = <strong>0.75</strong>.<br>
-                • F1 = ${frac("2 · Precision · Recall", "Precision + Recall")} = ${frac("2 × 0.90 × 0.75", "0.90 + 0.75")} = ${frac(1.35, 1.65)} = ${frac(9, 11)} ≈ <strong>0.8182</strong>.`,
-        trap: "Lấy trung bình cộng (0.90 + 0.75)/2 = 0.825 thay vì trung bình điều hòa F1, hoặc tráo nhầm FP và FN.",
-        source: "Tuần 15 · Slide Tuần 15 (Ma trận nhầm lẫn, Precision, Recall & F1) · Problem Set 15"
-      }
-    ]
-  },
-
-  ck2: {
-    id: "ck2",
-    group: "Cuối kỳ (Tuần 1–15)",
-    title: "Đề luyện Cuối kỳ 02 — Phép thử hoán vị, Hai tỷ lệ, Tương tác & Logistic",
-    shortTitle: "Đề CK-02",
-    subtitle: "Đề Cuối kỳ số 02 chuẩn cấu trúc MAT1052: 90 phút · 12 câu · CLO1 20% · CLO2 20% · CLO3 40% · CLO4 20%.",
-    durationMin: 90,
-    scope: "Tuần 1–15",
-    clos: {
-      CLO1: { label: "CLO1 · Biến đổi tuyến tính, Crosstab & OLS (20%)", weight: 2.0, minutes: 16 },
-      CLO2: { label: "CLO2 · Nhị thức biến đổi điểm & Quy luật 68-95-99.7 (20%)", weight: 2.0, minutes: 18 },
-      CLO3: { label: "CLO3 · Hoán vị, p-value, Hai tỷ lệ & χ² GOF (40%)", weight: 4.0, minutes: 36 },
-      CLO4: { label: "CLO4 · Bệnh-chứng OR, Tương tác & Logistic (20%)", weight: 2.0, minutes: 20 }
-    },
-    questions: [
-      {
-        id: "CK2-01", clo: "CLO1", week: "Tuần 02", pts: 1.0, minutes: 8, type: "num", unit: "điểm", tol: 0.01, ans: 8.5,
-        prompt: `<p>Điểm thi giữa kỳ thang 100 của lớp có trung bình <code>x̄ = 72</code> và độ lệch chuẩn <code>sₓ = 8</code>. Giảng viên quy đổi về thang 10 và cộng 0.5 điểm chuyên cần theo công thức <strong>y = 0.1·x + 0.5</strong>.</p>
-                 <p>Tính tổng giá trị của trung bình và độ lệch chuẩn mới: <strong>ȳ + sᵧ</strong>.</p>`,
-        steps: `• Phép biến đổi tuyến tính y = a·x + b tác động lên đại lượng định tâm và độ phân tán:<br>
-                – ȳ = 0.1 × 72 + 0.5 = 7.2 + 0.5 = <strong>7.7</strong>.<br>
-                – sᵧ = |0.1| × 8 = <strong>0.8</strong> (cộng hằng số +0.5 không làm thay đổi độ phân tán).<br>
-                • Tổng cần tìm: ȳ + sᵧ = 7.7 + 0.8 = <strong>8.5</strong>.`,
-        trap: "Cộng thêm +0.5 vào cả độ lệch chuẩn sᵧ (làm sai thành 1.3).",
-        source: "Tuần 02 · Slide Tuần 02 (Ảnh hưởng biến đổi tuyến tính lên mean & SD) · Problem Set 02 · STAT20 Ch.3"
-      },
-      {
-        id: "CK2-02", clo: "CLO1", week: "Tuần 03–04", pts: 1.0, minutes: 8, type: "mcq",
-        viz: () => SVG_DIAGRAMS.parallel_lines("Energy_hat = 120 + 2.5·Hours − 18·EcoMode", "EcoMode = 0", "EcoMode = 1", "−18 kWh"),
-        prompt: `<p>Xét mô hình OLS giải thích mức tiêu thụ điện (kWh): <code>Energy_hat = 120 + 2.5·Hours − 18·EcoMode</code> (<code>EcoMode = 1</code> khi bật chế độ tiết kiệm).</p>
-                 <p>Nhận định nào sau đây hoàn toàn <strong>ĐÚNG</strong>?</p>`,
-        options: [
-          "Ở cùng số giờ <code>Hours</code>, bật <code>EcoMode</code> làm giảm dự báo trung bình 18 kWh; nếu bảng chéo dùng <code>crosstab(..., normalize='index')</code> là chuẩn hóa theo hàng; và hệ số tương quan r = 0 không loại trừ quan hệ phi tuyến mạnh như hình parabol.",
-          "Nếu dùng <code>EcoMode = 1</code> thì cứ mỗi giờ dùng điện tăng thêm chỉ làm điện năng tăng thêm 2.5 − 18 = −15.5 kWh.",
-          "Hệ số tương quan r = 0 đồng nghĩa với việc hai biến X và Y chắc chắn độc lập hoàn toàn với nhau.",
-          "<code>pd.crosstab(..., normalize='columns')</code> cho phân phối biên toàn bảng cộng lại bằng 1."
-        ],
-        ans: 0,
-        steps: `• Vì đây là mô hình song song (chưa có số hạng tương tác Hours×EcoMode), bật <code>EcoMode=1</code> dịch đường hồi quy xuống song song một đoạn cố định −18 kWh.<br>
-                • <code>normalize='index'</code> chia theo tổng từng hàng; <code>normalize='columns'</code> chia theo từng cột; chỉ <code>normalize='all'</code> mới chia tổng toàn bảng.<br>
-                • Hệ số tương quan Pearson r chỉ đo mức độ liên hệ <em>tuyến tính</em>.`,
-        trap: "Trừ nhầm hệ số biến giả −18 vào hệ số góc 2.5 khi không có số hạng tương tác, hoặc đánh đồng r = 0 với độc lập thống kê.",
-        source: "Tuần 03–04 · Slide Tuần 02, 03, 04 (Crosstab, r tuyến tính & biến giả song song) · Problem Set 02, 04"
-      },
-      {
-        id: "CK2-03", clo: "CLO2", week: "Tuần 06–07", pts: 1.0, minutes: 9, type: "num", unit: "", tol: 0.001, ans: 0.648,
-        prompt: `<p>Tung độc lập <strong>3 lần</strong> một đồng xu lệch có xác suất ra mặt Ngửa là <code>p = 0.6</code>. Luật chơi: mỗi lần ra Ngửa được <code>+10</code> điểm, mỗi lần ra Sấp bị trừ <code>−5</code> điểm.</p>
-                 <p>Gọi <strong>W</strong> là tổng điểm sau 3 lần tung. Tính xác suất tổng điểm dương: <strong>P(W &gt; 0)</strong>.</p>`,
-        steps: `• Gọi K ~ Binomial(3, 0.6) là số lần ra Ngửa. Tổng điểm W = 10K − 5(3 − K) = <strong>15K − 15</strong>.<br>
-                • W &gt; 0 ⇔ 15K − 15 &gt; 0 ⇔ K &gt; 1 ⇔ <strong>K ∈ {2, 3}</strong>.<br>
-                • P(K = 2) = C(3,2)·0.6²·0.4 = 3 × 0.36 × 0.4 = <strong>0.432</strong>.<br>
-                • P(K = 3) = 0.6³ = <strong>0.216</strong>.<br>
-                • P(W &gt; 0) = 0.432 + 0.216 = <strong>0.648</strong>.`,
-        trap: "Tính kỳ vọng E(W) = 15(1.8) − 15 = +12 rồi trả lời sai biến xác suất, hoặc quên trừ 5 điểm mỗi lần Sấp.",
-        source: "Tuần 06–07 · Slide Tuần 06 & 07 (Nhị thức & hàm của biến ngẫu nhiên) · Problem Set 06–07"
-      },
-      {
-        id: "CK2-04", clo: "CLO2", week: "Tuần 07", pts: 1.0, minutes: 9, type: "tf4",
-        prompt: `<p>Xét 4 phát biểu về phân phối Chuẩn và biến ngẫu nhiên i.i.d. (Tuần 07):</p>`,
-        statements: [
-          {
-            text: "a) Với <code>X ~ N(100, 15²)</code>, theo quy tắc kinh nghiệm 68–95–99.7, khoảng (85, 115) chứa xấp xỉ 68% xác suất.",
-            ans: true,
-            why: "85 = μ − σ và 115 = μ + σ nên [μ−σ, μ+σ] phủ xấp xỉ 68.27%."
-          },
-          {
-            text: "b) Để khởi tạo đúng biến chuẩn <code>N(100, 15²)</code> trong Python <code>scipy.stats</code>, ta viết <code>norm(loc=100, scale=225)</code>.",
-            ans: false,
-            why: "Toán học viết phương sai σ² = 15² = 225, nhưng tham số scale của norm là độ lệch chuẩn σ = 15."
-          },
-          {
-            text: "c) Nếu X₁ và X₂ độc lập có cùng độ lệch chuẩn SD = 4 thì <code>SD(X₁ − X₂) = SD(X₁) − SD(X₂) = 0</code>.",
-            ans: false,
-            why: `Khi hai biến độc lập, phương sai CỘNG dù ở dấu trừ: Var(X₁ − X₂) = 4² + 4² = 32 ⇒ SD(X₁ − X₂) = 4${mSqrt(2)} ≈ 5.657.`
-          },
-          {
-            text: "d) Khi rút mẫu không hoàn lại kích thước n = 15 từ một lô nhỏ chỉ có N = 30 sản phẩm, các biến chỉ thị lỗi từng lượt rút KHÔNG còn là dãy i.i.d.",
-            ans: true,
-            why: "Tỷ lệ rút không hoàn lại lớn (15/30 = 50% tổng thể) khiến các lượt rút phụ thuộc nhau."
-          }
-        ],
-        steps: `Tổng hợp: <strong>Đúng – Sai – Sai – Đúng</strong>.<br>Khắc ghi nguyên tắc Pythago phương sai cho hiệu hai biến độc lập: <code>Var(X₁ − X₂) = Var(X₁) + Var(X₂)</code>.`,
-        trap: "Trừ hai độ lệch chuẩn khi xét hiệu X₁ − X₂ (ra 0 vô lý) hoặc nhầm N(μ, σ²) với <code>scale = σ²</code>.",
-        source: "Tuần 07 · Slide Tuần 07 (Quy tắc 68-95-99.7, Pythago phương sai & SciPy norm) · Problem Set 07"
-      },
-      {
-        id: "CK2-05", clo: "CLO3", week: "Tuần 09", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 6,
-        prompt: `<p>Từ một mẫu ngẫu nhiên <strong>n = 9</strong> phép đo (giả định tổng thể chuẩn, chưa biết σ), ta thu được khoảng tin cậy <code>95%</code> cho trung bình μ là <strong>(215.388, 224.612)</strong>.</p>
-                 <p>Biết giá trị tới hạn t<sub>0.025; 8</sub> = 2.306. Hãy khôi phục ngược lại độ lệch chuẩn mẫu <strong>s</strong>.</p>`,
-        steps: `• Sai số biên ME = ${frac("224.612 − 215.388", 2)} = ${frac(9.224, 2)} = <strong>4.612</strong>.<br>
-                • Ta có ME = t<sub>0.025; 8</sub> · ${frac("s", mSqrt(9))} ⇒ 4.612 = 2.306 · ${frac("s", 3)}.<br>
-                • Suy ra ${frac("s", 3)} = 2 ⇒ s = <strong>6</strong>.`,
-        trap: `Lấy cả bề rộng 9.224 làm ME thay vì chia 2, hoặc quên ${mSqrt("n")} = 3.`,
-        source: "Tuần 09 · Slide Tuần 09 (Giải ngược KTC t-Student) · Problem Set 09"
-      },
-      {
-        id: "CK2-06", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.05,
-        prompt: `<p>Gán ngẫu nhiên <strong>6 thiết bị</strong> thành hai nhóm A và B (mỗi nhóm 3 thiết bị). Kết quả quan sát:</p>
-                 <p>Nhóm A: <code>{7, 8, 9}</code> (x̄<sub>A</sub> = 8) · Nhóm B: <code>{10, 11, 12}</code> (x̄<sub>B</sub> = 11).</p>
-                 <p>Thực hiện <strong>kiểm định hoán vị chính xác một phía</strong> cho H<sub>A</sub>: μ<sub>B</sub> &gt; μ<sub>A</sub> bằng cách xét mọi cách chia 3 thiết bị vào nhóm B trong 6 giá trị trên. Tính chính xác <strong>p-value</strong> (nhập <code>0.05</code> hoặc ${frac(1, 20)}).</p>`,
-        steps: `• Tổng số cách chia 3 thiết bị vào nhóm B từ 6 thiết bị (cũng là số hoán vị phân biệt): C(6, 3) = ${frac("6×5×4","3×2×1")} = <strong>20</strong>.<br>
-                • Hiệu quan sát ban đầu: x̄<sub>B</sub> − x̄<sub>A</sub> = 11 − 8 = +3.<br>
-                • Trong toàn bộ 20 cách chia, chỉ có duy nhất <strong>1</strong> tập hợp {10, 11, 12} cho hiệu ≥ +3.<br>
-                • Do đó p-value chính xác một phía = ${frac(1, 20)} = <strong>0.05</strong>.`,
-        trap: "Nhầm kiểm định hai phía (2/20 = 0.10) khi đề hỏi rõ một phía μ<sub>B</sub> &gt; μ<sub>A</sub>, hoặc dùng công thức t-test xấp xỉ thay cho hoán vị chính xác.",
-        source: "Tuần 10 · Slide Tuần 10 (Kiểm định hoán vị chính xác / Randomization test) · Problem Set 10 · STAT20 Ch.22–23"
-      },
-      {
-        id: "CK2-07", clo: "CLO3", week: "Tuần 10–11", pts: 0.8, minutes: 7, type: "tf4",
-        prompt: `<p>Xác định Đúng / Sai cho 4 quan niệm về p-value và phương pháp tái lấy mẫu (Tuần 10–11):</p>`,
-        statements: [
-          {
-            text: "a) Kết quả p-value = 0.03 nghĩa là xác suất giả thuyết không H₀ đúng chỉ bằng 3%.",
-            ans: false,
-            why: "p-value = P(dữ liệu cực đoan ≥ quan sát | H₀ đúng), KHÔNG phải xác suất có điều kiện P(H₀ đúng | dữ liệu)."
-          },
-          {
-            text: `b) Nếu chạy mô phỏng hoán vị B = 500 lần và thấy 0 lần nào vượt ngưỡng quan sát (${frac(0, 500)}), ta kết luận p-value bằng 0 tuyệt đối.`,
-            ans: false,
-            why: `Không thể kết luận p = 0; chỉ báo cáo p &lt; ${frac(1, 500)} = 0.002 (hoặc dùng ${frac("0 + 1", "500 + 1")}).`
-          },
-          {
-            text: "c) Ta KHÔNG được phép nhìn dữ liệu thấy chiều chênh lệch trước rồi mới đổi kiểm định hai phía thành một phía để giảm p-value đi một nửa.",
-            ans: true,
-            why: "Giả thuyết một phía phải được đặt trước khi xem dữ liệu; đổi sau là gian lận p-hacking."
-          },
-          {
-            text: "d) Phân phối bootstrap đặt tâm quanh ước lượng mẫu (ví dụ p̂ hoặc d̄), còn phân phối hoán vị / ngẫu nhiên hóa mô phỏng thế giới rỗng quanh giá trị giả định H₀ (ví dụ hiệu bằng 0).",
-            ans: true,
-            why: "Đây là điểm khác biệt nền tảng giữa Bootstrap (tạo KTC quanh ước lượng mẫu) và Permutation test (kiểm định dưới H₀)."
-          }
-        ],
-        steps: `Tổng hợp: <strong>Sai – Sai – Đúng – Đúng</strong>.<br>Hiểu đúng định nghĩa p-value và mục đích khác nhau giữa Bootstrap (quanh ước lượng mẫu) vs Kiểm định hoán vị (dưới H₀).`,
-        trap: "Đánh đồng <code>p-value = P(H₀ đúng)</code> hoặc viết <code>p = 0</code> từ số lần chạy mô phỏng hữu hạn.",
-        source: "Tuần 10–11 · Slide Tuần 10 & 11 (Ngộ nhận p-value, Bootstrap vs Permutation) · Problem Set 10–11 · STAT20 Ch.23"
-      },
-      {
-        id: "CK2-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 3.0,
-        viz: () => SVG_DIAGRAMS.normal_tail("pB − pA = 0 (H₀)", "chênh = 0.12 (z=3.0)", 2.8, "z = +3.0", "Kiểm định so sánh hai tỷ lệ với SE gộp"),
-        prompt: `<p>Thử nghiệm A/B độc lập so sánh tỷ lệ chuyển đổi: Giao diện A có ${frac(28, 200)} khách mua; Giao diện B có ${frac(52, 200)} khách mua.</p>
-                 <p>Thực hiện kiểm định so sánh hai tỷ lệ dưới giả thuyết không <code>H₀: p<sub>B</sub> − p<sub>A</sub> = 0</code>. Tính thống kê kiểm định <strong>z</strong> (dùng tỷ lệ gộp).</p>`,
-        steps: `• p̂<sub>A</sub> = ${frac(28, 200)} = 0.14; p̂<sub>B</sub> = ${frac(52, 200)} = 0.26.<br>
-                • Dưới H₀: p<sub>A</sub> = p<sub>B</sub>, ước lượng tỷ lệ gộp chung:<br>
-                p̂<sub>gộp</sub> = ${frac("28 + 52", "200 + 200")} = ${frac(80, 400)} = <strong>0.20</strong>.<br>
-                • SE<sub>gộp</sub> = ${mSqrt(`0.20 × 0.80 × (${frac(1, 200)} + ${frac(1, 200)})`)} = ${mSqrt("0.16 × 0.01")} = ${mSqrt("0.0016")} = <strong>0.04</strong>.<br>
-                • z = ${frac("0.26 − 0.14", 0.04)} = ${frac(0.12, 0.04)} = <strong>3.0</strong>.`,
-        trap: "Dùng SE không gộp (lấy riêng p̂<sub>A</sub> và p̂<sub>B</sub>) khi đang kiểm định H₀: p<sub>B</sub> − p<sub>A</sub> = 0.",
-        source: "Tuần 11 · Slide Tuần 11 (Kiểm định hai tỷ lệ dùng tỷ lệ gộp) · Problem Set 11 · STAT20 Ch.24"
-      },
-      {
-        id: "CK2-09", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 4.55,
-        viz: () => SVG_DIAGRAMS.chi2_tail(4.55, 7.815, 3),
-        prompt: `<p>Kiểm định độ phù hợp <strong>χ² (Goodness-of-Fit)</strong> trên <code>n = 200</code> đơn hàng với phân phối lý thuyết 4 nhóm sản phẩm có tỷ lệ kỳ vọng <code>(0.4, 0.3, 0.2, 0.1)</code>.</p>
-                 <table class="data-table">
-                   <tr><th class="left">Nhóm</th><td>Loại 1</td><td>Loại 2</td><td>Loại 3</td><td>Loại 4</td></tr>
-                   <tr><th class="left">Quan sát (Oᵢ)</th><td>70</td><td>72</td><td>42</td><td>16</td></tr>
-                   <tr><th class="left">Tỷ lệ kỳ vọng</th><td>0.4</td><td>0.3</td><td>0.2</td><td>0.1</td></tr>
-                 </table>
-                 <p>Tính thống kê kiểm định <strong>χ² = ∑ ${frac("(Oᵢ − Eᵢ)²", "Eᵢ")}</strong>.</p>`,
-        steps: `• Tần số kỳ vọng với n = 200: E = (80, 60, 40, 20) (đều ≥ 5, đủ điều kiện, df = 4 − 1 = 3).<br>
-                • Tính từng thành phần:<br>
-                – Loại 1: ${frac("(70 − 80)²", 80)} = ${frac(100, 80)} = 1.25<br>
-                – Loại 2: ${frac("(72 − 60)²", 60)} = ${frac(144, 60)} = 2.40<br>
-                – Loại 3: ${frac("(42 − 40)²", 40)} = ${frac(4, 40)} = 0.10<br>
-                – Loại 4: ${frac("(16 − 20)²", 20)} = ${frac(16, 20)} = 0.80<br>
-                • Tổng: χ² = 1.25 + 2.40 + 0.10 + 0.80 = <strong>4.55</strong> (với χ²<sub>0.05; 3</sub> = 7.815 ⇒ chưa đủ bằng chứng bác bỏ H₀).`,
-        trap: "So sánh tỷ lệ trực tiếp thay vì tần số đếm <code>Oᵢ, Eᵢ</code>, hoặc quên chia cho <code>Eᵢ</code>.",
-        source: "Tuần 11 · Slide Tuần 11 (Chi-bình phương phù hợp GOF) · Problem Set 11 · STAT20 Ch.25"
-      },
-      {
-        id: "CK2-10", clo: "CLO4", week: "Tuần 12–13", pts: 0.7, minutes: 7, type: "mcq",
-        prompt: `<p>Một nghiên cứu bệnh-chứng (<em>case-control</em>) chọn cố định <code>100</code> người mắc bệnh (trong đó 60 người có phơi nhiễm) và <code>100</code> người không bệnh làm nhóm chứng (trong đó 25 người có phơi nhiễm).</p>
-                 <p>Kết quả và diễn giải nào dưới đây là <strong>ĐÚNG</strong>?</p>`,
-        options: [
-          `Tỷ lệ phơi nhiễm ở nhóm bệnh là 60%, nhóm chứng là 25%, nên nguy cơ mắc bệnh của người phơi nhiễm gấp ${frac(60, 25)} = 2.4 lần.`,
-          `Odds Ratio OR = ${frac("60 × 75", "25 × 40")} = 4.5; không được đọc trực tiếp thành Risk Ratio RR khi bệnh không hiếm vì thiết kế bệnh-chứng cố định số ca bệnh/chứng, đồng thời vẫn có thể còn biến nhiễu chưa kiểm soát.`,
-          `OR = ${frac(60, 40)} = 1.5 và đây là thí nghiệm ngẫu nhiên đối chứng (RCT) nên suy ra ngay nhân quả.`,
-          "Vì 60 + 25 = 85 &lt; 100 nên nghiên cứu bị vi phạm điều kiện mẫu."
-        ],
-        ans: 1,
-        steps: `• Bảng 2×2: Bệnh &amp; Phơi nhiễm = 60, Bệnh &amp; Không phơi nhiễm = 40; Chứng &amp; Phơi nhiễm = 25, Chứng &amp; Không phơi nhiễm = 75.<br>
-                • Tỷ số số chênh: OR = ${frac("60 × 75", "25 × 40")} = ${frac(4500, 1000)} = <strong>4.5</strong>.<br>
-                • Do mẫu chọn theo kết cục Bệnh/Chứng nên ta không tính trực tiếp được tỷ lệ mắc bệnh P(Bệnh | Phơi nhiễm) ⇒ không gọi 4.5 là Risk Ratio, và nghiên cứu quan sát vẫn chịu ảnh hưởng từ biến nhiễu.`,
-        trap: `Chia ngang ${frac(60, 25)} thành 2.4 hoặc gọi nhầm Odds Ratio 4.5 là tỷ số nguy cơ RR.`,
-        source: "Tuần 12–13 · Slide Tuần 12 & 13 (Nghiên cứu bệnh-chứng & Odds Ratio) · Problem Set 12–13"
-      },
-      {
-        id: "CK2-11", clo: "CLO4", week: "Tuần 14", pts: 0.7, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 14,
-        viz: "interaction_lines",
-        prompt: `<p>Mô hình hồi quy bội có số hạng tương tác giữa biến liên tục <code>x</code> và biến giả <code>D ∈ {0, 1}</code>:</p>
-                 <p><code>ŷ = 40 + 2·x + 8·D + 0.5·(x·D)</code></p>
-                 <p>Tính chênh lệch giá trị dự báo giữa nhóm <code>D = 1</code> và nhóm <code>D = 0</code> tại mức <strong>x = 12</strong>: <strong>ŷ(12, D=1) − ŷ(12, D=0)</strong>.</p>`,
-        steps: `• Tại D = 0: ŷ(x, 0) = 40 + 2x ⇒ ở x = 12 được 40 + 24 = 64.<br>
-                • Tại D = 1: ŷ(x, 1) = (40 + 8) + (2 + 0.5)x = 48 + 2.5x ⇒ ở x = 12 được 48 + 30 = 78.<br>
-                • Chênh lệch tại x = 12: 78 − 64 = 8 + 0.5 × 12 = <strong>14</strong>.`,
-        trap: "Quên phần tương tác <code>0.5·x·D</code> rồi trả lời hằng số 8 (chỉ đúng nếu không có số hạng tương tác!).",
-        source: "Tuần 14 · Slide Tuần 14 (Hồi quy bội với số hạng tương tác) · Problem Set 14"
-      },
-      {
-        id: "CK2-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 6, type: "num", unit: "(xác suất 0–1)", tol: 0.001, ans: 0.7311,
-        viz: "sigmoid_curve",
-        prompt: `<p>Mô hình hồi quy logistic dự báo xác suất đỗ kỳ thi theo điểm chuyên cần <code>x</code> thu được phương trình log-odds:</p>
-                 <p><code>ln</code>(${frac("p", "1 − p")}) = −3.0 + 0.4·x</p>
-                 <p>Cho <code>e⁻¹ ≈ 0.36788</code>. Tính xác suất dự báo <strong>p̂</strong> tại <strong>x = 10</strong> (làm tròn 4 chữ số thập phân).</p>`,
-        steps: `• Tại x = 10: logit = −3.0 + 0.4 × 10 = <strong>1.0</strong>.<br>
-                • Chuyển từ log-odds sang xác suất bằng hàm sigmoid:<br>
-                p̂ = ${frac(1, "1 + e⁻¹")} = ${frac(1, "1 + 0.36788")} ≈ <strong>0.7311</strong>.<br>
-                • Ghi nhớ ý nghĩa hệ số: khi x tăng thêm 1 đơn vị, <strong>odds</strong> (chứ không phải xác suất p) nhân thêm e<sup>0.4</sup> ≈ 1.4918 lần.`,
-        trap: `Nhầm dấu trừ trong hàm sigmoid thành ${frac(1, "1 + e<sup>+1</sup>")} ≈ 0.2689, hoặc hiểu sai hệ số e<sup>0.4</sup> là nhân trực tiếp xác suất p.`,
-        source: "Tuần 15 · Slide Tuần 15 (Hồi quy Logistic & hàm Sigmoid) · Problem Set 15"
-      }
-    ]
-  }
+  ...(typeof buildCKExams !== "undefined" ? buildCKExams(frac, mSqrt, SVG_DIAGRAMS) : {})
 };
 
 /* =========================================================================
@@ -2253,14 +1918,16 @@ let state = {
 
 function initExamState(examId) {
   const ex = EXAMS[examId];
-  if (!state.exams[examId]) {
+  const isCK = examId === "ck1" || examId === "ck2";
+  if (!state.exams[examId] || (isCK && state.exams[examId].schemaVersion !== 2)) {
     state.exams[examId] = {
       answers: {},
       flags: {},
       checked: {},
       submitted: false,
       remainingSec: ex.durationMin * 60,
-      qTimeSec: {}
+      qTimeSec: {},
+      ...(isCK ? { schemaVersion: 2 } : {})
     };
   }
   return state.exams[examId];
@@ -2317,6 +1984,29 @@ function gradeQuestion(q, ans) {
     const earned = Number((q.pts * (correctCount / q.statements.length)).toFixed(4));
     const status = correctCount === q.statements.length ? "correct" : (correctCount > 0 ? "partial" : "wrong");
     return { status, earned, max: q.pts, correctCount, perStmt };
+  }
+  if (q.type === "essay") {
+    const obj = (ans && typeof ans === "object" && !Array.isArray(ans)) ? ans : {};
+    const nums = obj.nums || {}, rubric = obj.rubric || {}, text = obj.text || "";
+    const numParts = q.numParts || [], rubricItems = q.rubricItems || [];
+    const hasNum = numParts.some(p => parseNumericInput(nums[p.key]) !== null);
+    const hasRub = rubricItems.some(r => rubric[r.key] === true);
+    if (!hasNum && !hasRub && !text.trim()) {
+      return { status: "unanswered", earned: 0, max: q.pts, numResults: [], numOk: 0, rubricCount: 0, rubricTotal: rubricItems.length };
+    }
+    let sum = 0, numOk = 0, rubricCount = 0;
+    const numResults = numParts.map(p => {
+      const val = parseNumericInput(nums[p.key]);
+      const ok = val !== null && Math.abs(val - p.ans) <= p.tol;
+      if (ok) { sum += p.pts; numOk++; }
+      return { key: p.key, ok, val };
+    });
+    rubricItems.forEach(r => {
+      if (rubric[r.key] === true) { sum += r.pts; rubricCount++; }
+    });
+    const earned = Number(sum.toFixed(4));
+    const status = Math.abs(earned - q.pts) < 0.001 ? "correct" : (earned > 0 ? "partial" : "wrong");
+    return { status, earned, max: q.pts, numResults, numOk, rubricCount, rubricTotal: rubricItems.length };
   }
   return { status: "unanswered", earned: 0, max: q.pts };
 }
@@ -2509,6 +2199,58 @@ function answerNum(qId, valStr) {
   renderNavOnly();
 }
 
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function ensureEssayAns(st, qId) {
+  const cur = st.answers[qId];
+  if (!cur || typeof cur !== "object" || Array.isArray(cur)) {
+    st.answers[qId] = { nums: {}, text: "", rubric: {} };
+  }
+  st.answers[qId].nums ||= {};
+  st.answers[qId].rubric ||= {};
+  if (typeof st.answers[qId].text !== "string") st.answers[qId].text = "";
+  return st.answers[qId];
+}
+
+function answerEssayNum(qId, partKey, valStr) {
+  const st = initExamState(state.activeExamId);
+  if (st.submitted) return;
+  const obj = ensureEssayAns(st, qId);
+  obj.nums[partKey] = valStr;
+  state.focusedQId = qId;
+  const parsed = parseNumericInput(valStr);
+  const preview = document.getElementById(`parsed-${qId}-${partKey}`);
+  if (preview) {
+    preview.textContent = parsed !== null ? `= ${Number(parsed.toFixed(6))}` : (valStr.trim() ? "Chưa hợp lệ" : "");
+  }
+  saveState();
+  renderNavOnly();
+}
+
+function answerEssayText(qId, textVal) {
+  const st = initExamState(state.activeExamId);
+  if (st.submitted) return;
+  const obj = ensureEssayAns(st, qId);
+  obj.text = textVal;
+  state.focusedQId = qId;
+  saveState();
+  renderNavOnly();
+}
+
+function toggleEssayRubric(qId, rubKey, checked) {
+  const st = initExamState(state.activeExamId);
+  const obj = ensureEssayAns(st, qId);
+  obj.rubric[rubKey] = !!checked;
+  state.focusedQId = qId;
+  saveState();
+  renderSummary();
+  renderQuestions();
+  renderNavOnly();
+  renderExamSelector();
+}
+
 function toggleFlag(qId) {
   const st = initExamState(state.activeExamId);
   st.flags[qId] = !st.flags[qId];
@@ -2536,13 +2278,15 @@ function submitExam() {
 
 function resetCurrentExam() {
   const ex = EXAMS[state.activeExamId];
+  const isCK = state.activeExamId === "ck1" || state.activeExamId === "ck2";
   state.exams[state.activeExamId] = {
     answers: {},
     flags: {},
     checked: {},
     submitted: false,
     remainingSec: ex.durationMin * 60,
-    qTimeSec: {}
+    qTimeSec: {},
+    ...(isCK ? { schemaVersion: 2 } : {})
   };
   state.filterPost = "all";
   state.singleIdx = 0;
@@ -2616,13 +2360,19 @@ function isAnswered(q, ans) {
   if (q.type === "mcq") return ans !== undefined && ans !== null;
   if (q.type === "num") return parseNumericInput(ans) !== null;
   if (q.type === "tf4") return Array.isArray(ans) && ans.some(v => v === true || v === false);
+  if (q.type === "essay") {
+    if (!ans || typeof ans !== "object" || Array.isArray(ans)) return false;
+    const hasNum = (q.numParts || []).some(p => parseNumericInput(ans.nums?.[p.key]) !== null);
+    const hasRub = (q.rubricItems || []).some(r => ans.rubric?.[r.key] === true);
+    return hasNum || hasRub || (ans.text || "").trim().length > 0;
+  }
   return false;
 }
 
 function renderNavOnly() {
   const ex = EXAMS[state.activeExamId];
   const st = initExamState(state.activeExamId);
-  let answeredCount = 0;
+  let answeredCount = 0, tlCounter = 0;
 
   const gridHtml = ex.questions.map((q, idx) => {
     const ans = st.answers[q.id];
@@ -2631,6 +2381,7 @@ function renderNavOnly() {
 
     const reveal = st.submitted || (state.mode === "practice" && st.checked[q.id]);
     let cls = "nav-item";
+    if (q.part === "TL") cls += " nav-tl";
     if (reveal) {
       const g = gradeQuestion(q, ans);
       if (g.status === "correct") cls += " correct";
@@ -2641,7 +2392,8 @@ function renderNavOnly() {
     }
     if (st.flags[q.id]) cls += " flagged";
     if (state.viewMode === "single" && idx === state.singleIdx) cls += " current";
-    return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.id} (${q.clo} · ${q.minutes} phút)">${idx + 1}</button>`;
+    const navLabel = q.part === "TL" ? `TL${++tlCounter}` : `${idx + 1}`;
+    return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.id} (${q.clo} · ${q.minutes} phút)">${navLabel}</button>`;
   }).join("");
 
   document.getElementById("navGrid").innerHTML = gridHtml;
@@ -2659,6 +2411,12 @@ function renderHero() {
     `<span class="info-pill accent">${k}: ${v.weight.toFixed(1)}đ · ${v.minutes} phút</span>`
   ).join("");
 
+  const tnCount = ex.questions.filter(q => q.part === "TN").length;
+  const tlCount = ex.questions.filter(q => q.part === "TL").length;
+  const formatPill = tlCount > 0
+    ? `📝 ${tnCount} câu TN (5.0đ) + ${tlCount} câu TL (5.0đ)`
+    : `📝 ${ex.questions.length} câu (Trắc nghiệm · Đúng/Sai 4 ý · Tính toán)`;
+
   document.getElementById("examHero").innerHTML = `
     <div class="exam-hero-top">
       <div>
@@ -2671,7 +2429,7 @@ function renderHero() {
     </div>
     <div class="pill-strip">
       <span class="info-pill">📚 Phạm vi: ${ex.scope}</span>
-      <span class="info-pill">📝 ${ex.questions.length} câu (Trắc nghiệm · Đúng/Sai 4 ý · Tính toán)</span>
+      <span class="info-pill">${formatPill}</span>
       <span class="info-pill">⏱️ Tổng quỹ thời gian: ${ex.durationMin} phút</span>
       ${cloChips}
     </div>
@@ -2754,14 +2512,17 @@ function renderQuestionCard(q, idx) {
       statusBadge = `<span class="badge status-good">✓ +${g.earned.toFixed(2)} / ${q.pts.toFixed(2)}đ</span>`;
     } else if (g.status === "partial") {
       cardStatusCls = "is-partial";
-      statusBadge = `<span class="badge status-partial">◐ ${g.correctCount}/4 ý (+${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ)</span>`;
+      const partialTxt = q.type === "essay"
+        ? `◐ +${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ (số ${g.numOk}/${q.numParts.length} · TL ${g.rubricCount}/${g.rubricTotal})`
+        : `◐ ${g.correctCount}/4 ý (+${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ)`;
+      statusBadge = `<span class="badge status-partial">${partialTxt}</span>`;
     } else {
       cardStatusCls = "is-wrong";
       statusBadge = `<span class="badge status-bad">✕ 0 / ${q.pts.toFixed(2)}đ</span>`;
     }
   }
 
-  const typeLabel = q.type === "mcq" ? "Trắc nghiệm" : (q.type === "tf4" ? "Đúng / Sai (4 ý)" : "Tính toán số");
+  const typeLabel = q.type === "mcq" ? "Trắc nghiệm" : (q.type === "tf4" ? "Đúng / Sai (4 ý)" : (q.type === "essay" ? "Tự luận (Số + Trình bày)" : "Tính toán số"));
   const vizHtml = q.viz
     ? `<div class="viz-box">${typeof q.viz === "function" ? q.viz() : SVG_DIAGRAMS[q.viz]()}</div>`
     : "";
@@ -2818,6 +2579,51 @@ function renderQuestionCard(q, idx) {
         <span style="font-size:12px; color:var(--muted); margin-left:auto;">Sai số cho phép ±${q.tol} · Hỗ trợ dấu phẩy (<code>,</code>), chấm (<code>.</code>), phân số (<code>a/b</code>)</span>
       </div>
       ${reveal ? `<div style="margin-top:8px; font-size:13.5px; font-weight:700; color:var(--good);">Đáp án chuẩn: ${q.ans}</div>` : ""}`;
+  } else if (q.type === "essay") {
+    const obj = (ans && typeof ans === "object" && !Array.isArray(ans)) ? ans : { nums: {}, text: "", rubric: {} };
+    const nums = obj.nums || {}, rubric = obj.rubric || {}, text = obj.text || "";
+    const numRows = (q.numParts || []).map((p, pi) => {
+      const rawVal = nums[p.key] == null ? "" : String(nums[p.key]);
+      const parsed = parseNumericInput(rawVal);
+      const nr = reveal && g?.numResults?.[pi];
+      const rowCls = "essay-part-row" + (nr ? (nr.ok ? " ep-ok" : " ep-bad") : "");
+      return `
+        <div class="${rowCls}">
+          <label class="essay-part-label" for="inp-${q.id}-${p.key}">${p.label} <span style="color:var(--muted); font-size:12px;">(+${p.pts.toFixed(2)}đ)</span></label>
+          <input id="inp-${q.id}-${p.key}" class="essay-part-input" type="text" value="${escHtml(rawVal)}" ${st.submitted ? "disabled" : ""} placeholder="Nhập số / a/b" oninput="answerEssayNum('${q.id}', '${p.key}', this.value)" onfocus="setFocusQuestion('${q.id}')" />
+          ${p.unit ? `<span class="num-unit">${p.unit}</span>` : ""}
+          <span class="num-parsed" id="parsed-${q.id}-${p.key}">${parsed !== null ? "= " + Number(parsed.toFixed(6)) : ""}</span>
+          ${reveal ? `<span style="margin-left:auto; font-size:12.5px; font-weight:700; color:${nr?.ok ? "var(--good)" : "var(--bad)"};">${nr?.ok ? "✓ Đúng" : "✕ Đáp án: " + p.ans}</span>` : ""}
+        </div>`;
+    }).join("");
+    const rubricHtml = reveal ? `
+      <div class="rubric-box">
+        <div class="essay-subhead">
+          <span>📋 Tự chấm điểm phần lập luận Tự luận (đối chiếu lời giải bên dưới)</span>
+          <span style="color:var(--primary);">${(q.rubricItems || []).filter(r => rubric[r.key]).reduce((a, r) => a + r.pts, 0).toFixed(2)} / ${(q.rubricItems || []).reduce((a, r) => a + r.pts, 0).toFixed(2)}đ</span>
+        </div>
+        ${(q.rubricItems || []).map(r => {
+          const chk = rubric[r.key] === true;
+          return `<label class="rubric-item ${chk ? "checked" : ""}"><input type="checkbox" ${chk ? "checked" : ""} onchange="toggleEssayRubric('${q.id}', '${r.key}', this.checked)" /><span><strong>+${r.pts.toFixed(2)}đ</strong> · ${r.label || r.text}</span></label>`;
+        }).join("")}
+      </div>` : "";
+    interactiveHtml = `
+      <div class="essay-wrap">
+        <div class="essay-subbox">
+          <div class="essay-subhead">
+            <span>🧮 1) Kết quả trung gian &amp; đáp số (chấm tự động · ${(q.numParts || []).reduce((a, p) => a + p.pts, 0).toFixed(2)}đ)</span>
+            <span style="font-size:12px; color:var(--muted); font-weight:600;">Hỗ trợ dấu phẩy (<code>,</code>), chấm (<code>.</code>), <code>%</code>, phân số (<code>a/b</code>)</span>
+          </div>
+          ${numRows}
+        </div>
+        <div class="essay-subbox">
+          <div class="essay-subhead">
+            <span>✍️ 2) Trình bày lập luận &amp; kết luận (tự chấm theo Rubric sau khi nộp · ${(q.rubricItems || []).reduce((a, r) => a + r.pts, 0).toFixed(2)}đ)</span>
+          </div>
+          <textarea class="essay-textarea" ${st.submitted ? "disabled" : ""} placeholder="Ghi tóm tắt công thức, giả thuyết H₀/Hₐ, điều kiện áp dụng và kết luận thực tế..." oninput="answerEssayText('${q.id}', this.value)" onfocus="setFocusQuestion('${q.id}')">${escHtml(text)}</textarea>
+        </div>
+        ${rubricHtml}
+      </div>`;
   }
 
   const explainHtml = reveal ? `
@@ -2844,10 +2650,10 @@ function renderQuestionCard(q, idx) {
     <article class="q-card ${cardStatusCls}" id="qcard-${q.id}" onclick="setFocusQuestion('${q.id}')">
       <div class="q-header">
         <div class="q-badges">
-          <span class="q-num">Câu ${idx + 1}/${ex.questions.length}</span>
+          <span class="q-num">${q.part === "TL" ? `Tự luận ${ex.questions.slice(0, idx + 1).filter(x => x.part === "TL").length}` : `Câu ${idx + 1}/${ex.questions.length}`}</span>
           <span class="badge clo">${q.clo}</span>
           <span class="badge">${q.week}</span>
-          <span class="badge">${q.pts.toFixed(1)} điểm</span>
+          <span class="badge">${Number(q.pts.toFixed(2))} điểm</span>
           <span class="badge time">⏱️ Đề xuất ${q.minutes} phút</span>
           <span class="badge">${typeLabel}</span>
           ${statusBadge}
@@ -2884,8 +2690,19 @@ function renderQuestions() {
       if (state.filterPost === "missed") return gradeQuestion(q, st.answers[q.id]).status !== "correct";
       return q.clo === state.filterPost;
     });
+    let shownTN = false, shownTL = false;
     container.innerHTML = list.length
-      ? list.map(({ q, idx }) => renderQuestionCard(q, idx)).join("")
+      ? list.map(({ q, idx }) => {
+          let banner = "";
+          if (q.part === "TN" && !shownTN) {
+            shownTN = true;
+            banner = `<div class="part-divider"><span>PHẦN I · TRẮC NGHIỆM (20 câu · 0.25đ/câu)</span><span>5.00 điểm · 40 phút</span></div>`;
+          } else if (q.part === "TL" && !shownTL) {
+            shownTL = true;
+            banner = `<div class="part-divider part-tl"><span>PHẦN II · TỰ LUẬN (4 câu · 1.25đ/câu)</span><span>5.00 điểm · 50 phút</span></div>`;
+          }
+          return banner + renderQuestionCard(q, idx);
+        }).join("")
       : `<div class="card" style="text-align:center; color:var(--muted);">Không có câu hỏi nào thuộc bộ lọc hiện tại — bạn đã làm đúng hết nhóm này!</div>`;
   }
 }

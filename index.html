@@ -1376,6 +1376,107 @@
     }
     .num-parsed { font-size: 12.5px; color: var(--indigo); font-family: var(--mono); font-weight: 700; }
 
+    .part-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--tint);
+      border: 1px solid var(--indigo);
+      color: var(--indigo);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      margin: 6px 0 2px;
+    }
+    .part-divider.part-tl {
+      background: rgba(196, 39, 54, 0.08);
+      border-color: var(--noel-red);
+      color: var(--noel-red);
+      margin-top: 14px;
+    }
+    .nav-item.nav-tl { font-size: 11.5px; letter-spacing: -0.02em; border-style: dashed; }
+
+    .essay-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .essay-subbox {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .essay-subhead {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .essay-part-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      margin-top: 7px;
+    }
+    .essay-part-row.ep-ok { border-color: var(--good); background: var(--good-bg); }
+    .essay-part-row.ep-bad { border-color: var(--bad); background: var(--bad-bg); }
+    .essay-part-label { font-size: 13.5px; font-weight: 650; flex: 1 1 210px; }
+    .essay-part-input {
+      width: 155px;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .essay-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+    .rubric-box {
+      background: var(--tint);
+      border: 1px solid var(--indigo);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      margin-top: 7px;
+      border-radius: 9px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .rubric-item.checked { border-color: var(--good); background: var(--good-bg); }
+    .rubric-item input { margin-top: 3px; accent-color: var(--good); transform: scale(1.18); flex: 0 0 auto; }
+
     .q-footer {
       display: flex;
       align-items: center;
@@ -1799,7 +1900,7 @@
         <span class="section-kicker">🎄 UET.MAT1052 · TỔNG HỢP 15 TUẦN</span>
         <h1>Xác suất<br><em>thống kê.</em></h1>
         <p>
-          Toàn bộ lộ trình 15 tuần học, thí nghiệm trực quan, <strong>4 đề luyện Giữa kỳ & Cuối kỳ (44 câu tự biên soạn có chấm điểm & giải thích)</strong>, ngân hàng hơn 1.000 bài tập, lịch tự học 105 giờ và thư viện tài liệu gốc — gọn trong một trang duy nhất.
+          Toàn bộ lộ trình 15 tuần học, thí nghiệm trực quan, <strong>4 đề luyện Giữa kỳ &amp; Cuối kỳ (68 câu: 2 đề GK 10 câu · 2 đề CK chuẩn 20 TN + 4 TL có chấm điểm &amp; giải thích)</strong>, ngân hàng hơn 1.000 bài tập, lịch tự học 105 giờ và thư viện tài liệu gốc — gọn trong một trang duy nhất.
         </p>
         <div class="hero-cta-row">
           <a class="btn-primary" href="#hoc">📖 Khám phá 15 bài giảng tuần ↓</a>
@@ -1808,7 +1909,7 @@
         </div>
         <div class="hero-metrics">
           <div class="metric-pill"><strong>15</strong><span>Tuần học</span></div>
-          <div class="metric-pill"><strong>4 đề</strong><span>44 câu chấm tự động</span></div>
+          <div class="metric-pill"><strong>4 đề</strong><span>68 câu (CK 20 TN + 4 TL)</span></div>
           <div class="metric-pill"><strong id="metricBankCount">1.257</strong><span>Câu & Bài PDF</span></div>
           <div class="metric-pill"><strong>105h</strong><span>Lộ trình tự học</span></div>
         </div>
@@ -1880,7 +1981,7 @@
       <div>
         <span class="section-kicker">🎯 PHÒNG LUYỆN ĐỀ GIỮA KỲ & CUỐI KỲ</span>
         <h2>Luyện đề bấm giờ, chấm điểm & giải thích từng bước</h2>
-        <p>Đúng trọng số CLO trong Đề cương MAT1052: Giữa kỳ 60 phút (CLO1 50% + CLO2 50%) và Cuối kỳ 90 phút (CLO1 20% + CLO2 20% + CLO3 40% + CLO4 20%).</p>
+        <p>Đúng trọng số CLO trong Đề cương MAT1052: Giữa kỳ 60 phút (CLO1 50% + CLO2 50%) và Cuối kỳ 90 phút chuẩn form <strong>20 Trắc nghiệm (5.0đ) + 4 Tự luận (5.0đ)</strong> (CLO1 20% + CLO2 20% + CLO3 40% + CLO4 20%).</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-secondary" onclick="window.print()">🖨️ In đề hiện tại</button>
@@ -2105,6 +2206,7 @@
 <script src="hoc-lieu.js"></script>
 <script src="study-hub.js"></script>
 <script src="bai-giang-data.js"></script>
+<script src="ck-exams-data.js"></script>
 
 <script>
 /* =========================================================================
@@ -2783,276 +2885,7 @@ const EXAMS = {
     ]
   },
 
-  ck1: {
-    id: "ck1",
-    group: "Cuối kỳ (Tuần 1–15)",
-    title: "Đề luyện Cuối kỳ 01 — Tổng hợp toàn học phần (CLO1–CLO4)",
-    shortTitle: "Đề CK-01",
-    subtitle: "Đúng trọng số thi Cuối kỳ theo Đề cương MAT1052: 90 phút · 12 câu · CLO1 20% · CLO2 20% · CLO3 40% · CLO4 20%.",
-    durationMin: 90,
-    scope: "Tuần 1–15",
-    clos: {
-      CLO1: { label: "CLO1 · Khám phá & Hồi quy mô tả (20%)", weight: 2.0, minutes: 16 },
-      CLO2: { label: "CLO2 · Bayes & CLT (20%)", weight: 2.0, minutes: 18 },
-      CLO3: { label: "CLO3 · KTC, Bootstrap & Kiểm định giả thuyết (40%)", weight: 4.0, minutes: 36 },
-      CLO4: { label: "CLO4 · Nhân quả, Lấy mẫu, Hồi quy bội & ML (20%)", weight: 2.0, minutes: 20 }
-    },
-    questions: [
-      {
-        id: "CK1-01", clo: "CLO1", week: "Tuần 01–03", pts: 1.0, minutes: 8, type: "tf4",
-        prompt: `<p>So sánh điểm của <strong>150 SV Offline</strong> và <strong>50 SV Online</strong> bằng histogram tần số (<code>count</code>). Ở khoảng <code>[10, 15)</code> có <code>30</code> SV Offline và <code>15</code> SV Online.</p>`,
-        statements: [
-          { text: "a) Cột [10, 15) của Offline cao gấp đôi Online nên tỷ lệ SV Offline ở khoảng điểm này cũng gấp đôi Online.", ans: false, why: "Offline = 30/150 = 20% &lt; Online = 15/50 = 30%." },
-          { text: "b) Chuyển trục tung sang mật độ (density) giúp so sánh công bằng hai cỡ mẫu chênh lệch (150 vs 50).", ans: true, why: "Tổng diện tích mỗi nhóm chuẩn hóa về 1." },
-          { text: "c) Biến <code>hinh_thuc_hoc</code> (Offline/Online) là biến định danh, không hợp lý khi tính trung bình.", ans: true, why: "Biến phân loại định danh không có phép tính số học." },
-          { text: "d) Trong <code>plotnine</code>, <code>aes(x='diem', alpha=0.5)</code> đặt đúng độ trong suốt cố định 50%.", ans: false, why: "Hằng số alpha=0.5 đặt ngoài <code>aes()</code>." }
-        ],
-        steps: `Tổng hợp: <strong>Sai – Đúng – Đúng – Sai</strong>.`,
-        trap: "So sánh chiều cao count trực tiếp giữa hai cỡ mẫu chênh nhau 3 lần.",
-        source: "Tuần 01–03 · Slide Tuần 01 & 03 · Problem Set 01, 03"
-      },
-      {
-        id: "CK1-02", clo: "CLO1", week: "Tuần 04", pts: 1.0, minutes: 8, type: "num", unit: "lỗi", tol: 0.01, ans: 21.6,
-        prompt: `<p>Khảo sát <code>n = 40</code> sinh viên: giờ tự học <code>x̄ = 80, sₓ = 10</code>; lỗi biên dịch <code>ȳ = 24, sᵧ = 6</code>; <code>r = −0.8</code>. Tính số lỗi dự báo OLS tại <strong>x = 85 giờ</strong>.</p>`,
-        steps: `• b₁ = −0.8 × ${frac(6, 10)} = −0.48; b₀ = 24 + 0.48 × 80 = 62.4 ⇒ ŷ(85) = 62.4 − 40.8 = <strong>21.6</strong>.`,
-        trap: `Nhầm tỷ số ${frac("s<sub>x</sub>", "s<sub>y</sub>")} hoặc bỏ quên dấu trừ của r.`,
-        source: "Tuần 04 · Slide Tuần 04 · Problem Set 04 · STAT20 Ch.11"
-      },
-      {
-        id: "CK1-03", clo: "CLO2", week: "Tuần 05", pts: 1.0, minutes: 9, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.6129,
-        viz: () => SVG_DIAGRAMS.bayes_tree("0.60", "0.40", "0.05", "0.10", "Máy M", "Máy N", "Lỗi"),
-        prompt: `<p>Dây chuyền <strong>M</strong> chiếm <code>60%</code> sản lượng (lỗi <code>5%</code>), dây chuyền <strong>N</strong> chiếm <code>40%</code> (lỗi <code>10%</code>). Lấy 1 sản phẩm thấy nó <strong>ĐẠT CHUẨN (không lỗi)</strong>. Tính <strong>P(M | Không lỗi)</strong> (<code>19/31</code> hoặc <code>0.6129</code>).</p>`,
-        steps: `• P(Không lỗi) = 0.60×0.95 + 0.40×0.90 = 0.57 + 0.36 = 0.93 ⇒ P(M | Không lỗi) = ${frac(0.57,0.93)} = ${frac(19,31)} ≈ <strong>0.6129</strong>.`,
-        trap: "Đọc nhầm đề thành P(M | Lỗi).",
-        source: "Tuần 05 · Slide Tuần 05 · Problem Set 05 · STAT20 Ch.15"
-      },
-      {
-        id: "CK1-04", clo: "CLO2", week: "Tuần 07", pts: 1.0, minutes: 9, type: "mcq",
-        viz: () => SVG_DIAGRAMS.normal_tail("432 kg", "450 kg (Z=1.0)", 1.0, "450 kg (Z=+1)", "CLT cho tổng khối lượng S₃₆ ~ N(432, 18²)"),
-        prompt: `<p>Mỗi kiện hàng i.i.d. có <code>μ = 12 kg, σ = 3 kg</code>. Xe chở <code>n = 36</code> kiện, tổng <strong>S₃₆ = ∑Xᵢ</strong>. Cho <code>Φ(1.0) ≈ 0.8413</code>. Tính <code>SD(S₃₆)</code> và <code>P(S₃₆ &gt; 450)</code>:</p>`,
-        options: [
-          "SD(S₃₆) = 108 kg và xác suất khoảng 0.4338.",
-          "SD(S₃₆) = 18 kg và xác suất khoảng 0.1587 (Z = (450−432)/18 = 1.0).",
-          "SD(S₃₆) = 0.5 kg và xác suất gần bằng 0.",
-          "SD(S₃₆) = 18 kg và xác suất khoảng 0.8413."
-        ],
-        ans: 1,
-        steps: `• E(S₃₆) = 432 kg; SD(S₃₆) = ${mSqrt(36)}·3 = <strong>18 kg</strong>; Z = +1.0 ⇒ 1 − 0.8413 = <strong>0.1587</strong>.`,
-        trap: `Nhân thẳng 36×3 = 108 thay vì ${mSqrt(36)}×3 = 18.`,
-        source: "Tuần 07 · Slide Tuần 07 · Problem Set 07 · STAT20 Ch.19–20"
-      },
-      {
-        id: "CK1-05", clo: "CLO3", week: "Tuần 09", pts: 0.8, minutes: 7, type: "num", unit: "người", tol: 0.1, ans: 601,
-        prompt: `<p>Lập KTC <strong>95%</strong> (<code>z = 1.96</code>) cho tỷ lệ với sai số biên tối đa <strong>E = 0.04</strong>, chưa có p sơ bộ (<code>p₀ = 0.5</code>). Cỡ mẫu <strong>n nhỏ nhất</strong> là bao nhiêu?</p>`,
-        steps: `• n ≥ ${frac("1.96²×0.25","0.04²")} = 600.25 ⇒ làm tròn lên <strong>601</strong>.`,
-        trap: "Làm tròn xuống thành 600 (không đạt E ≤ 0.04).",
-        source: "Tuần 09 · Slide Tuần 09 · Problem Set 09"
-      },
-      {
-        id: "CK1-06", clo: "CLO3", week: "Tuần 09–10", pts: 0.8, minutes: 7, type: "tf4",
-        prompt: `<p>Mẫu <strong>n = 25</strong> viên pin từ tổng thể xấp xỉ chuẩn chưa biết σ, hoặc chạy <strong>bootstrap B = 10 000</strong>. Đánh giá 4 nhận định:</p>`,
-        statements: [
-          { text: "a) KTC t-Student cho μ ở n = 25 dùng bậc tự do <code>df = 24</code>.", ans: true, why: "df = n − 1 = 24." },
-          { text: "b) Nếu 25 viên pin ban đầu bị thiên lệch chọn mẫu, tăng B = 10 000 bootstrap sẽ sửa sạch thiên lệch đó.", ans: false, why: "Bootstrap không khắc phục được selection bias của mẫu gốc." },
-          { text: "c) KTC 95% cho μ là (480, 520) giờ nghĩa là 95% viên pin trong tổng thể có tuổi thọ trong (480, 520).", ans: false, why: "KTC là cho tham số trung bình μ, không phải cho từng cá thể." },
-          { text: "d) Muốn giảm một nửa sai số biên ME (cùng độ tin cậy và σ), cần tăng cỡ mẫu n lên 4 lần.", ans: true, why: "ME tỷ lệ nghịch √n." }
-        ],
-        steps: `Tổng hợp: <strong>Đúng – Sai – Sai – Đúng</strong>.`,
-        trap: "Tin bootstrap chữa được mẫu thiên lệch hoặc hiểu KTC là khoảng cá thể.",
-        source: "Tuần 09–10 · Slide Tuần 09 & 10 · Problem Set 09–10"
-      },
-      {
-        id: "CK1-07", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 2.0,
-        viz: () => SVG_DIAGRAMS.normal_tail("p₀ = 0.60", "p̂ = 0.68 (Z=2.0)", 2.0, "Z = +2.0", "Phân phối rỗng dưới H₀: p = 0.60"),
-        prompt: `<p>Kiểm định <code>H₀: p = 0.60</code> vs <code>H<sub>A</sub>: p &gt; 0.60</code> với mẫu <code>n = 150, x = 102</code>. Tính thống kê kiểm định <strong>Z</strong>.</p>`,
-        steps: `• p̂ = 0.68; SE₀ = ${mSqrt(frac("0.60 × 0.40", 150))} = 0.04 ⇒ Z = ${frac("0.68 − 0.60", "0.04")} = <strong>2.0</strong>.`,
-        trap: "Thay nhầm p̂ = 0.68 vào công thức SE thay vì p₀ = 0.60 dưới H₀.",
-        source: "Tuần 10 · Slide Tuần 10 · Problem Set 10"
-      },
-      {
-        id: "CK1-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 2.4,
-        prompt: `<p>Kiểm định <em>t</em> ghép cặp trên <strong>n = 9</strong> bệnh nhân: hiệu số <code>d̄ = 2.4</code>, độ lệch chuẩn s<sub>D</sub> = 3.0 (<code>ddof=1</code>). Tính thống kê <strong>T</strong> cho H₀: μ<sub>D</sub> = 0.</p>`,
-        steps: `• SE(d̄) = ${frac("3.0", mSqrt(9))} = 1.0 ⇒ T = ${frac("2.4", "1.0")} = <strong>2.4</strong> (df = 8).`,
-        trap: `Xử lý nhầm thành 2 mẫu độc lập hoặc quên chia ${mSqrt(9)}.`,
-        source: "Tuần 11 · Slide Tuần 11 · Problem Set 11 · STAT20 Ch.24–25"
-      },
-      {
-        id: "CK1-09", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 7, type: "mcq",
-        viz: () => SVG_DIAGRAMS.chi2_tail(12.6, 9.488, 4),
-        prompt: `<p>Kiểm định độc lập χ² bảng <strong>3×3</strong> (mọi E<sub>ij</sub> ≥ 5) có χ²<sub>qs</sub> = 12.6, tới hạn χ²<sub>0.05; 4</sub> = 9.488, lỗi loại II β = 0.18. Kết luận <strong>ĐÚNG</strong>:</p>`,
-        options: [
-          "df = 9; chấp nhận H₀; Power = 0.18.",
-          "df = (3−1)(3−1) = 4; vì 12.6 &gt; 9.488 nên bác bỏ H₀ ở α = 0.05; lực kiểm định Power = 1 − β = 0.82.",
-          "Điều kiện là mọi tần số quan sát Oᵢⱼ ≥ 5; Power = 1 − α = 0.95.",
-          "Không bác bỏ H₀ vì 12.6 &lt; 3×9.488."
-        ],
-        ans: 1,
-        steps: `• df = 4; 12.6 &gt; 9.488 ⇒ bác bỏ H₀; Power = 1 − β = <strong>0.82</strong>.`,
-        trap: "Nhầm Power = 1 − α hoặc điều kiện O ≥ 5.",
-        source: "Tuần 11 · Slide Tuần 11 · Problem Set 11 · STAT20 Ch.25–26"
-      },
-      {
-        id: "CK1-10", clo: "CLO4", week: "Tuần 12", pts: 0.7, minutes: 6, type: "num", unit: "điểm", tol: 0.01, ans: 7.2,
-        prompt: `<p>Chuẩn hóa nhân quả (ATE) theo 2 tầng: Tầng Nền Cao chiếm <code>40%</code> (Δ = +6.0), Tầng Nền Thấp chiếm <code>60%</code> (Δ = +8.0). Tính <strong>ATE</strong> toàn tổng thể.</p>`,
-        steps: `• ATE = 0.40×6.0 + 0.60×8.0 = 2.4 + 4.8 = <strong>7.2</strong>.`,
-        trap: `Lấy trung bình cộng ${frac("6 + 8", 2)} = 7.0 bỏ qua trọng số 40%/60%.`,
-        source: "Tuần 12 · Slide Tuần 12 · Problem Set 12"
-      },
-      {
-        id: "CK1-11", clo: "CLO4", week: "Tuần 13–14", pts: 0.7, minutes: 7, type: "tf4",
-        prompt: `<p>Đánh giá 4 phát biểu tổng hợp về lấy mẫu, nghiên cứu quan sát và hồi quy bội (Tuần 13–14):</p>`,
-        statements: [
-          { text: "a) Chọn mẫu cụm (bốc 8/40 lớp rồi khảo sát hết sinh viên trong 8 lớp) thường có sai số chuẩn lớn hơn SRS cùng cỡ mẫu do tương quan nội cụm.", ans: true, why: "Cá thể cùng cụm tương đồng nhau hơn giữa các cụm." },
-          { text: "b) Trong nghiên cứu bệnh-chứng (case-control), OR ước lượng hợp lý mối liên hệ, nhưng tỷ lệ bệnh thô trong mẫu không phản ánh nguy cơ thật P(Bệnh).", ans: true, why: "Số ca Bệnh và Chứng được ấn định trước." },
-          { text: `c) Mô hình OLS có n = 25, p = 3, RSS = 105, TSS = 600 thì <code>R²<sub>hiệu chỉnh</sub> = 0.80</code>.`, ans: true, why: `1 − ${frac(frac(105, 21), frac(600, 24))} = 1 − ${frac(5, 25)} = 0.80.` },
-          { text: "d) Tính VIF trong <code>statsmodels</code> không cần cột hằng <code>add_constant(X)</code> vẫn luôn chính xác.", ans: false, why: "Thiếu cột hằng làm hồi quy phụ đi qua gốc tọa độ và sai VIF." }
-        ],
-        steps: `Tổng hợp: <strong>Đúng – Đúng – Đúng – Sai</strong>.`,
-        trap: "Quên trừ 1 trong df = n − p − 1 hoặc bỏ cột hằng khi tính VIF.",
-        source: "Tuần 13–14 · Slide Tuần 13 & 14 · Problem Set 13–14"
-      },
-      {
-        id: "CK1-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.8182,
-        prompt: `<p>Ma trận nhầm lẫn trên 100 mẫu: <code>TP = 18, FP = 2, FN = 6, TN = 74</code>. Tính <strong>F1-score</strong> (<code>9/11</code> hoặc <code>0.8182</code>).</p>`,
-        steps: `• Precision = ${frac(18, 20)} = 0.90; Recall = ${frac(18, 24)} = 0.75 ⇒ F1 = ${frac("2 × 0.90 × 0.75", "1.65")} = ${frac(9, 11)} ≈ <strong>0.8182</strong>.`,
-        trap: "Dùng trung bình cộng (0.825) thay cho trung bình điều hòa F1.",
-        source: "Tuần 15 · Slide Tuần 15 · Problem Set 15"
-      }
-    ]
-  },
-
-  ck2: {
-    id: "ck2",
-    group: "Cuối kỳ (Tuần 1–15)",
-    title: "Đề luyện Cuối kỳ 02 — Phép thử hoán vị, Hai tỷ lệ, Tương tác & Logistic",
-    shortTitle: "Đề CK-02",
-    subtitle: "Đề Cuối kỳ số 02 chuẩn cấu trúc MAT1052: 90 phút · 12 câu · CLO1 20% · CLO2 20% · CLO3 40% · CLO4 20%.",
-    durationMin: 90,
-    scope: "Tuần 1–15",
-    clos: {
-      CLO1: { label: "CLO1 · Biến đổi tuyến tính, Crosstab & OLS (20%)", weight: 2.0, minutes: 16 },
-      CLO2: { label: "CLO2 · Nhị thức biến đổi điểm & Quy luật 68-95-99.7 (20%)", weight: 2.0, minutes: 18 },
-      CLO3: { label: "CLO3 · Hoán vị, p-value, Hai tỷ lệ & χ² GOF (40%)", weight: 4.0, minutes: 36 },
-      CLO4: { label: "CLO4 · Bệnh-chứng OR, Tương tác & Logistic (20%)", weight: 2.0, minutes: 20 }
-    },
-    questions: [
-      {
-        id: "CK2-01", clo: "CLO1", week: "Tuần 02", pts: 1.0, minutes: 8, type: "num", unit: "điểm", tol: 0.01, ans: 8.5,
-        prompt: `<p>Điểm thang 100 có <code>x̄ = 72, sₓ = 8</code>. Quy đổi sang thang 10 bằng <strong>y = 0.1·x + 0.5</strong>. Tính <strong>ȳ + sᵧ</strong>.</p>`,
-        steps: `• ȳ = 0.1×72 + 0.5 = 7.7; sᵧ = 0.1×8 = 0.8 ⇒ Tổng = <strong>8.5</strong>.`,
-        trap: "Cộng thêm +0.5 vào độ lệch chuẩn sᵧ.",
-        source: "Tuần 02 · Slide Tuần 02 · Problem Set 02 · STAT20 Ch.3"
-      },
-      {
-        id: "CK2-02", clo: "CLO1", week: "Tuần 03–04", pts: 1.0, minutes: 8, type: "mcq",
-        viz: () => SVG_DIAGRAMS.parallel_lines("Energy_hat = 120 + 2.5·Hours − 18·EcoMode", "EcoMode = 0", "EcoMode = 1", "−18 kWh"),
-        prompt: `<p>Xét mô hình OLS: <code>Energy_hat = 120 + 2.5·Hours − 18·EcoMode</code>. Nhận định nào hoàn toàn <strong>ĐÚNG</strong>?</p>`,
-        options: [
-          "Ở cùng <code>Hours</code>, bật <code>EcoMode=1</code> giảm dự báo 18 kWh; <code>crosstab(normalize='index')</code> chuẩn hóa theo hàng; và r = 0 không loại trừ quan hệ phi tuyến mạnh.",
-          "Khi bật <code>EcoMode=1</code>, mỗi giờ tăng thêm làm điện năng đổi 2.5 − 18 = −15.5 kWh.",
-          "r = 0 đồng nghĩa hai biến X và Y độc lập hoàn toàn.",
-          "<code>crosstab(normalize='columns')</code> chuẩn hóa tổng toàn bảng bằng 1."
-        ],
-        ans: 0,
-        steps: `• Mô hình song song giữ nguyên độ dốc 2.5; <code>normalize='index'</code> chuẩn hóa hàng; r chỉ đo tương quan tuyến tính.`,
-        trap: "Trừ −18 vào độ dốc 2.5 khi không có số hạng tương tác.",
-        source: "Tuần 03–04 · Slide Tuần 02, 03, 04 · Problem Set 02, 04"
-      },
-      {
-        id: "CK2-03", clo: "CLO2", week: "Tuần 06–07", pts: 1.0, minutes: 9, type: "num", unit: "", tol: 0.001, ans: 0.648,
-        prompt: `<p>Tung độc lập <strong>3 lần</strong> đồng xu có xác suất Ngửa <code>p = 0.6</code>. Mỗi lần Ngửa thưởng <code>+10</code>, mỗi lần Sấp phạt <code>−5</code>. Tính xác suất tổng điểm dương <strong>P(W &gt; 0)</strong>.</p>`,
-        steps: `• W = 15K − 15 &gt; 0 ⇔ K ∈ {2, 3}. P(K=2)=0.432, P(K=3)=0.216 ⇒ Tổng = <strong>0.648</strong>.`,
-        trap: "Quên phạt −5 mỗi lần Sấp hoặc nhầm với kỳ vọng E(W).",
-        source: "Tuần 06–07 · Slide Tuần 06 & 07 · Problem Set 06–07"
-      },
-      {
-        id: "CK2-04", clo: "CLO2", week: "Tuần 07", pts: 1.0, minutes: 9, type: "tf4",
-        prompt: `<p>Xét 4 phát biểu về phân phối Chuẩn và biến ngẫu nhiên i.i.d. (Tuần 07):</p>`,
-        statements: [
-          { text: "a) Với <code>X ~ N(100, 15²)</code>, theo quy tắc 68–95–99.7, khoảng (85, 115) chứa xấp xỉ 68% xác suất.", ans: true, why: "Khoảng [μ−σ, μ+σ] phủ ~68.27%." },
-          { text: "b) Để khởi tạo <code>N(100, 15²)</code> trong SciPy, ta viết <code>norm(loc=100, scale=225)</code>.", ans: false, why: "<code>scale</code> nhận độ lệch chuẩn σ = 15, không phải phương sai 225." },
-          { text: "c) Nếu X₁, X₂ độc lập cùng SD = 4 thì <code>SD(X₁ − X₂) = 4 − 4 = 0</code>.", ans: false, why: `Var(X₁−X₂) = 16 + 16 = 32 ⇒ SD = 4${mSqrt(2)}.` },
-          { text: "d) Rút không hoàn lại n = 15 từ lô nhỏ N = 30 sản phẩm không tạo dãy biến chỉ thị i.i.d.", ans: true, why: "Rút 50% tổng thể không hoàn lại làm các lượt rút phụ thuộc nhau." }
-        ],
-        steps: `Tổng hợp: <strong>Đúng – Sai – Sai – Đúng</strong>.`,
-        trap: "Trừ hai độ lệch chuẩn hoặc truyền phương sai vào <code>norm(scale=...)</code>.",
-        source: "Tuần 07 · Slide Tuần 07 · Problem Set 07"
-      },
-      {
-        id: "CK2-05", clo: "CLO3", week: "Tuần 09", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 6,
-        prompt: `<p>Mẫu <strong>n = 9</strong> (chuẩn, chưa biết σ) cho KTC 95% của μ là <strong>(215.388, 224.612)</strong> với <code>t<sub>0.025; 8</sub> = 2.306</code>. Tính ngược độ lệch chuẩn mẫu <strong>s</strong>.</p>`,
-        steps: `• ME = ${frac("224.612 − 215.388", 2)} = 4.612 = 2.306 · ${frac("s", mSqrt(9))} ⇒ s = <strong>6</strong>.`,
-        trap: "Quên chia đôi bề rộng khoảng để tìm ME.",
-        source: "Tuần 09 · Slide Tuần 09 · Problem Set 09"
-      },
-      {
-        id: "CK2-06", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.05,
-        prompt: `<p>Gán ngẫu nhiên 6 thiết bị thành 2 nhóm (3–3): A = <code>{7, 8, 9}</code>, B = <code>{10, 11, 12}</code>. Kiểm định <strong>hoán vị chính xác một phía</strong> H<sub>A</sub>: μ<sub>B</sub> &gt; μ<sub>A</sub> cho <strong>p-value</strong> bằng bao nhiêu (${frac(1, 20)} hoặc <code>0.05</code>)?</p>`,
-        steps: `• Số cách chia C(6,3) = 20; chỉ có đúng 1 cách chia {10,11,12} đạt hiệu ≥ +3 ⇒ p = ${frac(1,20)} = <strong>0.05</strong>.`,
-        trap: `Tính nhầm 2 phía (${frac(2, 20)} = 0.10) khi đề ghi rõ một phía.`,
-        source: "Tuần 10 · Slide Tuần 10 · Problem Set 10 · STAT20 Ch.22–23"
-      },
-      {
-        id: "CK2-07", clo: "CLO3", week: "Tuần 10–11", pts: 0.8, minutes: 7, type: "tf4",
-        prompt: `<p>Đánh giá 4 phát biểu về p-value, Bootstrap & Permutation (Tuần 10–11):</p>`,
-        statements: [
-          { text: "a) p-value = 0.03 nghĩa là xác suất giả thuyết không H₀ đúng bằng 3%.", ans: false, why: "p-value = P(dữ liệu ≥ cực đoan quan sát | H₀ đúng), không phải P(H₀ | dữ liệu)." },
-          { text: `b) Mô phỏng hoán vị B = 500 lần có 0 lần vượt ngưỡng (${frac(0, 500)}) chứng tỏ p-value = 0 tuyệt đối.`, ans: false, why: `Chỉ báo cáo p &lt; ${frac(1, 500)} hoặc ${frac("0 + 1", "500 + 1")}.` },
-          { text: "c) Không được nhìn chiều dữ liệu trước rồi mới đổi kiểm định hai phía thành một phía.", ans: true, why: "Đổi sau khi nhìn dữ liệu là gian lận p-hacking." },
-          { text: "d) Bootstrap đặt tâm quanh ước lượng mẫu (p̂), còn hoán vị mô phỏng thế giới rỗng dưới H₀ (hiệu bằng 0).", ans: true, why: "Khác biệt cốt lõi giữa Bootstrap và Permutation." }
-        ],
-        steps: `Tổng hợp: <strong>Sai – Sai – Đúng – Đúng</strong>.`,
-        trap: "Hiểu sai định nghĩa p-value thành P(H₀ đúng).",
-        source: "Tuần 10–11 · Slide Tuần 10 & 11 · Problem Set 10–11 · STAT20 Ch.23"
-      },
-      {
-        id: "CK2-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 3.0,
-        viz: () => SVG_DIAGRAMS.normal_tail("pB − pA = 0 (H₀)", "chênh = 0.12 (z=3.0)", 2.8, "z = +3.0", "Kiểm định so sánh hai tỷ lệ với SE gộp"),
-        prompt: `<p>Thử nghiệm A/B độc lập: A có ${frac(28, 200)} (0.14), B có ${frac(52, 200)} (0.26). Kiểm định <code>H₀: p<sub>B</sub> − p<sub>A</sub> = 0</code>, tính thống kê <strong>z</strong> dùng tỷ lệ gộp.</p>`,
-        steps: `• p̂<sub>gộp</sub> = ${frac(80, 400)} = 0.20; SE<sub>gộp</sub> = ${mSqrt("0.2 × 0.8 × 0.01")} = 0.04 ⇒ z = ${frac(0.12, 0.04)} = <strong>3.0</strong>.`,
-        trap: "Dùng SE không gộp khi kiểm định H₀: p<sub>A</sub> = p<sub>B</sub>.",
-        source: "Tuần 11 · Slide Tuần 11 · Problem Set 11 · STAT20 Ch.24"
-      },
-      {
-        id: "CK2-09", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 4.55,
-        viz: () => SVG_DIAGRAMS.chi2_tail(4.55, 7.815, 3),
-        prompt: `<p>Kiểm định phù hợp <strong>χ²</strong> trên <code>n = 200</code> với tỷ lệ kỳ vọng <code>(0.4, 0.3, 0.2, 0.1)</code> và tần số quan sát <code>O = (70, 72, 42, 16)</code>. Tính <strong>χ²</strong>.</p>`,
-        steps: `• E = (80, 60, 40, 20) ⇒ χ² = ${frac(100, 80)} + ${frac(144, 60)} + ${frac(4, 40)} + ${frac(16, 20)} = 1.25 + 2.40 + 0.10 + 0.80 = <strong>4.55</strong>.`,
-        trap: "Tính trên tỷ lệ thay vì tần số đếm Oᵢ, Eᵢ.",
-        source: "Tuần 11 · Slide Tuần 11 · Problem Set 11 · STAT20 Ch.25"
-      },
-      {
-        id: "CK2-10", clo: "CLO4", week: "Tuần 12–13", pts: 0.7, minutes: 7, type: "mcq",
-        prompt: `<p>Nghiên cứu bệnh-chứng chọn cố định <code>100</code> Bệnh (60 phơi nhiễm) và <code>100</code> Đối chứng (25 phơi nhiễm). Kết luận <strong>ĐÚNG</strong>:</p>`,
-        options: [
-          `Nguy cơ mắc bệnh của người phơi nhiễm gấp ${frac(60, 25)} = 2.4 lần.`,
-          `Odds Ratio OR = ${frac("60 × 75", "25 × 40")} = 4.5; không đọc trực tiếp là Risk Ratio RR khi bệnh không hiếm vì thiết kế cố định số ca bệnh/chứng, đồng thời vẫn có thể còn biến nhiễu.`,
-          "OR = 1.5 và đây là RCT nên suy ra nhân quả trực tiếp.",
-          "Mẫu vi phạm điều kiện vì 60 + 25 &lt; 100."
-        ],
-        ans: 1,
-        steps: `• OR = ${frac("60 × 75", "25 × 40")} = ${frac(4500, 1000)} = <strong>4.5</strong>.`,
-        trap: `Chia ngang ${frac(60, 25)} hoặc đọc OR thành RR.`,
-        source: "Tuần 12–13 · Slide Tuần 12 & 13 · Problem Set 12–13"
-      },
-      {
-        id: "CK2-11", clo: "CLO4", week: "Tuần 14", pts: 0.7, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 14,
-        viz: "interaction_lines",
-        prompt: `<p>Mô hình hồi quy bội có tương tác: <code>ŷ = 40 + 2·x + 8·D + 0.5·(x·D)</code>. Tính chênh lệch <strong>ŷ(12, D=1) − ŷ(12, D=0)</strong>.</p>`,
-        steps: `• Δ(12) = 8 + 0.5×12 = <strong>14</strong>.`,
-        trap: "Quên thành phần tương tác 0.5·x·D và trả lời hằng số 8.",
-        source: "Tuần 14 · Slide Tuần 14 · Problem Set 14"
-      },
-      {
-        id: "CK2-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 6, type: "num", unit: "(0–1)", tol: 0.001, ans: 0.7311,
-        viz: "sigmoid_curve",
-        prompt: `<p>Hồi quy logistic: <code>log</code>${frac("p", "1 − p")}<code> = −3.0 + 0.4·x</code>. Cho <code>e⁻¹ ≈ 0.36788</code>. Tính xác suất <strong>p̂</strong> tại <strong>x = 10</strong>.</p>`,
-        steps: `• logit = 1.0 ⇒ p̂ = ${frac(1,"1 + e⁻¹")} ≈ <strong>0.7311</strong>. (Hệ số e⁰·⁴ nhân <em>odds</em>, không nhân p.)`,
-        trap: `Nhầm dấu thành ${frac(1, "1 + e⁺¹")} ≈ 0.2689.`,
-        source: "Tuần 15 · Slide Tuần 15 · Problem Set 15"
-      }
-    ]
-  }
+  ...(typeof buildCKExams !== "undefined" ? buildCKExams(frac, mSqrt, SVG_DIAGRAMS) : {})
 };
 
 /* =========================================================================
@@ -3082,10 +2915,12 @@ let state = {
 
 function initExamState(examId) {
   const ex = EXAMS[examId];
-  if (!state.exams[examId]) {
+  const isCK = examId === "ck1" || examId === "ck2";
+  if (!state.exams[examId] || (isCK && state.exams[examId].schemaVersion !== 2)) {
     state.exams[examId] = {
       answers: {}, flags: {}, checked: {}, submitted: false,
-      remainingSec: ex.durationMin * 60, qTimeSec: {}
+      remainingSec: ex.durationMin * 60, qTimeSec: {},
+      ...(isCK ? { schemaVersion: 2 } : {})
     };
   }
   return state.exams[examId];
@@ -3744,6 +3579,29 @@ function gradeQuestion(q, ans) {
     const status = correctCount === q.statements.length ? "correct" : (correctCount > 0 ? "partial" : "wrong");
     return { status, earned, max: q.pts, correctCount, perStmt };
   }
+  if (q.type === "essay") {
+    const obj = (ans && typeof ans === "object" && !Array.isArray(ans)) ? ans : {};
+    const nums = obj.nums || {}, rubric = obj.rubric || {}, text = obj.text || "";
+    const numParts = q.numParts || [], rubricItems = q.rubricItems || [];
+    const hasNum = numParts.some(p => parseNumericInput(nums[p.key]) !== null);
+    const hasRub = rubricItems.some(r => rubric[r.key] === true);
+    if (!hasNum && !hasRub && !text.trim()) {
+      return { status: "unanswered", earned: 0, max: q.pts, numResults: [], numOk: 0, rubricCount: 0, rubricTotal: rubricItems.length };
+    }
+    let sum = 0, numOk = 0, rubricCount = 0;
+    const numResults = numParts.map(p => {
+      const val = parseNumericInput(nums[p.key]);
+      const ok = val !== null && Math.abs(val - p.ans) <= p.tol;
+      if (ok) { sum += p.pts; numOk++; }
+      return { key: p.key, ok, val };
+    });
+    rubricItems.forEach(r => {
+      if (rubric[r.key] === true) { sum += r.pts; rubricCount++; }
+    });
+    const earned = Number(sum.toFixed(4));
+    const status = Math.abs(earned - q.pts) < 0.001 ? "correct" : (earned > 0 ? "partial" : "wrong");
+    return { status, earned, max: q.pts, numResults, numOk, rubricCount, rubricTotal: rubricItems.length };
+  }
   return { status: "unanswered", earned: 0, max: q.pts };
 }
 
@@ -3862,6 +3720,41 @@ function answerNum(qId, valStr) {
   if (pv) pv.textContent = parsed !== null ? `= ${Number(parsed.toFixed(6))}` : (valStr.trim() ? "Chưa hợp lệ" : "");
   saveState(); renderNavOnly();
 }
+function ensureEssayAns(st, qId) {
+  const cur = st.answers[qId];
+  if (!cur || typeof cur !== "object" || Array.isArray(cur)) {
+    st.answers[qId] = { nums: {}, text: "", rubric: {} };
+  }
+  st.answers[qId].nums ||= {};
+  st.answers[qId].rubric ||= {};
+  if (typeof st.answers[qId].text !== "string") st.answers[qId].text = "";
+  return st.answers[qId];
+}
+function answerEssayNum(qId, partKey, valStr) {
+  const st = initExamState(state.activeExamId);
+  if (st.submitted) return;
+  autoStartTimerIfReady(state.activeExamId);
+  const obj = ensureEssayAns(st, qId);
+  obj.nums[partKey] = valStr; state.focusedQId = qId;
+  const parsed = parseNumericInput(valStr);
+  const pv = document.getElementById(`parsed-${qId}-${partKey}`);
+  if (pv) pv.textContent = parsed !== null ? `= ${Number(parsed.toFixed(6))}` : (valStr.trim() ? "Chưa hợp lệ" : "");
+  saveState(); renderNavOnly();
+}
+function answerEssayText(qId, textVal) {
+  const st = initExamState(state.activeExamId);
+  if (st.submitted) return;
+  autoStartTimerIfReady(state.activeExamId);
+  const obj = ensureEssayAns(st, qId);
+  obj.text = textVal; state.focusedQId = qId;
+  saveState(); renderNavOnly();
+}
+function toggleEssayRubric(qId, rubKey, checked) {
+  const st = initExamState(state.activeExamId);
+  const obj = ensureEssayAns(st, qId);
+  obj.rubric[rubKey] = !!checked; state.focusedQId = qId;
+  saveState(); renderSummary(); renderQuestions(); renderNavOnly(); renderExamSelector(); renderStudyProgressStrip();
+}
 function toggleFlag(qId) {
   const st = initExamState(state.activeExamId);
   st.flags[qId] = !st.flags[qId]; saveState(); renderQuestions(); renderNavOnly();
@@ -3879,7 +3772,8 @@ function submitExam() {
 }
 function resetCurrentExam() {
   const ex = EXAMS[state.activeExamId];
-  state.exams[state.activeExamId] = { answers: {}, flags: {}, checked: {}, submitted: false, remainingSec: ex.durationMin * 60, qTimeSec: {} };
+  const isCK = state.activeExamId === "ck1" || state.activeExamId === "ck2";
+  state.exams[state.activeExamId] = { answers: {}, flags: {}, checked: {}, submitted: false, remainingSec: ex.durationMin * 60, qTimeSec: {}, ...(isCK ? { schemaVersion: 2 } : {}) };
   state.filterPost = "all"; state.singleIdx = 0; state.focusedQId = ex.questions[0].id; timerRunning = false;
   saveState(); renderExamAll(); renderStudyProgressStrip();
 }
@@ -3889,6 +3783,12 @@ function isAnswered(q, ans) {
   if (q.type === "mcq") return ans !== undefined && ans !== null;
   if (q.type === "num") return parseNumericInput(ans) !== null;
   if (q.type === "tf4") return Array.isArray(ans) && ans.some(v => v === true || v === false);
+  if (q.type === "essay") {
+    if (!ans || typeof ans !== "object" || Array.isArray(ans)) return false;
+    const hasNum = (q.numParts || []).some(p => parseNumericInput(ans.nums?.[p.key]) !== null);
+    const hasRub = (q.rubricItems || []).some(r => ans.rubric?.[r.key] === true);
+    return hasNum || hasRub || (ans.text || "").trim().length > 0;
+  }
   return false;
 }
 
@@ -3917,19 +3817,21 @@ function renderSidebarTimeAndNav() {
 
 function renderNavOnly() {
   const ex = EXAMS[state.activeExamId], st = initExamState(state.activeExamId);
-  let answeredCount = 0;
+  let answeredCount = 0, tlCounter = 0;
   $("navGrid").innerHTML = ex.questions.map((q, idx) => {
     const ans = st.answers[q.id], hasAns = isAnswered(q, ans);
     if (hasAns) answeredCount++;
     const reveal = st.submitted || (state.mode === "practice" && st.checked[q.id]);
     let cls = "nav-item";
+    if (q.part === "TL") cls += " nav-tl";
     if (reveal) {
       const g = gradeQuestion(q, ans);
       cls += g.status === "correct" ? " correct" : (g.status === "partial" ? " partial" : " wrong");
     } else if (hasAns) cls += " answered";
     if (st.flags[q.id]) cls += " flagged";
     if (state.viewMode === "single" && idx === state.singleIdx) cls += " current";
-    return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.id} (${q.clo} · ${q.minutes}p)">${idx + 1}</button>`;
+    const navLabel = q.part === "TL" ? `TL${++tlCounter}` : `${idx + 1}`;
+    return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.id} (${q.clo} · ${q.minutes}p)">${navLabel}</button>`;
   }).join("");
   $("progressCount").textContent = `${answeredCount}/${ex.questions.length} câu`;
   const subBtn = $("submitBtn");
@@ -3941,12 +3843,15 @@ function renderExamHero() {
   const ex = EXAMS[state.activeExamId];
   const cloChips = Object.entries(ex.clos).map(([k, v]) =>
     `<span class="info-pill accent">${k}: ${v.weight.toFixed(1)}đ · ${v.minutes}p</span>`).join("");
+  const tnCount = ex.questions.filter(q => q.part === "TN").length;
+  const tlCount = ex.questions.filter(q => q.part === "TL").length;
+  const countPill = tlCount > 0 ? `📝 ${tnCount} TN (5.0đ) + ${tlCount} TL (5.0đ)` : `📝 ${ex.questions.length} câu`;
   $("examHeroBody").innerHTML = `
     <h3 style="margin:0 0 4px; font-family:var(--serif); font-size:21px;">${ex.title}</h3>
     <p style="margin:0; font-size:13.8px; color:var(--muted);">${ex.subtitle}</p>
     <div class="pill-strip">
       <span class="info-pill">📚 ${ex.scope}</span>
-      <span class="info-pill">📝 ${ex.questions.length} câu</span>
+      <span class="info-pill">${countPill}</span>
       <span class="info-pill">⏱️ ${ex.durationMin} phút</span>
       ${cloChips}
     </div>`;
@@ -3994,11 +3899,17 @@ function renderQuestionCard(q, idx) {
   let cardCls = "", statusBadge = "";
   if (reveal && g) {
     if (g.status === "correct") { cardCls = "is-correct"; statusBadge = `<span class="badge status-good">✓ +${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ</span>`; }
-    else if (g.status === "partial") { cardCls = "is-partial"; statusBadge = `<span class="badge status-partial">◐ ${g.correctCount}/4 ý (+${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ)</span>`; }
+    else if (g.status === "partial") {
+      cardCls = "is-partial";
+      const partialTxt = q.type === "essay"
+        ? `◐ +${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ (số ${g.numOk}/${q.numParts.length} · TL ${g.rubricCount}/${g.rubricTotal})`
+        : `◐ ${g.correctCount}/4 ý (+${g.earned.toFixed(2)}/${q.pts.toFixed(2)}đ)`;
+      statusBadge = `<span class="badge status-partial">${partialTxt}</span>`;
+    }
     else { cardCls = "is-wrong"; statusBadge = `<span class="badge status-bad">✕ 0/${q.pts.toFixed(2)}đ</span>`; }
   }
 
-  const typeLabel = q.type === "mcq" ? "Trắc nghiệm" : (q.type === "tf4" ? "Đúng / Sai (4 ý)" : "Tính toán số");
+  const typeLabel = q.type === "mcq" ? "Trắc nghiệm" : (q.type === "tf4" ? "Đúng / Sai (4 ý)" : (q.type === "essay" ? "Tự luận (Số + Trình bày)" : "Tính toán số"));
   const vizHtml = q.viz ? `<div class="viz-box">${typeof q.viz === "function" ? q.viz() : SVG_DIAGRAMS[q.viz]()}</div>` : "";
 
   let interactiveHtml = "";
@@ -4029,6 +3940,51 @@ function renderQuestionCard(q, idx) {
         <span style="font-size:12px; color:var(--muted); margin-left:auto;">Sai số ±${q.tol} · Hỗ trợ <code>,</code> <code>.</code> <code>%</code> <code>a/b</code></span>
       </div>
       ${reveal ? `<div style="margin-top:8px; font-size:13.5px; font-weight:750; color:var(--good);">Đáp án chuẩn: ${q.ans}</div>` : ""}`;
+  } else if (q.type === "essay") {
+    const obj = (ans && typeof ans === "object" && !Array.isArray(ans)) ? ans : { nums: {}, text: "", rubric: {} };
+    const nums = obj.nums || {}, rubric = obj.rubric || {}, text = obj.text || "";
+    const numRows = (q.numParts || []).map((p, pi) => {
+      const rawVal = nums[p.key] == null ? "" : String(nums[p.key]);
+      const parsed = parseNumericInput(rawVal);
+      const nr = reveal && g?.numResults?.[pi];
+      const rowCls = "essay-part-row" + (nr ? (nr.ok ? " ep-ok" : " ep-bad") : "");
+      return `
+        <div class="${rowCls}">
+          <label class="essay-part-label" for="inp-${q.id}-${p.key}">${p.label} <span style="color:var(--muted); font-size:12px;">(+${p.pts.toFixed(2)}đ)</span></label>
+          <input id="inp-${q.id}-${p.key}" class="essay-part-input" type="text" value="${esc(rawVal)}" ${st.submitted ? "disabled" : ""} placeholder="Nhập số / a/b" oninput="answerEssayNum('${q.id}', '${p.key}', this.value)" onfocus="setFocusQuestion('${q.id}')" />
+          ${p.unit ? `<span style="font-size:12.5px; color:var(--muted); font-weight:650;">${p.unit}</span>` : ""}
+          <span class="num-parsed" id="parsed-${q.id}-${p.key}">${parsed !== null ? "= " + Number(parsed.toFixed(6)) : ""}</span>
+          ${reveal ? `<span style="margin-left:auto; font-size:12.5px; font-weight:750; color:${nr?.ok ? "var(--good)" : "var(--bad)"};">${nr?.ok ? "✓ Đúng" : "✕ Đáp án: " + p.ans}</span>` : ""}
+        </div>`;
+    }).join("");
+    const rubricHtml = reveal ? `
+      <div class="rubric-box">
+        <div class="essay-subhead">
+          <span>📋 Tự chấm điểm phần lập luận Tự luận (đối chiếu lời giải bên dưới)</span>
+          <span style="color:var(--indigo);">${(q.rubricItems || []).filter(r => rubric[r.key]).reduce((a, r) => a + r.pts, 0).toFixed(2)} / ${(q.rubricItems || []).reduce((a, r) => a + r.pts, 0).toFixed(2)}đ</span>
+        </div>
+        ${(q.rubricItems || []).map(r => {
+          const chk = rubric[r.key] === true;
+          return `<label class="rubric-item ${chk ? "checked" : ""}"><input type="checkbox" ${chk ? "checked" : ""} onchange="toggleEssayRubric('${q.id}', '${r.key}', this.checked)" /><span><strong>+${r.pts.toFixed(2)}đ</strong> · ${r.label || r.text}</span></label>`;
+        }).join("")}
+      </div>` : "";
+    interactiveHtml = `
+      <div class="essay-wrap">
+        <div class="essay-subbox">
+          <div class="essay-subhead">
+            <span>🧮 1) Kết quả trung gian &amp; đáp số (chấm tự động · ${(q.numParts || []).reduce((a, p) => a + p.pts, 0).toFixed(2)}đ)</span>
+            <span style="font-size:12px; color:var(--muted); font-weight:600;">Hỗ trợ <code>,</code> <code>.</code> <code>%</code> <code>a/b</code></span>
+          </div>
+          ${numRows}
+        </div>
+        <div class="essay-subbox">
+          <div class="essay-subhead">
+            <span>✍️ 2) Trình bày lập luận &amp; kết luận (tự chấm theo Rubric sau khi nộp · ${(q.rubricItems || []).reduce((a, r) => a + r.pts, 0).toFixed(2)}đ)</span>
+          </div>
+          <textarea class="essay-textarea" ${st.submitted ? "disabled" : ""} placeholder="Ghi tóm tắt công thức, giả thuyết H₀/Hₐ, điều kiện áp dụng và kết luận thực tế..." oninput="answerEssayText('${q.id}', this.value)" onfocus="setFocusQuestion('${q.id}')">${esc(text)}</textarea>
+        </div>
+        ${rubricHtml}
+      </div>`;
   }
 
   const explainHtml = reveal ? `
@@ -4046,10 +4002,10 @@ function renderQuestionCard(q, idx) {
     <article class="glass-card q-card ${cardCls}" id="qcard-${q.id}" onclick="setFocusQuestion('${q.id}')">
       <div class="q-header">
         <div class="q-badges">
-          <span class="q-num">Câu ${idx + 1}/${ex.questions.length}</span>
+          <span class="q-num">${q.part === "TL" ? `Tự luận ${ex.questions.slice(0, idx + 1).filter(x => x.part === "TL").length}` : `Câu ${idx + 1}/${ex.questions.length}`}</span>
           <span class="badge clo">${q.clo}</span>
           <span class="badge">${q.week}</span>
-          <span class="badge">${q.pts.toFixed(1)}đ</span>
+          <span class="badge">${Number(q.pts.toFixed(2))}đ</span>
           <span class="badge time">⏱️ ${q.minutes}p</span>
           <span class="badge">${typeLabel}</span>
           ${statusBadge}
@@ -4081,8 +4037,19 @@ function renderQuestions() {
       if (state.filterPost === "missed") return gradeQuestion(q, st.answers[q.id]).status !== "correct";
       return q.clo === state.filterPost;
     });
+    let shownTN = false, shownTL = false;
     container.innerHTML = list.length
-      ? list.map(({ q, idx }) => renderQuestionCard(q, idx)).join("")
+      ? list.map(({ q, idx }) => {
+          let banner = "";
+          if (q.part === "TN" && !shownTN) {
+            shownTN = true;
+            banner = `<div class="part-divider"><span>PHẦN I · TRẮC NGHIỆM (20 câu · 0.25đ/câu)</span><span>5.00 điểm · 40 phút</span></div>`;
+          } else if (q.part === "TL" && !shownTL) {
+            shownTL = true;
+            banner = `<div class="part-divider part-tl"><span>PHẦN II · TỰ LUẬN (4 câu · 1.25đ/câu)</span><span>5.00 điểm · 50 phút</span></div>`;
+          }
+          return banner + renderQuestionCard(q, idx);
+        }).join("")
       : `<div class="glass-card" style="text-align:center; color:var(--muted);">Không có câu hỏi nào thuộc bộ lọc hiện tại!</div>`;
   }
 }
