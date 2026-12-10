@@ -589,15 +589,26 @@
       padding: 2px 4px 0;
       text-align: center;
     }
+    .frac .frac {
+      font-size: 0.84em;
+      margin: 0 2px;
+    }
+    .frac .frac > span:first-child {
+      border-bottom-width: 1px;
+      padding: 0 3px 1px;
+    }
+    .frac .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
     .m-sqrt {
       display: inline-flex;
       align-items: stretch;
       vertical-align: middle;
-      font-family: "Cambria Math", Georgia, serif;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
       margin: 0 3px;
     }
-    .m-rad-svg { width: 0.7em; height: auto; flex-shrink: 0; display: block; }
-    .m-sqrt > .m-rad-body { border-top: 1.5px solid currentColor; padding: 2px 5px 1px 2px; margin-top: 0.6px; display: inline-flex; align-items: center; gap: 2px; }
+    .m-rad-svg { width: 0.72em; height: auto; flex-shrink: 0; display: block; }
+    .m-sqrt > .m-rad-body { border-top: 1.5px solid currentColor; padding: 2px 5px 1px 2px; margin-top: 0; display: inline-flex; align-items: center; gap: 2px; }
 
     /* Tables inside prompts & explanations */
     .data-table {
@@ -1032,7 +1043,7 @@ function parseNumericInput(raw) {
   if (raw == null) return null;
   let s = String(raw).trim();
   if (!s) return null;
-  s = s.replace(/\s+/g, "").replace(/,/g, ".");
+  s = s.replace(/\s+/g, "").replace(/[−–—]/g, "-").replace(/÷/g, "/").replace(/,/g, ".");
   if (s.endsWith("%")) {
     const v = Number(s.slice(0, -1));
     return Number.isFinite(v) ? v / 100 : null;
@@ -1050,7 +1061,7 @@ function frac(a, b) {
   return `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 }
 function mSqrt(inner) {
-  return `<span class="m-sqrt"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1,14 L3.6,12.5 L6.8,22.5 L11.6,1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-rad-body">${inner}</span></span>`;
+  return `<span class="m-sqrt"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1,14 L3.8,12.6 L7,22.8 L11.5,0.25 L12,0.25" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-rad-body">${inner}</span></span>`;
 }
 
 function fmtSec(sec) {
@@ -1286,8 +1297,8 @@ const SVG_DIAGRAMS = {
         <line x1="135" y1="136" x2="355" y2="28" stroke="#3f826d" stroke-width="2.2" stroke-dasharray="5 3" />
         <circle cx="245" cy="82" r="4.5" fill="#b42336" />
         <text x="254" y="96" font-size="11" font-weight="700" fill="#b42336">(x̄=10, ȳ=50)</text>
-        <text x="480" y="42" font-size="11" font-weight="700" fill="#4142b5" text-anchor="end">y theo x (b_{y|x})</text>
-        <text x="480" y="22" font-size="11" font-weight="700" fill="#2c6150" text-anchor="end">x theo y (từ b_{x|y})</text>
+        <text x="480" y="42" font-size="11" font-weight="700" fill="#4142b5" text-anchor="end">y theo x (b<tspan dy="3" font-size="8.5">y|x</tspan><tspan dy="-3">)</tspan></text>
+        <text x="480" y="22" font-size="11" font-weight="700" fill="#2c6150" text-anchor="end">x theo y (từ b<tspan dy="3" font-size="8.5">x|y</tspan><tspan dy="-3">)</tspan></text>
         <text x="250" y="160" font-size="10.5" fill="#555" text-anchor="middle">Hai đường luôn cắt nhau tại (x̄, ȳ) nhưng KHÔNG phải hàm ngược của nhau (r = 0.6 &lt; 1)</text>
       </svg>`;
   },
@@ -1338,7 +1349,7 @@ const SVG_DIAGRAMS = {
         <line x1="${cx}" y1="36" x2="${cx}" y2="138" stroke="#9a6714" stroke-dasharray="4 3" stroke-width="1.8" />
         <circle cx="${ox}" cy="134" r="4.5" fill="#b42336" />
         <text x="${cx}" y="152" font-size="10.5" font-weight="700" fill="#9a6714" text-anchor="middle">χ²₀.₀₅ = ${crit}</text>
-        <text x="${ox}" y="122" font-size="11" font-weight="700" fill="#b42336" text-anchor="middle">χ²_qs = ${obs}</text>
+        <text x="${ox}" y="122" font-size="11" font-weight="700" fill="#b42336" text-anchor="middle">χ²<tspan dy="3" font-size="8.5">qs</tspan><tspan dy="-3"> = ${obs}</tspan></text>
         <text x="260" y="20" font-size="11.5" font-weight="700" fill="#252838" text-anchor="middle">Phân phối χ² (df = ${df}) — miền bác bỏ α = 0.05</text>
       </svg>`;
   },
@@ -1380,7 +1391,7 @@ const SVG_DIAGRAMS = {
         <text x="${mx(10)}" y="152" font-size="11" font-weight="700" fill="#b42336" text-anchor="middle">x = 10</text>
         <text x="48" y="${my(0.5)+4}" font-size="10.5" fill="#6c7082" text-anchor="end">0.5</text>
         <text x="48" y="${my(1)+4}" font-size="10.5" fill="#6c7082" text-anchor="end">1.0</text>
-        <text x="245" y="18" font-size="11.5" font-weight="700" fill="#252838" text-anchor="middle">Hàm Sigmoid: P(Y=1|x) = 1 / (1 + e^{-(b₀+b₁x)})</text>
+        <text x="245" y="18" font-size="11.5" font-weight="700" fill="#252838" text-anchor="middle">Hàm Sigmoid: P(Y=1|x) = 1 / (1 + e<tspan dy="-4" font-size="8.5">−(b₀+b₁x)</tspan><tspan dy="4">)</tspan></text>
       </svg>`;
   }
 };
@@ -1543,9 +1554,9 @@ const EXAMS = {
             why: "Chú ý quy ước khác với toán học của SciPy: M = tổng thể (20), n = số phần tử thành công trong tổng thể (4), N = kích thước mẫu (5)."
           },
           {
-            text: "c) P(X = 1) = C(4,1)·C(16,4) / C(20,5) = 455/969 ≈ 0.4696.",
+            text: `c) P(X = 1) = ${frac("C(4,1)·C(16,4)", "C(20,5)")} = ${frac(455, 969)} ≈ 0.4696.`,
             ans: true,
-            why: "C(4,1)=4, C(16,4)=1820, C(20,5)=15504 ⇒ 4×1820 / 15504 = 7280 / 15504 = 455 / 969 ≈ 0.4696."
+            why: `C(4,1)=4, C(16,4)=1820, C(20,5)=15504 ⇒ ${frac("4 × 1820", "15504")} = ${frac(7280, 15504)} = ${frac(455, 969)} ≈ 0.4696.`
           },
           {
             text: "d) Xác suất chọn được ít hơn 2 bo mạch lỗi P(X &lt; 2) bằng <code>hypergeom.cdf(2, 20, 4, 5)</code>.",
@@ -1567,11 +1578,11 @@ const EXAMS = {
                  <p>Đặt <strong>Y = 5X − 3</strong> và gọi <strong>X̄₁₆</strong> là trung bình của 16 bản sao độc lập cùng phân phối với X. Tính tổng <strong>SD(Y) + SD(X̄₁₆)</strong>.</p>`,
         steps: `• E(X) = 0×0.2 + 2×0.5 + 4×0.3 = 0 + 1.0 + 1.2 = <strong>2.2</strong>.<br>
                 • E(X²) = 0²×0.2 + 2²×0.5 + 4²×0.3 = 2.0 + 4.8 = <strong>6.8</strong>.<br>
-                • Var(X) = E(X²) − [E(X)]² = 6.8 − 2.2² = 6.8 − 4.84 = <strong>1.96</strong> ⇒ SD(X) = √1.96 = <strong>1.4</strong>.<br>
+                • Var(X) = E(X²) − [E(X)]² = 6.8 − 2.2² = 6.8 − 4.84 = <strong>1.96</strong> ⇒ SD(X) = ${mSqrt("1.96")} = <strong>1.4</strong>.<br>
                 • SD(Y) = |5|·SD(X) = 5 × 1.4 = <strong>7.0</strong> (tịnh tiến −3 không đổi độ lệch chuẩn).<br>
-                • SD(X̄₁₆) = ${frac("SD(X)","√16")} = ${frac(1.4,4)} = <strong>0.35</strong>.<br>
+                • SD(X̄₁₆) = ${frac("SD(X)", mSqrt(16))} = ${frac(1.4,4)} = <strong>0.35</strong>.<br>
                 • Tổng cần tìm: 7.0 + 0.35 = <strong>7.35</strong>.`,
-        trap: "Nhầm <code>Var(Y) = 5·Var(X) − 3</code> (phương sai nhân bình phương hệ số = 25 và bỏ hằng số), hoặc lấy <code>SD(X̄₁₆) = SD(X)/16</code> thay vì chia <code>√16</code>.",
+        trap: `Nhầm <code>Var(Y) = 5·Var(X) − 3</code> (phương sai nhân bình phương hệ số = 25 và bỏ hằng số), hoặc lấy SD(X̄₁₆) = ${frac("SD(X)", 16)} thay vì chia ${mSqrt(16)}.`,
         source: "Tuần 07 · Slide Tuần 07 (Kỳ vọng, Phương sai, phép biến đổi tuyến tính & Sai số chuẩn) · Problem Set 07 · STAT20 Ch.16, 18"
       },
       {
@@ -1587,11 +1598,11 @@ const EXAMS = {
         ],
         ans: 1,
         steps: `• Theo Định lý Giới hạn Trung tâm (CLT) với n = 64 đủ lớn:<br>
-                – E(T̄₆₄) = μ = 3.0; SE = ${frac("0.8","√64")} = ${frac(0.8,8)} = <strong>0.1 giây</strong>.<br>
+                – E(T̄₆₄) = μ = 3.0; SE = ${frac("0.8", mSqrt(64))} = ${frac(0.8,8)} = <strong>0.1 giây</strong>.<br>
                 – Z = ${frac("3.20 − 3.00", "0.10")} = +2.0.<br>
                 – P(T̄₆₄ &gt; 3.20) ≈ 1 − Φ(2.0) = 1 − 0.9772 = <strong>0.0228</strong>.<br>
                 • Trong SciPy, <code>scale</code> của <code>norm</code> nhận <strong>độ lệch chuẩn</strong> (<code>0.1</code>), không nhận phương sai (<code>0.01</code>), và <code>sf(3.2)</code> tính đuôi phải <code>1 − cdf(3.2)</code>.`,
-        trap: "Quên chia σ cho √n, hoặc truyền phương sai 0.01 vào <code>scale</code> của <code>scipy.stats.norm</code>.",
+        trap: `Quên chia σ cho ${mSqrt("n")}, hoặc truyền phương sai 0.01 vào <code>scale</code> của <code>scipy.stats.norm</code>.`,
         source: "Tuần 07 · Slide Tuần 07 (CLT & Phân phối Chuẩn trong SciPy) · Problem Set 07 · STAT20 Ch.19–20"
       }
     ]
@@ -1757,7 +1768,7 @@ const EXAMS = {
           {
             text: "a) Nếu thời gian sống của bóng đèn <code>T ~ Exp(λ = 0.1 phút⁻¹)</code>, biết nó đã sáng yên ổn 10 phút thì xác suất sáng thêm ít nhất 5 phút nữa vẫn đúng bằng <code>e⁻⁰·⁵ ≈ 0.6065</code>.",
             ans: true,
-            why: "Tính chất không nhớ (memoryless) của phân phối mũ: P(T > 10+5 | T > 10) = P(T > 5) = e^{-0.1×5} = e^{-0.5}."
+            why: "Tính chất không nhớ (memoryless) của phân phối mũ: P(T > 10+5 | T > 10) = P(T > 5) = e<sup>−0.1×5</sup> = e<sup>−0.5</sup>."
           },
           {
             text: `b) Biến đều <code>U ~ Uniform(10, 20)</code> có phương sai ${frac("(20 − 10)²", 12)} ≈ 8.333; còn trong NumPy <code>rng.exponential(scale=10)</code>, tham số <code>scale</code> truyền vào là trung bình ${frac(1, "λ")} = 10 chứ không phải tốc độ λ.`,
@@ -1863,9 +1874,9 @@ const EXAMS = {
         ],
         ans: 1,
         steps: `• E(S₃₆) = 36 × 12 = <strong>432 kg</strong>.<br>
-                • Var(S₃₆) = 36 × 3² = 324 ⇒ SD(S₃₆) = √36 · σ = 6 × 3 = <strong>18 kg</strong>.<br>
+                • Var(S₃₆) = 36 × 3² = 324 ⇒ SD(S₃₆) = ${mSqrt(36)} · σ = 6 × 3 = <strong>18 kg</strong>.<br>
                 • Theo CLT, Z = ${frac("450 − 432", 18)} = +1.0 ⇒ P(S₃₆ &gt; 450) ≈ 1 − Φ(1.0) = 1 − 0.8413 = <strong>0.1587</strong>.`,
-        trap: "Nhân nhầm độ lệch chuẩn <code>36 × 3 = 108</code> (phương sai mới cộng tuyến tính, SD nhân <code>√n</code>) hoặc chia <code>3/√36 = 0.5</code> (đó là của trung bình, không phải của tổng).",
+        trap: `Nhân nhầm độ lệch chuẩn 36 × 3 = 108 (phương sai mới cộng tuyến tính, SD nhân ${mSqrt("n")}) hoặc chia ${frac(3, mSqrt(36))} = 0.5 (đó là của trung bình, không phải của tổng).`,
         source: "Tuần 07 · Slide Tuần 07 (CLT cho tổng & trung bình mẫu) · Problem Set 07 · STAT20 Ch.19–20"
       },
       {
@@ -1911,29 +1922,29 @@ const EXAMS = {
       {
         id: "CK1-07", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 2.0,
         viz: () => SVG_DIAGRAMS.normal_tail("p₀ = 0.60", "p̂ = 0.68 (Z=2.0)", 2.0, "Z = +2.0", "Phân phối rỗng dưới H₀: p = 0.60"),
-        prompt: `<p>Kiểm định giả thuyết một phía cho tỷ lệ tổng thể: <code>H₀: p = 0.60</code> đối đầu <code>H_A: p &gt; 0.60</code>.</p>
+        prompt: `<p>Kiểm định giả thuyết một phía cho tỷ lệ tổng thể: H₀: p = 0.60 đối đầu H<sub>A</sub>: p &gt; 0.60.</p>
                  <p>Một mẫu ngẫu nhiên cỡ <code>n = 150</code> ghi nhận <code>x = 102</code> trường hợp thành công. Tính thống kê kiểm định <strong>Z</strong>.</p>`,
         steps: `• Tỷ lệ mẫu: p̂ = ${frac(102, 150)} = <strong>0.68</strong>.<br>
                 • Vì là kiểm định giả thuyết (chứ không phải lập KTC), sai số chuẩn tính dưới <strong>H₀ (p₀ = 0.60)</strong>:<br>
-                SE₀ = √${frac("0.60 × 0.40", 150)} = √${frac(0.24, 150)} = √0.0016 = <strong>0.04</strong>.<br>
+                SE₀ = ${mSqrt(frac("0.60 × 0.40", 150))} = ${mSqrt(frac(0.24, 150))} = ${mSqrt("0.0016")} = <strong>0.04</strong>.<br>
                 • Thống kê Z = ${frac("0.68 − 0.60", 0.04)} = ${frac(0.08, 0.04)} = <strong>2.0</strong>.`,
-        trap: "Lấy p̂ = 0.68 thay vào công thức sai số chuẩn √(0.68·0.32/150) ≈ 0.0381 — cách đó chỉ dùng khi tính KTC không giả định H₀.",
+        trap: `Lấy p̂ = 0.68 thay vào công thức sai số chuẩn ${mSqrt(frac("0.68 × 0.32", 150))} ≈ 0.0381 — cách đó chỉ dùng khi tính KTC không giả định H₀.`,
         source: "Tuần 10 · Slide Tuần 10 (Kiểm định một tỷ lệ & SE dưới H₀) · Problem Set 10"
       },
       {
         id: "CK1-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 2.4,
-        prompt: `<p>Thử nghiệm đo chỉ số trước và sau phác đồ trên cùng <strong>n = 9</strong> bệnh nhân (kiểm định <em>t</em> ghép cặp). Hiệu số <code>dᵢ = Sauᵢ − Trướcᵢ</code> có trung bình <code>d̄ = 2.4</code> và độ lệch chuẩn mẫu hiệu chỉnh (<code>ddof=1</code>) <code>s_D = 3.0</code>.</p>
-                 <p>Tính thống kê kiểm định <strong>T</strong> cho cặp giả thuyết <code>H₀: μ_D = 0</code> vs <code>H_A: μ_D ≠ 0</code>.</p>`,
+        prompt: `<p>Thử nghiệm đo chỉ số trước và sau phác đồ trên cùng <strong>n = 9</strong> bệnh nhân (kiểm định <em>t</em> ghép cặp). Hiệu số dᵢ = Sauᵢ − Trướcᵢ có trung bình d̄ = 2.4 và độ lệch chuẩn mẫu hiệu chỉnh (<code>ddof=1</code>) s<sub>D</sub> = 3.0.</p>
+                 <p>Tính thống kê kiểm định <strong>T</strong> cho cặp giả thuyết H₀: μ<sub>D</sub> = 0 vs H<sub>A</sub>: μ<sub>D</sub> ≠ 0.</p>`,
         steps: `• Quy về kiểm định t một mẫu trên dãy 9 hiệu số dᵢ (df = n − 1 = 8):<br>
-                • SE(d̄) = ${frac("s_D", "√n")} = ${frac(3.0, "√9")} = ${frac(3.0, 3)} = <strong>1.0</strong>.<br>
+                • SE(d̄) = ${frac("s<sub>D</sub>", mSqrt("n"))} = ${frac(3.0, mSqrt(9))} = ${frac(3.0, 3)} = <strong>1.0</strong>.<br>
                 • T = ${frac("d̄ − 0", "SE(d̄)")} = ${frac(2.4, 1.0)} = <strong>2.4</strong>.`,
-        trap: "Xử lý nhầm thành 2 mẫu độc lập n₁ = n₂ = 9 (chia cho √(3²/9 + 3²/9)), hoặc quên chia s_D cho √n = 3.",
+        trap: `Xử lý nhầm thành 2 mẫu độc lập n₁ = n₂ = 9 (chia cho ${mSqrt(`${frac("3²", 9)} + ${frac("3²", 9)}`)}), hoặc quên chia s<sub>D</sub> cho ${mSqrt("n")} = 3.`,
         source: "Tuần 11 · Slide Tuần 11 (Paired t-test vs Two-sample t-test) · Problem Set 11 · STAT20 Ch.24–25"
       },
       {
         id: "CK1-09", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 7, type: "mcq",
         viz: () => SVG_DIAGRAMS.chi2_tail(12.6, 9.488, 4),
-        prompt: `<p>Kiểm định tính độc lập χ² trên một bảng liên hợp <strong>3 hàng × 3 cột</strong> (mọi ô có tần số kỳ vọng Eᵢⱼ ≥ 5) thu được <code>χ²_qs = 12.6</code>. Giá trị tới hạn ở <code>α = 0.05</code> là <code>χ²_{0.05; 4} = 9.488</code>. Ngoài ra, phân tích lực kiểm định cho biết xác suất lỗi loại II là <code>β = 0.18</code>.</p>
+        prompt: `<p>Kiểm định tính độc lập χ² trên một bảng liên hợp <strong>3 hàng × 3 cột</strong> (mọi ô có tần số kỳ vọng E<sub>ij</sub> ≥ 5) thu được χ²<sub>qs</sub> = 12.6. Giá trị tới hạn ở α = 0.05 là χ²<sub>0.05; 4</sub> = 9.488. Ngoài ra, phân tích lực kiểm định cho biết xác suất lỗi loại II là β = 0.18.</p>
                  <p>Kết luận nào dưới đây <strong>ĐÚNG ĐẦY ĐỦ</strong>?</p>`,
         options: [
           "Bậc tự do df = 3×3 = 9; vì 12.6 &gt; 9.488 nên chấp nhận H₀ và lực kiểm định bằng 0.18.",
@@ -1943,9 +1954,9 @@ const EXAMS = {
         ],
         ans: 1,
         steps: `• Bậc tự do bảng r × c: df = (3 − 1)(3 − 1) = <strong>4</strong>.<br>
-                • Thống kê χ²_qs = 12.6 &gt; χ²_{0.05; 4} = 9.488 (tức p-value &lt; 0.05) ⇒ <strong>bác bỏ H₀</strong>.<br>
-                • Lực kiểm định (Power = xác suất bác bỏ đúng H₀ khi H_A thật sự đúng) = 1 − β = 1 − 0.18 = <strong>0.82</strong>.<br>
-                • Lưu ý: điều kiện ≥ 5 kiểm tra trên tần số <em>kỳ vọng</em> Eᵢⱼ, không phải Oᵢⱼ.`,
+                • Thống kê χ²<sub>qs</sub> = 12.6 &gt; χ²<sub>0.05; 4</sub> = 9.488 (tức p-value &lt; 0.05) ⇒ <strong>bác bỏ H₀</strong>.<br>
+                • Lực kiểm định (Power = xác suất bác bỏ đúng H₀ khi H<sub>A</sub> thật sự đúng) = 1 − β = 1 − 0.18 = <strong>0.82</strong>.<br>
+                • Lưu ý: điều kiện ≥ 5 kiểm tra trên tần số <em>kỳ vọng</em> E<sub>ij</sub>, không phải O<sub>ij</sub>.`,
         trap: "Nhầm Power = 1 − α (thực tế là 1 − β), nhầm điều kiện E ≥ 5 thành O ≥ 5, hoặc tính df = r·c − 1.",
         source: "Tuần 11 · Slide Tuần 11 (Chi-bình phương độc lập & Lực kiểm định) · Problem Set 11 · STAT20 Ch.25–26"
       },
@@ -2083,7 +2094,7 @@ const EXAMS = {
           {
             text: "c) Nếu X₁ và X₂ độc lập có cùng độ lệch chuẩn SD = 4 thì <code>SD(X₁ − X₂) = SD(X₁) − SD(X₂) = 0</code>.",
             ans: false,
-            why: "Khi hai biến độc lập, phương sai CỘNG dù ở dấu trừ: Var(X₁ − X₂) = 4² + 4² = 32 ⇒ SD(X₁ − X₂) = 4√2 ≈ 5.657."
+            why: `Khi hai biến độc lập, phương sai CỘNG dù ở dấu trừ: Var(X₁ − X₂) = 4² + 4² = 32 ⇒ SD(X₁ − X₂) = 4${mSqrt(2)} ≈ 5.657.`
           },
           {
             text: "d) Khi rút mẫu không hoàn lại kích thước n = 15 từ một lô nhỏ chỉ có N = 30 sản phẩm, các biến chỉ thị lỗi từng lượt rút KHÔNG còn là dãy i.i.d.",
@@ -2098,23 +2109,23 @@ const EXAMS = {
       {
         id: "CK2-05", clo: "CLO3", week: "Tuần 09", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 6,
         prompt: `<p>Từ một mẫu ngẫu nhiên <strong>n = 9</strong> phép đo (giả định tổng thể chuẩn, chưa biết σ), ta thu được khoảng tin cậy <code>95%</code> cho trung bình μ là <strong>(215.388, 224.612)</strong>.</p>
-                 <p>Biết giá trị tới hạn <code>t_{0.025; 8} = 2.306</code>. Hãy khôi phục ngược lại độ lệch chuẩn mẫu <strong>s</strong>.</p>`,
+                 <p>Biết giá trị tới hạn t<sub>0.025; 8</sub> = 2.306. Hãy khôi phục ngược lại độ lệch chuẩn mẫu <strong>s</strong>.</p>`,
         steps: `• Sai số biên ME = ${frac("224.612 − 215.388", 2)} = ${frac(9.224, 2)} = <strong>4.612</strong>.<br>
-                • Ta có ME = t_{0.025; 8} · ${frac("s", "√9")} ⇒ 4.612 = 2.306 · ${frac("s", 3)}.<br>
+                • Ta có ME = t<sub>0.025; 8</sub> · ${frac("s", mSqrt(9))} ⇒ 4.612 = 2.306 · ${frac("s", 3)}.<br>
                 • Suy ra ${frac("s", 3)} = 2 ⇒ s = <strong>6</strong>.`,
-        trap: "Lấy cả bề rộng 9.224 làm ME thay vì chia 2, hoặc quên √n = 3.",
+        trap: `Lấy cả bề rộng 9.224 làm ME thay vì chia 2, hoặc quên ${mSqrt("n")} = 3.`,
         source: "Tuần 09 · Slide Tuần 09 (Giải ngược KTC t-Student) · Problem Set 09"
       },
       {
         id: "CK2-06", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.05,
         prompt: `<p>Gán ngẫu nhiên <strong>6 thiết bị</strong> thành hai nhóm A và B (mỗi nhóm 3 thiết bị). Kết quả quan sát:</p>
-                 <p>Nhóm A: <code>{7, 8, 9}</code> (x̄_A = 8) · Nhóm B: <code>{10, 11, 12}</code> (x̄_B = 11).</p>
-                 <p>Thực hiện <strong>kiểm định hoán vị chính xác một phía</strong> cho <code>H_A: μ_B &gt; μ_A</code> bằng cách xét mọi cách chia 3 thiết bị vào nhóm B trong 6 giá trị trên. Tính chính xác <strong>p-value</strong> (nhập <code>0.05</code> hoặc <code>1/20</code>).</p>`,
+                 <p>Nhóm A: <code>{7, 8, 9}</code> (x̄<sub>A</sub> = 8) · Nhóm B: <code>{10, 11, 12}</code> (x̄<sub>B</sub> = 11).</p>
+                 <p>Thực hiện <strong>kiểm định hoán vị chính xác một phía</strong> cho H<sub>A</sub>: μ<sub>B</sub> &gt; μ<sub>A</sub> bằng cách xét mọi cách chia 3 thiết bị vào nhóm B trong 6 giá trị trên. Tính chính xác <strong>p-value</strong> (nhập <code>0.05</code> hoặc ${frac(1, 20)}).</p>`,
         steps: `• Tổng số cách chia 3 thiết bị vào nhóm B từ 6 thiết bị (cũng là số hoán vị phân biệt): C(6, 3) = ${frac("6×5×4","3×2×1")} = <strong>20</strong>.<br>
-                • Hiệu quan sát ban đầu: x̄_B − x̄_A = 11 − 8 = +3.<br>
+                • Hiệu quan sát ban đầu: x̄<sub>B</sub> − x̄<sub>A</sub> = 11 − 8 = +3.<br>
                 • Trong toàn bộ 20 cách chia, chỉ có duy nhất <strong>1</strong> tập hợp {10, 11, 12} cho hiệu ≥ +3.<br>
                 • Do đó p-value chính xác một phía = ${frac(1, 20)} = <strong>0.05</strong>.`,
-        trap: "Nhầm kiểm định hai phía (2/20 = 0.10) khi đề hỏi rõ một phía <code>μ_B &gt; μ_A</code>, hoặc dùng công thức t-test xấp xỉ thay cho hoán vị chính xác.",
+        trap: "Nhầm kiểm định hai phía (2/20 = 0.10) khi đề hỏi rõ một phía μ<sub>B</sub> &gt; μ<sub>A</sub>, hoặc dùng công thức t-test xấp xỉ thay cho hoán vị chính xác.",
         source: "Tuần 10 · Slide Tuần 10 (Kiểm định hoán vị chính xác / Randomization test) · Problem Set 10 · STAT20 Ch.22–23"
       },
       {
@@ -2127,9 +2138,9 @@ const EXAMS = {
             why: "p-value = P(dữ liệu cực đoan ≥ quan sát | H₀ đúng), KHÔNG phải xác suất có điều kiện P(H₀ đúng | dữ liệu)."
           },
           {
-            text: "b) Nếu chạy mô phỏng hoán vị B = 500 lần và thấy 0 lần nào vượt ngưỡng quan sát (0/500), ta kết luận p-value bằng 0 tuyệt đối.",
+            text: `b) Nếu chạy mô phỏng hoán vị B = 500 lần và thấy 0 lần nào vượt ngưỡng quan sát (${frac(0, 500)}), ta kết luận p-value bằng 0 tuyệt đối.`,
             ans: false,
-            why: "Không thể kết luận p = 0; chỉ báo cáo p < 1/500 = 0.002 (hoặc dùng (0+1)/(500+1))."
+            why: `Không thể kết luận p = 0; chỉ báo cáo p &lt; ${frac(1, 500)} = 0.002 (hoặc dùng ${frac("0 + 1", "500 + 1")}).`
           },
           {
             text: "c) Ta KHÔNG được phép nhìn dữ liệu thấy chiều chênh lệch trước rồi mới đổi kiểm định hai phía thành một phía để giảm p-value đi một nửa.",
@@ -2148,7 +2159,7 @@ const EXAMS = {
       },
       {
         id: "CK2-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 3.0,
-        viz: () => SVG_DIAGRAMS.normal_tail("p_B − p_A = 0 (H₀)", "chênh = 0.12 (z=3.0)", 2.8, "z = +3.0", "Kiểm định so sánh hai tỷ lệ với SE gộp"),
+        viz: () => SVG_DIAGRAMS.normal_tail("pB − pA = 0 (H₀)", "chênh = 0.12 (z=3.0)", 2.8, "z = +3.0", "Kiểm định so sánh hai tỷ lệ với SE gộp"),
         prompt: `<p>Thử nghiệm A/B độc lập so sánh tỷ lệ chuyển đổi: Giao diện A có ${frac(28, 200)} khách mua; Giao diện B có ${frac(52, 200)} khách mua.</p>
                  <p>Thực hiện kiểm định so sánh hai tỷ lệ dưới giả thuyết không <code>H₀: p<sub>B</sub> − p<sub>A</sub> = 0</code>. Tính thống kê kiểm định <strong>z</strong> (dùng tỷ lệ gộp).</p>`,
         steps: `• p̂<sub>A</sub> = ${frac(28, 200)} = 0.14; p̂<sub>B</sub> = ${frac(52, 200)} = 0.26.<br>
@@ -2212,13 +2223,13 @@ const EXAMS = {
         id: "CK2-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 6, type: "num", unit: "(xác suất 0–1)", tol: 0.001, ans: 0.7311,
         viz: "sigmoid_curve",
         prompt: `<p>Mô hình hồi quy logistic dự báo xác suất đỗ kỳ thi theo điểm chuyên cần <code>x</code> thu được phương trình log-odds:</p>
-                 <p><code>log(p / (1 − p)) = −3.0 + 0.4·x</code></p>
+                 <p><code>ln</code>(${frac("p", "1 − p")}) = −3.0 + 0.4·x</p>
                  <p>Cho <code>e⁻¹ ≈ 0.36788</code>. Tính xác suất dự báo <strong>p̂</strong> tại <strong>x = 10</strong> (làm tròn 4 chữ số thập phân).</p>`,
         steps: `• Tại x = 10: logit = −3.0 + 0.4 × 10 = <strong>1.0</strong>.<br>
                 • Chuyển từ log-odds sang xác suất bằng hàm sigmoid:<br>
                 p̂ = ${frac(1, "1 + e⁻¹")} = ${frac(1, "1 + 0.36788")} ≈ <strong>0.7311</strong>.<br>
-                • Ghi nhớ ý nghĩa hệ số: khi x tăng thêm 1 đơn vị, <strong>odds</strong> (chứ không phải xác suất p) nhân thêm e⁰·⁴ ≈ 1.4918 lần.`,
-        trap: "Nhầm dấu trừ trong hàm sigmoid thành <code>1 / (1 + e^{+1}) ≈ 0.2689</code>, hoặc hiểu sai hệ số <code>e^{0.4}</code> là nhân trực tiếp xác suất p.",
+                • Ghi nhớ ý nghĩa hệ số: khi x tăng thêm 1 đơn vị, <strong>odds</strong> (chứ không phải xác suất p) nhân thêm e<sup>0.4</sup> ≈ 1.4918 lần.`,
+        trap: `Nhầm dấu trừ trong hàm sigmoid thành ${frac(1, "1 + e<sup>+1</sup>")} ≈ 0.2689, hoặc hiểu sai hệ số e<sup>0.4</sup> là nhân trực tiếp xác suất p.`,
         source: "Tuần 15 · Slide Tuần 15 (Hồi quy Logistic & hàm Sigmoid) · Problem Set 15"
       }
     ]
@@ -2978,16 +2989,16 @@ function switchRefTab(tab, btnEl) {
     body.innerHTML = `
       <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;">
         <div class="calc-card">
-          <strong>Tuần 1–4 (CLO1 · Giữa kỳ &amp; Cuối kỳ):</strong> Phân loại biến thống kê vs <code>dtype</code> · Đơn vị quan sát · L₁(Med) vs L₂(Mean) · Boxplot <code>whis=1.5</code> (chia nửa mẫu) · Histogram mật độ (diện tích = tỷ trọng) · Nghịch lý Simpson · OLS mô tả: <code>b₁ = r · </code>${frac("s<sub>y</sub>", "s<sub>x</sub>")}, <code>b₀ = ȳ − b₁x̄</code>, biến giả song song, phần dư, điểm đòn bẩy.
+          <strong>Tuần 1–4 (CLO1 · Giữa kỳ &amp; Cuối kỳ):</strong> Phân loại biến thống kê vs <code>dtype</code> · Đơn vị quan sát · L₁(Med) vs L₂(Mean) · Boxplot <code>whis=1.5</code> (chia nửa mẫu) · Histogram mật độ (diện tích = tỷ trọng) · Nghịch lý Simpson · OLS mô tả: b₁ = r · ${frac("s<sub>y</sub>", "s<sub>x</sub>")}, b₀ = ȳ − b₁x̄, biến giả song song, phần dư, điểm đòn bẩy.
         </div>
         <div class="calc-card">
-          <strong>Tuần 5–7 (CLO2 · Giữa kỳ &amp; Cuối kỳ):</strong> Xác suất toàn phần &amp; Bayes · Xung khắc vs Độc lập · Nhị thức, Siêu bội, Poisson · Kỳ vọng, Phương sai, phép biến đổi tuyến tính · Chuẩn, Đều, Mũ (không nhớ) · Chebyshev, WLLN &amp; CLT (<code>SE = </code>${frac("σ", mSqrt("n"))}).
+          <strong>Tuần 5–7 (CLO2 · Giữa kỳ &amp; Cuối kỳ):</strong> Xác suất toàn phần &amp; Bayes · Xung khắc vs Độc lập · Nhị thức, Siêu bội, Poisson · Kỳ vọng, Phương sai, phép biến đổi tuyến tính · Chuẩn, Đều, Mũ (không nhớ) · Chebyshev, WLLN &amp; CLT (SE = ${frac("σ", mSqrt("n"))}).
         </div>
         <div class="calc-card">
-          <strong>Tuần 9–11 (CLO3 · Cuối kỳ 40%):</strong> KTC <code>z / t</code> &amp; cỡ mẫu tối thiểu (làm tròn lên) · Bootstrap (<code>ddof=1</code>, percentile CI; không chữa selection bias) · Kiểm định hoán vị (dưới H₀) vs Bootstrap (quanh ước lượng) · Kiểm định 1 tỷ lệ (<code>SE₀</code> dưới H₀), 2 tỷ lệ (<code>p̂<sub>gộp</sub></code>), Paired t-test, <code>χ²</code> GOF &amp; Độc lập (kiểm tra <code>E ≥ 5</code>) · Ngộ nhận p-value &amp; <code>Power = 1 − β</code>.
+          <strong>Tuần 9–11 (CLO3 · Cuối kỳ 40%):</strong> KTC z / t &amp; cỡ mẫu tối thiểu (làm tròn lên) · Bootstrap (<code>ddof=1</code>, percentile CI; không chữa selection bias) · Kiểm định hoán vị (dưới H₀) vs Bootstrap (quanh ước lượng) · Kiểm định 1 tỷ lệ (SE₀ dưới H₀), 2 tỷ lệ (p̂<sub>gộp</sub>), Paired t-test, χ² GOF &amp; Độc lập (kiểm tra E ≥ 5) · Ngộ nhận p-value &amp; Power = 1 − β.
         </div>
         <div class="calc-card">
-          <strong>Tuần 12–15 (CLO4 · Cuối kỳ 20%):</strong> Chuẩn hóa nhân quả (ATE) · Chọn mẫu tầng/cụm/SRS · Bệnh-chứng (Odds Ratio) · Hồi quy bội (tương tác <code>x·D</code>, <code>R²<sub>hiệu chỉnh</sub></code> dùng <code>n − p − 1</code>, <code>VIF = </code>${frac(1, "1 − R<sub>j</sub>²")} cần <code>add_constant</code>) · Phân loại nhị phân (Precision, Recall, F1) &amp; Logistic (<code>e<sup>bⱼ</sup></code> nhân <strong>odds</strong>).
+          <strong>Tuần 12–15 (CLO4 · Cuối kỳ 20%):</strong> Chuẩn hóa nhân quả (ATE) · Chọn mẫu tầng/cụm/SRS · Bệnh-chứng (Odds Ratio) · Hồi quy bội (tương tác x·D, R²<sub>hiệu chỉnh</sub> dùng n − p − 1, VIF = ${frac(1, "1 − R<sub>j</sub>²")} cần <code>add_constant</code>) · Phân loại nhị phân (Precision, Recall, F1) &amp; Logistic (e<sup>bⱼ</sup> nhân <strong>odds</strong>).
         </div>
         <div class="trap-box">
           <strong>6 Cạm bẫy Python/SciPy thường ra trong đề UET 2026:</strong><br>

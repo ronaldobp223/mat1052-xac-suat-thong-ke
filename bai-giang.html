@@ -136,7 +136,37 @@
       padding: 2px 5px 0;
       text-align: center;
     }
+    .m-frac .m-frac {
+      font-size: 0.84em;
+      margin: 0 2px;
+    }
+    .m-frac .m-frac > .m-num {
+      border-bottom-width: 1px;
+      padding: 0 3px 1px;
+    }
+    .m-frac .m-frac > .m-den {
+      padding: 1px 3px 0;
+    }
     .formula-val .m-frac { font-size: 1em; line-height: 1.18; }
+
+    .m-parens {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 1px;
+      font-family: var(--math);
+    }
+    .m-parens > .m-p-svg {
+      width: 0.42em;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+    .m-parens > .m-p-body {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 1px;
+    }
 
     .m-sqrt {
       display: inline-flex;
@@ -146,7 +176,7 @@
       margin: 0 3px;
     }
     .m-rad-svg {
-      width: 0.7em;
+      width: 0.72em;
       height: auto;
       flex-shrink: 0;
       display: block;
@@ -154,7 +184,7 @@
     .m-sqrt > .m-rad-body {
       border-top: 1.5px solid currentColor;
       padding: 2px 5px 1px 2px;
-      margin-top: 0.6px;
+      margin-top: 0;
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -177,18 +207,18 @@
     }
     .m-bar.m-cap::before { top: 0.02em; }
     .m-hat::before {
-      content: "^";
+      content: "ˆ";
       position: absolute;
-      top: -0.34em;
+      top: -0.27em;
       left: 50%;
-      transform: translateX(-50%) scaleX(1.15);
+      transform: translateX(-48%) scaleX(1.1);
       font-style: normal;
-      font-size: 0.84em;
+      font-size: 0.92em;
       line-height: 1;
     }
-    .m-hat.m-hat-hi::before { top: -0.44em; }
+    .m-hat.m-hat-hi::before { top: -0.42em; }
 
-    .m-var { font-family: var(--math); font-style: italic; }
+    .m-var { font-family: var(--math); font-style: italic; padding-right: 0.08em; }
     .m-sum {
       display: inline-flex;
       flex-direction: column;
@@ -198,7 +228,8 @@
       line-height: 0.95;
       font-family: var(--math);
     }
-    .m-sum-sup, .m-sum-sub { font-size: 0.68em; min-height: 0.7em; }
+    .m-sum-sup, .m-sum-sub { font-size: 0.68em; min-height: 0.65em; }
+    .m-sum-sup:empty, .m-sum-sub:empty { display: none; }
     .m-sum-sym { font-size: 1.25em; line-height: 1; }
     .m-binom {
       display: inline-flex;
@@ -771,7 +802,7 @@ function parseNum(raw) {
   if (raw == null) return null;
   let s = String(raw).trim();
   if (!s) return null;
-  s = s.replace(/\s+/g, "").replace(/,/g, ".");
+  s = s.replace(/\s+/g, "").replace(/[−–—]/g, "-").replace(/÷/g, "/").replace(/,/g, ".");
   if (s.endsWith("%")) {
     const v = Number(s.slice(0, -1));
     return Number.isFinite(v) ? v / 100 : null;
@@ -816,7 +847,9 @@ function renderProgressAndToc(lesson) {
 
   const secItems = lesson.sections.map((sec, idx) => {
     const secDone = (sec.checkpoint || []).every(q => isQuestionSolved(q, prog));
-    return `<a class="toc-item ${secDone ? "done" : ""}" href="#sec-${idx + 1}"><span>${idx + 1}. ${sec.title.split("·")[1]?.trim() || sec.title}</span><span>${secDone ? "✓" : "○"}</span></a>`;
+    const dotPos = sec.title.indexOf("·");
+    const shortTitle = dotPos >= 0 ? sec.title.slice(dotPos + 1).trim() : sec.title;
+    return `<a class="toc-item ${secDone ? "done" : ""}" href="#sec-${idx + 1}"><span>${idx + 1}. ${shortTitle}</span><span>${secDone ? "✓" : "○"}</span></a>`;
   }).join("");
   const capDone = (lesson.capstone || []).every(q => isQuestionSolved(q, prog));
   $("tocList").innerHTML = `
@@ -844,7 +877,7 @@ function renderQuestionBox(q, prog) {
             if (idx === picked) cls += (idx === q.ans ? " picked-right" : " picked-wrong");
             else if (idx === q.ans) cls += " reveal-right";
           }
-          return `<button class="${cls}" onclick="pickMCQ('${q.id}', ${idx})"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+          return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="pickMCQ('${q.id}', ${idx})"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
         }).join("")}
       </div>
       ${answered ? `
@@ -877,6 +910,7 @@ function renderQuestionBox(q, prog) {
   } else if (q.type === "num") {
     const rawVal = saved ? (saved.raw || "") : "";
     const checked = saved && saved.checked;
+    const invalidMsg = saved && saved.invalid;
     const parsedNow = rawVal ? parseNum(rawVal) : null;
     bodyHtml = `
       <div class="num-row">
@@ -885,9 +919,10 @@ function renderQuestionBox(q, prog) {
         <button class="check-btn" onclick="checkNum('${q.id}')">Kiểm tra ngay ✓</button>
         ${checked ? `<button class="retry-btn" onclick="retryQuestion('${q.id}')">↺ Nhập lại</button>` : ""}
       </div>
+      ${invalidMsg ? `<div style="margin-top:8px; font-size:13.2px; font-weight:650; color:var(--warn);">⚠️ Vui lòng nhập một số hợp lệ (VD: 0.75, 3/4 hoặc 75%) trước khi kiểm tra.</div>` : ""}
       ${checked ? `
         <div class="explain-box ${saved.correct ? "" : "bad"}">
-          <strong>${saved.correct ? "✓ Chính xác!" : `✕ Chưa đúng (Bạn nhập: ${parsedNow !== null ? Number(parsedNow.toFixed(4)) : "chưa hợp lệ"} · Đáp án chuẩn: ${Number(q.ans.toFixed(4))})`}</strong>
+          <strong>${saved.correct ? "✓ Chính xác!" : `✕ Chưa đúng (Bạn nhập: ${parsedNow !== null ? Number(parsedNow.toFixed(4)) : rawVal} · Đáp án chuẩn: ${Number(q.ans.toFixed(4))})`}</strong>
           <div style="margin-top:4px;">${q.explain}</div>
         </div>
       ` : ""}`;
@@ -1024,9 +1059,17 @@ function checkNum(qId) {
   if (!q || !inp) return;
   const raw = inp.value;
   const val = parseNum(raw);
-  const ok = val !== null && Math.abs(val - q.ans) <= q.tol;
   const prog = getWeekProgress(currentWeek);
-  prog[qId] = { raw, checked: true, correct: ok };
+  if (val === null) {
+    prog[qId] = { raw, checked: false, correct: false, invalid: true };
+    saveAppState();
+    updateSingleQuestionDOM(qId);
+    const nextInp = document.getElementById("inp-" + qId);
+    if (nextInp) nextInp.focus();
+    return;
+  }
+  const ok = Math.abs(val - q.ans) <= q.tol;
+  prog[qId] = { raw, checked: true, correct: ok, invalid: false };
   saveAppState();
   updateSingleQuestionDOM(qId);
 }

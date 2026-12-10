@@ -11,16 +11,16 @@ const M = {
     return `<span class="m-frac"><span class="m-num">${num}</span><span class="m-den">${den}</span></span>`;
   },
   sqrt(inner) {
-    return `<span class="m-sqrt"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1,14 L3.6,12.5 L6.8,22.5 L11.6,1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-rad-body">${inner}</span></span>`;
+    return `<span class="m-sqrt"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1,14 L3.8,12.6 L7,22.8 L11.5,0.25 L12,0.25" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-rad-body">${inner}</span></span>`;
+  },
+  parens(inner) {
+    return `<span class="m-parens"><svg class="m-p-svg" viewBox="0 0 10 36" preserveAspectRatio="none" aria-hidden="true"><path d="M8.2,1.5 Q2.2,18 8.2,34.5" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg><span class="m-p-body">${inner}</span><svg class="m-p-svg" viewBox="0 0 10 36" preserveAspectRatio="none" aria-hidden="true"><path d="M1.8,1.5 Q7.8,18 1.8,34.5" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg></span>`;
   },
   bar(sym) {
-    const cap = /^[A-ZΑ-Ω]/.test(String(sym).replace(/<[^>]+>/g, "")) ? " m-cap" : "";
-    return `<span class="m-over m-bar${cap}">${sym}</span>`;
+    return `<span class="m-var">${sym}\u0304</span>`;
   },
   hat(sym) {
-    const clean = String(sym).replace(/<[^>]+>/g, "");
-    const cls = clean === "y" || clean === "p" || /^[A-Z]/.test(clean) ? " m-hat-hi" : "";
-    return `<span class="m-over m-hat${cls}">${sym}</span>`;
+    return `<span class="m-var">${sym}\u0302</span>`;
   },
   sub(base, s) {
     return `<span class="m-var">${base}</span><sub>${s}</sub>`;
@@ -148,17 +148,17 @@ const WEEK_SVGS = {
     <text x="145" y="122" font-size="11" font-weight="700" fill="var(--svg-accent)">A∩B</text>
     <text x="38" y="170" font-size="11" fill="var(--svg-muted)">Xung khắc ⇔ A∩B = ∅ (khác Độc lập!)</text>
     <rect x="320" y="46" width="296" height="134" rx="8" fill="var(--svg-bg)" stroke="var(--line)"/>
-    <text x="334" y="66" font-size="12" font-weight="700" fill="var(--svg-teal)">Sơ đồ nhánh Toàn phần &amp; Bayes</text>
-    <line x1="348" y1="115" x2="430" y2="85" stroke="var(--svg-primary)" stroke-width="2"/>
-    <line x1="348" y1="115" x2="430" y2="148" stroke="var(--svg-muted)" stroke-width="2"/>
-    <line x1="430" y1="85" x2="525" y2="75" stroke="var(--svg-accent)" stroke-width="2"/>
-    <line x1="430" y1="148" x2="525" y2="140" stroke="var(--svg-accent)" stroke-width="2"/>
-    <text x="382" y="92" font-size="11" fill="var(--svg-primary)">P(H)</text>
-    <text x="382" y="150" font-size="11" fill="var(--svg-muted)">P(Hᶜ)</text>
-    <text x="462" y="73" font-size="11" fill="var(--svg-accent)">P(E|H)</text>
-    <text x="530" y="80" font-size="11.5" font-weight="700" fill="var(--svg-ink)">P(H∩E)</text>
-    <text x="462" y="136" font-size="11" fill="var(--svg-accent)">P(E|Hᶜ)</text>
-    <text x="530" y="144" font-size="11.5" font-weight="700" fill="var(--svg-ink)">P(Hᶜ∩E)</text>
+    <text x="334" y="64" font-size="12" font-weight="700" fill="var(--svg-teal)">Sơ đồ nhánh Toàn phần &amp; Bayes</text>
+    <line x1="348" y1="122" x2="430" y2="96" stroke="var(--svg-primary)" stroke-width="2"/>
+    <line x1="348" y1="122" x2="430" y2="152" stroke="var(--svg-muted)" stroke-width="2"/>
+    <line x1="430" y1="96" x2="525" y2="88" stroke="var(--svg-accent)" stroke-width="2"/>
+    <line x1="430" y1="152" x2="525" y2="146" stroke="var(--svg-accent)" stroke-width="2"/>
+    <text x="378" y="102" font-size="11" fill="var(--svg-primary)">P(H)</text>
+    <text x="378" y="156" font-size="11" fill="var(--svg-muted)">P(Hᶜ)</text>
+    <text x="462" y="84" font-size="11" fill="var(--svg-accent)">P(E|H)</text>
+    <text x="530" y="92" font-size="11.5" font-weight="700" fill="var(--svg-ink)">P(H∩E)</text>
+    <text x="462" y="140" font-size="11" fill="var(--svg-accent)">P(E|Hᶜ)</text>
+    <text x="530" y="150" font-size="11.5" font-weight="700" fill="var(--svg-ink)">P(Hᶜ∩E)</text>
   </svg>`,
 
   6: `<svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg">
@@ -248,7 +248,7 @@ const WEEK_SVGS = {
     <text x="344" y="72" font-size="13" font-weight="700" fill="var(--svg-teal)">Kiểm định Hoán vị · Tính p-value</text>
     <text x="344" y="95" font-size="11.5" fill="var(--svg-ink)">• Giữ kết quả, tráo NHÃN nhóm (A/B)</text>
     <text x="344" y="115" font-size="11.5" fill="var(--svg-ink)">• Tâm nằm tại H₀ (hiệu bằng 0)</text>
-    <text x="344" y="135" font-size="11.5" fill="var(--svg-ink)">• p-value = tỷ lệ cực đoan ≥ |t_obs|</text>
+    <text x="344" y="135" font-size="11.5" fill="var(--svg-ink)">• p-value = tỷ lệ cực đoan ≥ |t<tspan dy="3" font-size="8.5">obs</tspan><tspan dy="-3">|</tspan></text>
     <text x="344" y="158" font-size="11" font-weight="700" fill="var(--svg-teal)">✓ Kiểm tra giả thuyết không H₀</text>
   </svg>`,
 
@@ -322,7 +322,7 @@ const WEEK_SVGS = {
     <text x="160" y="92" font-size="11" font-weight="700" fill="var(--svg-teal)">D = 1 (độ dốc b₁ + b₃)</text>
     <rect x="328" y="48" width="288" height="130" rx="9" fill="var(--warn-bg)" stroke="var(--svg-warn)"/>
     <text x="342" y="72" font-size="12.5" font-weight="700" fill="var(--svg-warn)">R² vs R² hiệu chỉnh &amp; VIF</text>
-    <text x="342" y="96" font-size="11.5" fill="var(--svg-ink)">• Thêm biến: R² không giảm, R²_adj có thể giảm</text>
+    <text x="342" y="96" font-size="11.5" fill="var(--svg-ink)">• Thêm biến: R² không giảm, R²<tspan dy="3" font-size="8.5">adj</tspan><tspan dy="-3"> có thể giảm</tspan></text>
     <text x="342" y="118" font-size="11.5" fill="var(--svg-ink)">• VIFⱼ = 1 / (1 − Rⱼ²) &gt; 5 ⇒ đa cộng tuyến cao</text>
     <text x="342" y="142" font-size="11" font-weight="700" fill="var(--svg-accent)">⚠ variance_inflation_factor(sm.add_constant(X))</text>
     <text x="342" y="160" font-size="11" fill="var(--svg-muted)">bắt buộc phải truyền cột hằng số!</text>
@@ -332,17 +332,17 @@ const WEEK_SVGS = {
     <rect x="8" y="8" width="624" height="189" rx="12" fill="var(--svg-surface)" stroke="var(--line)"/>
     <text x="24" y="32" font-size="13" font-weight="700" fill="var(--svg-ink)">Quá khớp (Train giảm mãi vs Test/CV chữ U) &amp; Hồi quy Logistic chuyển Log-odds thành p̂</text>
     <rect x="24" y="48" width="280" height="130" rx="9" fill="var(--svg-bg)" stroke="var(--line)"/>
-    <text x="38" y="70" font-size="12" font-weight="700" fill="var(--svg-primary)">Chọn độ phức tạp theo k-fold CV</text>
-    <line x1="48" y1="158" x2="282" y2="158" stroke="var(--svg-axis)"/>
-    <path d="M55,82 Q155,134 275,152" fill="none" stroke="var(--svg-teal)" stroke-width="2.2"/>
-    <path d="M55,76 Q145,148 180,108 Q220,76 275,58" fill="none" stroke="var(--svg-accent)" stroke-width="2.5"/>
-    <circle cx="152" cy="122" r="4.5" fill="var(--svg-warn)"/>
-    <text x="200" y="144" font-size="10.5" fill="var(--svg-teal)">RMSE Train</text>
-    <text x="195" y="72" font-size="10.5" font-weight="700" fill="var(--svg-accent)">RMSE CV (Quá khớp)</text>
+    <text x="38" y="68" font-size="12" font-weight="700" fill="var(--svg-primary)">Chọn độ phức tạp theo k-fold CV</text>
+    <line x1="48" y1="162" x2="282" y2="162" stroke="var(--svg-axis)"/>
+    <path d="M55,95 Q155,142 275,155" fill="none" stroke="var(--svg-teal)" stroke-width="2.2"/>
+    <path d="M55,90 Q145,152 182,118 Q222,94 275,86" fill="none" stroke="var(--svg-accent)" stroke-width="2.5"/>
+    <circle cx="152" cy="129" r="4.5" fill="var(--svg-warn)"/>
+    <text x="208" y="145" font-size="10.5" fill="var(--svg-teal)">RMSE Train</text>
+    <text x="176" y="84" font-size="10.5" font-weight="700" fill="var(--svg-accent)">RMSE CV (Quá khớp)</text>
     <rect x="320" y="48" width="296" height="130" rx="9" fill="var(--svg-primary-soft)" stroke="var(--svg-primary)"/>
     <text x="334" y="70" font-size="12" font-weight="700" fill="var(--svg-primary)">Logistic &amp; Đánh giá phân loại</text>
-    <text x="334" y="94" font-size="11.5" fill="var(--svg-ink)">• p̂ = 1 / (1 + e⁻ᶯ)  |  odds = p̂ / (1 − p̂)</text>
-    <text x="334" y="114" font-size="11.5" font-weight="700" fill="var(--svg-teal)">• xⱼ tăng 1 ⇒ odds nhân e^(bⱼ) lần</text>
+    <text x="334" y="94" font-size="11.5" fill="var(--svg-ink)">• p̂ = 1 / (1 + e<tspan dy="-4" font-size="8.5">−η</tspan><tspan dy="4">)  |  odds = p̂ / (1 − p̂)</tspan></text>
+    <text x="334" y="114" font-size="11.5" font-weight="700" fill="var(--svg-teal)">• xⱼ tăng 1 ⇒ odds nhân e<tspan dy="-4" font-size="8.5">bⱼ</tspan><tspan dy="4"> lần</tspan></text>
     <text x="334" y="136" font-size="11.5" fill="var(--svg-ink)">• Precision = TP/(TP+FP) | Recall = TP/(TP+FN)</text>
     <text x="334" y="158" font-size="11" fill="var(--svg-muted)">• Giảm ngưỡng c ⇒ tăng Recall, giảm Precision</text>
   </svg>`
@@ -402,10 +402,10 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "Định danh (Nominal)", formula: "ma_sv, nha_mang ∈ {'A','B'}", note: "Chỉ phân loại tên gọi; không có thứ tự; KHÔNG tính trung bình." },
-              { name: "Thứ bậc (Ordinal)", formula: "Mức độ ∈ {1: Thấp < 2: TB < 3: Cao}", note: "Có thứ tự hơn/kém rõ ràng, nhưng hiệu khoảng cách giữa 1–2 và 2–3 chưa chắc đều." },
-              { name: "Định lượng rời rạc", formula: "so_loi ∈ {0, 1, 2, …}", note: "Đếm số nguyên không âm; phép cộng và trung bình mang nghĩa thực tế." },
-              { name: "Định lượng liên tục", formula: "thoi_gian ∈ (0, +∞) giây", note: "Nhận giá trị thực trên khoảng đo; tính trung bình, trung vị, độ lệch chuẩn." }
+              { name: "Phân loại · Định danh (Nominal)", formula: "ma_sv, nha_mang ∈ {'A','B'}", note: "Chỉ phân loại tên gọi; không có thứ tự tự nhiên; KHÔNG tính trung bình." },
+              { name: "Phân loại · Thứ bậc (Ordinal)", formula: "Mức độ ∈ {1: Thấp < 2: TB < 3: Cao}", note: "Có thứ tự hơn/kém rõ ràng, nhưng hiệu khoảng cách giữa 1–2 và 2–3 chưa chắc đều." },
+              { name: "Định lượng · Rời rạc (Discrete)", formula: "so_loi ∈ {0, 1, 2, …}", note: "Đếm số nguyên không âm (bước nhảy rõ); phép cộng và trung bình mang nghĩa thực tế." },
+              { name: "Định lượng · Liên tục (Continuous)", formula: "thoi_gian ∈ (0, +∞) giây", note: "Nhận giá trị thực trên khoảng đo liên tục; tính trung bình, trung vị, độ lệch chuẩn." }
             ]
           },
           {
@@ -519,7 +519,7 @@ const LESSONS_15 = [
               { name: "Hàm mất mát L₁ (tổng trị tuyệt đối)", formula: `L₁(c) = ${M.sum("i=1", "n")} ${M.abs(M.sub("x", "i") + " − c")}`, note: "Đạt cực tiểu tại Trung vị (Med). Ít bị kéo bởi giá trị ngoại lệ." },
               { name: "Hàm mất mát L₂ (tổng bình phương)", formula: `L₂(c) = ${M.sum("i=1", "n")} (${M.sub("x", "i")} − c)²`, note: "Đạt cực tiểu tại Trung bình mẫu x̄. Nhạy mạnh với ngoại lệ lớn." },
               { name: "Phương sai & Độ lệch chuẩn mẫu", formula: `s² = ${M.frac(M.sum("i=1", "n") + "(" + M.sub("x", "i") + " − " + M.bar("x") + ")²", "n − 1")} ,  s = ${M.sqrt("s²")}`, note: "Trong NumPy/pandas dùng ddof = 1 (mẫu số n − 1)." },
-              { name: "Hàng rào Boxplot (whis = 1.5)", formula: `IQR = Q₃ − Q₁  |  Hàng rào trên = Q₃ + 1.5·IQR`, note: "Đầu râu dừng tại ĐIỂM DỮ LIỆU THỰC TẾ gần hàng rào nhất bên trong!" }
+              { name: "Hàng rào Boxplot (whis = 1.5)", formula: `IQR = Q₃ − Q₁  |  Hàng rào: [Q₁ − 1.5·IQR , Q₃ + 1.5·IQR]`, note: "Hai đầu râu dừng tại ĐIỂM DỮ LIỆU THỰC TẾ nằm bên trong gần hai hàng rào nhất!" }
             ]
           },
           {
@@ -530,7 +530,7 @@ const LESSONS_15 = [
         checkpoint: [
           {
             id: "w2-c2", type: "mcq",
-            prompt: `Cho mẫu 9 giá trị đã sắp xếp: 2, 4, 5, 6, 7, 8, 9, 11, 22 (có ${M.sub("Q", "1")} = 5, ${M.sub("Q", "3")} = 9 ⇒ IQR = 4, hàng rào trên = 9 + 1.5 × 4 = 15). Đầu râu trên của Boxplot dừng tại giá trị nào?`,
+            prompt: `Cho mẫu 9 giá trị đã sắp xếp: 2, 4, 5, 6, 7, 8, 9, 11, 22 (có phân vị 25%–75%: Q₁ = 5, Q₃ = 9 ⇒ IQR = 4, hàng rào trên = 9 + 1.5 × 4 = 15). Đầu râu trên của Boxplot dừng tại giá trị nào?`,
             options: ["15 (đúng vị trí hàng rào trên)", "11 (điểm quan sát lớn nhất ≤ 15)", "22 (giá trị lớn nhất của mẫu)", "9 (giá trị Q₃)"],
             ans: 1,
             explain: `Hàng rào trên là 15, điểm 22 > 15 là ngoại lệ. Đầu râu trên phải dừng tại <strong>điểm thực tế lớn nhất không vượt quá 15</strong> ⇒ đó là <strong>11</strong>.`
@@ -647,7 +647,7 @@ const LESSONS_15 = [
     capstone: [
       {
         id: "w3-cap1", type: "num",
-        prompt: `Một bảng thống kê 200 người chạy: khoảng [0, 2) có 40 người; khoảng [2, 6) có 80 người. Tính chiều cao thanh [2, 6) theo thang <strong>mật độ (tỷ lệ/đơn vị)</strong>.`,
+        prompt: `Một bảng thống kê 200 người chạy: khoảng [0, 2) có 40 người; khoảng [2, 6) có 80 người. Tính chiều cao thanh [2, 6) theo thang <strong>mật độ (tỷ lệ/đơn vị)</strong> (nhập số thập phân, ví dụ 0.25).`,
         ans: 0.1, tol: 0.001, unit: "",
         explain: `Tỷ lệ ở [2, 6) = ${M.frac("80", "200")} = 0.40; bề rộng = 6 − 2 = 4.<br>Mật độ = ${M.frac("0.40", "4")} = <strong>0.10</strong>.`
       },
@@ -697,7 +697,7 @@ const LESSONS_15 = [
         blocks: [
           {
             type: "prose",
-            html: `Hệ số tương quan Pearson ${M.var("r")} đo hướng và độ mạnh của mối liên hệ <strong>tuyến tính</strong> giữa 2 biến số. Đường hồi quy OLS tìm ${M.hat("y")} = ${M.sub("b", "0")} + ${M.sub("b", "1")}${M.var("x")} sao cho tổng bình phương phần dư ${M.var("SSE")} = ${M.sum("", "")}(${M.sub("y", "i")} − ${M.hat("y")}<sub>i</sub>)² nhỏ nhất.`
+            html: `Hệ số tương quan Pearson ${M.var("r")} đo hướng và độ mạnh của mối liên hệ <strong>tuyến tính</strong> giữa 2 biến số. Đường hồi quy OLS tìm ${M.hat("y")} = ${M.sub("b", "0")} + ${M.sub("b", "1")}${M.var("x")} sao cho tổng bình phương phần dư ${M.var("RSS")} (cũng ký hiệu ${M.var("SSE")}) = ${M.sum("", "")}(${M.sub("y", "i")} − ${M.hat("y")}<sub>i</sub>)² nhỏ nhất.`
           },
           {
             type: "formulaGrid",
@@ -809,7 +809,7 @@ const LESSONS_15 = [
               { name: "Quy tắc cộng tổng quát", formula: `${M.var("P")}(A ∪ B) = P(A) + P(B) − P(A ∩ B)`, note: "Luôn trừ phần giao P(A ∩ B) để không đếm đúp." },
               { name: "Xác suất có điều kiện", formula: `${M.var("P")}(A | B) = ${M.frac("P(A ∩ B)", "P(B)")}`, note: "Thu gọn không gian mẫu về chỉ còn biến cố B (P(B) > 0)." },
               { name: "Quy tắc phần bù", formula: `${M.var("P")}(“ít nhất 1”) = 1 − P(“không có cái nào”)`, note: "Giảm đáng kể phép đếm khi bài toán hỏi “ít nhất 1”." },
-              { name: "Xung khắc vs Độc lập", formula: `Xung khắc: P(A∩B) = 0  |  Độc lập: P(A∩B) = P(A)·P(B)`, note: "Với P(A), P(B) > 0: đã xung khắc thì KHÔNG thể độc lập!" }
+              { name: "Xung khắc vs Độc lập", formula: `Xung khắc: A ∩ B = ∅ (⇒ P(A∩B) = 0)  |  Độc lập: P(A∩B) = P(A)·P(B)`, note: "Với P(A), P(B) > 0: đã xung khắc thì KHÔNG thể độc lập!" }
             ]
           }
         ],
@@ -827,7 +827,7 @@ const LESSONS_15 = [
         blocks: [
           {
             type: "prose",
-            html: `Nếu các biến cố giả thuyết ${M.sub("H", "1")}, ${M.sub("H", "2")}, …, ${M.sub("H", "k")} phân hoạch ${M.var("Ω")} (đôi một xung khắc, hợp bằng ${M.var("Ω")}), ta tính được xác suất chung của bằng chứng ${M.var("E")} rồi đảo ngược điều kiện bằng Bayes:`
+            html: `Nếu các biến cố giả thuyết ${M.sub("H", "1")}, ${M.sub("H", "2")}, …, ${M.sub("H", "k")} phân hoạch ${M.var("Ω")} (đôi một xung khắc, hợp bằng ${M.var("Ω")}, với P(${M.sub("H", "i")}) &gt; 0), ta tính được xác suất chung của bằng chứng ${M.var("E")} rồi đảo ngược điều kiện bằng Bayes:`
           },
           {
             type: "formulaGrid",
@@ -872,7 +872,7 @@ const LESSONS_15 = [
         prompt: `Đánh giá các phát biểu sau về Xác suất:`,
         statements: [
           { text: `a) Nếu A và B xung khắc với P(A) = 0.3 và P(B) = 0.4 thì P(A | B) = 0.`, ans: true, why: `Xung khắc ⇒ A ∩ B = ∅ ⇒ P(A | B) = ${M.frac("0", "0.4")} = 0.` },
-          { text: `b) Nếu biết một sự kiện chắc chắn xảy ra khi Tung 2 xúc xắc cân đối, xác suất ra tổng bằng 7 gấp 6 lần ra tổng bằng 2.`, ans: true, why: `Tổng 7 có 6 cặp {(1,6)..(6,1)} ⇒ ${M.frac("6", "36")}; tổng 2 chỉ có 1 cặp {(1,1)} ⇒ ${M.frac("1", "36")}.` }
+          { text: `b) Khi tung đồng thời 2 xúc xắc cân đối 6 mặt, xác suất thu được tổng bằng 7 gấp 6 lần xác suất thu được tổng bằng 2.`, ans: true, why: `Tổng 7 có 6 cặp {(1,6)..(6,1)} ⇒ ${M.frac("6", "36")}; tổng 2 chỉ có 1 cặp {(1,1)} ⇒ ${M.frac("1", "36")}.` }
         ]
       }
     ]
@@ -894,15 +894,16 @@ const LESSONS_15 = [
         blocks: [
           {
             type: "prose",
-            html: `Hàm khối xác suất <strong>PMF</strong>: ${M.sub("p", "X")}(x) = P(X = x) thỏa mãn p(x) ≥ 0 và ${M.sum("", "")} p(x) = 1. Hàm tích lũy <strong>CDF</strong>: ${M.var("F")}(t) = P(X ≤ t) (luôn có dấu ≤, dùng cho mọi t ∈ ℝ).`
+            html: `Hàm khối xác suất <strong>PMF</strong>: ${M.sub("p", "X")}(x) = P(X = x) thỏa mãn p(x) ≥ 0 và ${M.sum("", "")} p(x) = 1. Hàm phân phối tích lũy <strong>CDF</strong>: ${M.var("F")}(t) = P(X ≤ t) là hàm không giảm trên toàn ℝ (luôn lấy dấu ≤).`
           },
           {
             type: "table",
-            headers: ["Phân phối", "Công thức PMF", "Kỳ vọng & Phương sai", "Cú pháp SciPy (Cẩn thận!)"],
+            headers: ["Phân phối", "Công thức PMF & Điều kiện", "Kỳ vọng & Phương sai", "Cú pháp SciPy (Cẩn thận!)"],
             rows: [
-              ["<strong>Nhị thức</strong> Binom(n, p)", `${M.binom("n", "k")} p<sup>k</sup>(1 − p)<sup>n−k</sup>`, `E = np<br>Var = np(1 − p)`, `${M.code("binom.pmf(k, n, p)")}`],
-              ["<strong>Siêu bội</strong> Hyper(M, K, N)", `${M.frac(M.binom("K", "k") + "·" + M.binom("M − K", "N − k"), M.binom("M", "N"))}`, `E = N·${M.frac("K", "M")}`, `${M.code("hypergeom.pmf(k, M, K, N)")}`],
-              ["<strong>Poisson</strong> Pois(λ)", `${M.frac("e<sup>−λ</sup> · λ<sup>k</sup>", "k!")}`, `E = λ , Var = λ`, `${M.code("poisson.pmf(k, mu=λ)")}`]
+              ["<strong>Bernoulli</strong> Bern(p)", `p<sup>k</sup>(1 − p)<sup>1−k</sup> &nbsp;(k ∈ {0, 1})`, `E = p<br>Var = p(1 − p)`, `${M.code("bernoulli.pmf(k, p)")}`],
+              ["<strong>Nhị thức</strong> Binom(n, p)", `${M.binom("n", "k")} p<sup>k</sup>(1 − p)<sup>n−k</sup> &nbsp;(0 ≤ k ≤ n)`, `E = np<br>Var = np(1 − p)`, `${M.code("binom.pmf(k, n, p)")}`],
+              ["<strong>Siêu bội</strong> Hyper(M, K, N)", `${M.frac(M.binom("K", "k") + "·" + M.binom("M − K", "N − k"), M.binom("M", "N"))}`, `E = N·${M.frac("K", "M")}<br>Var = N·${M.frac("K", "M")}(1−${M.frac("K", "M")})·${M.frac("M−N", "M−1")}`, `${M.code("hypergeom.pmf(k, M, n=K, N)")}`],
+              ["<strong>Poisson</strong> Pois(λ)", `${M.frac("e<sup>−λ</sup> · λ<sup>k</sup>", "k!")} &nbsp;(k = 0,1,2,…; λ > 0)`, `E = λ , Var = λ`, `${M.code("poisson.pmf(k, mu=λ)")}`]
             ]
           },
           {
@@ -1004,7 +1005,7 @@ const LESSONS_15 = [
             items: [
               { name: "Kỳ vọng & Phương sai", formula: `E(X) = ${M.sum("", "")} x · p(x)  |  Var(X) = E(X²) − [E(X)]²`, note: "Luôn nhớ: E(X²) ≠ [E(X)]²!" },
               { name: "Biến đổi tuyến tính", formula: `E(aX + b) = aE(X) + b  |  Var(aX + b) = a²Var(X)`, note: "Cộng hằng số b không làm biến thiên độ phân tán!" },
-              { name: "Hiệu 2 biến ĐỘC LẬP", formula: `Var(X − Y) = Var(X) + Var(Y)`, note: "Dù trừ hai biến ngẫu nhiên độc lập, phương sai VẪN CỘNG!" }
+              { name: "Hiệu 2 biến ĐỘC LẬP", formula: `Var(X − Y) = Var(X) + Var(Y)`, note: "Tổng quát: Var(aX − bY) = a²Var(X) + b²Var(Y) − 2ab·Cov(X,Y); khi độc lập Cov = 0 nên phương sai vẫn CỘNG!" }
             ]
           },
           {
@@ -1030,15 +1031,19 @@ const LESSONS_15 = [
             type: "table",
             headers: ["Phân phối", "Công thức đặc trưng", "Tham số Python dễ nhầm!"],
             rows: [
-              ["<strong>Đều</strong> U(a, b)", `Mật độ f(x) = ${M.frac("1", "b − a")}, E = ${M.frac("a + b", "2")}, Var = ${M.frac("(b − a)²", "12")}`, `${M.code("uniform(loc=a, scale=b-a)")}`],
-              ["<strong>Mũ</strong> Exp(λ)", `P(X > x) = e<sup>−λx</sup>, E = ${M.frac("1", "λ")}, SD = ${M.frac("1", "λ")} (không nhớ)`, `${M.code("rng.exponential(scale=1/λ)")} (nhận <strong>1/λ</strong>!)`],
-              ["<strong>Chuẩn</strong> N(μ, σ)", `Z = ${M.frac("X − μ", "σ")} ~ N(0, 1)`, `${M.code("norm(loc=μ, scale=σ)")} (nhận <strong>SD σ</strong>, không phải σ²!)`]
+              ["<strong>Đều</strong> U(a, b)", `Mật độ f(x) = ${M.frac("1", "b − a")} trên [a, b], E = ${M.frac("a + b", "2")}, Var = ${M.frac("(b − a)²", "12")}`, `${M.code("uniform(loc=a, scale=b-a)")}`],
+              ["<strong>Mũ</strong> Exp(λ)", `f(x) = λe<sup>−λx</sup> (x ≥ 0, λ > 0); P(X > x) = e<sup>−λx</sup>; E = SD = ${M.frac("1", "λ")}`, `${M.code("rng.exponential(scale=1/λ)")} (nhận <strong>${M.frac("1", "λ")}</strong>!)`],
+              ["<strong>Chuẩn</strong> N(μ, σ) / N(μ, σ²)", `Z = ${M.frac("X − μ", "σ")} ~ N(0, 1)`, `${M.code("norm(loc=μ, scale=σ)")} (luôn truyền <strong>SD σ</strong>, không phải σ²!)`]
             ]
           },
           {
             type: "prose",
             html: `<strong>Định lý Giới hạn Trung tâm (CLT):</strong> Với n quan sát i.i.d. (trung bình μ, độ lệch chuẩn σ hữu hạn), khi n đủ lớn:<br>
             • Trung bình mẫu: ${M.bar("X")}<sub>n</sub> ≈ N(μ, SE = ${M.frac("σ", M.sqrt("n"))}) · Tổng mẫu: S<sub>n</sub> ≈ N(nμ, SD = σ${M.sqrt("n")}).`
+          },
+          {
+            type: "trap",
+            html: `<strong>Bẫy ký hiệu Chuẩn N(μ, σ) vs N(μ, σ²):</strong> Giáo trình Stat 20 thường viết tham số thứ 2 là <em>độ lệch chuẩn</em> σ, còn nhiều sách/đề thi truyền thống viết <em>phương sai</em> σ² — luôn đọc kỹ chú giải bài toán để không nhầm khi truyền <code>scale=σ</code> vào SciPy.`
           }
         ],
         checkpoint: [
@@ -1131,9 +1136,9 @@ const LESSONS_15 = [
             headers: ["Hàm / Thuộc tính", "Quy ước chuẩn 2026", "Lỗi thường gặp"],
             rows: [
               [`${M.code("np.std / np.var")}`, `Thêm ${M.code("ddof=1")} cho mẫu`, "Để mặc định ddof=0 chia cho n thay vì n−1"],
-              [`${M.code("boxplot(whis=1.5)")}`, "Đầu râu dừng tại điểm dữ liệu ≤ hàng rào", "Vẽ râu chạm vạch Q₃ + 1.5·IQR dù không có điểm"],
+              [`${M.code("boxplot(whis=1.5)")}`, "Đầu râu dừng tại điểm dữ liệu thực tế trong [Q₁ − 1.5·IQR, Q₃ + 1.5·IQR]", "Vẽ râu chạm vạch hàng rào dù không có điểm"],
               [`${M.code("plotnine aes()")}`, "Hằng số (color='red') đặt NGOÀI aes()", "Nhét color='red' vào aes() tạo chú giải sai"],
-              [`${M.code("hypergeom.pmf")}`, "Thứ tự (k, M_tổng, n_tốt, N_rút)", "Đảo nhầm N_rút và n_tốt"],
+              [`${M.code("hypergeom.pmf")}`, "Thứ tự (k, M<sub>tổng</sub>, n<sub>tốt</sub>, N<sub>rút</sub>)", "Đảo nhầm N<sub>rút</sub> và n<sub>tốt</sub>"],
               [`${M.code("scipy.stats.norm")}`, `${M.code("scale = σ")} (độ lệch chuẩn)`, "Truyền phương sai σ² vào scale"],
               [`${M.code("rng.exponential")}`, `${M.code("scale = ")} ${M.frac("1", "λ")} (trung bình)`, "Truyền trực tiếp λ thay vì nghịch đảo"]
             ]
@@ -1154,7 +1159,7 @@ const LESSONS_15 = [
     capstone: [
       {
         id: "w8-cap1", type: "num",
-        prompt: `Hỗn hợp CLO1–2: Đường OLS dự đoán điểm cuối kỳ từ giờ tự học là ${M.hat("y")} = 4.0 + 0.5x với r = 0.7, ${M.sub("s", "x")} = 4. Tính độ lệch chuẩn của điểm <strong>${M.sub("s", "y")}</strong> (nhập số thập phân).`,
+        prompt: `Hỗn hợp CLO1–2: Đường OLS dự đoán điểm cuối kỳ từ giờ tự học là ${M.hat("y")} = 4.0 + 0.5x với r = 0.7, ${M.sub("s", "x")} = 4. Tính độ lệch chuẩn của điểm <strong>${M.sub("s", "y")}</strong> (làm tròn ít nhất 2 chữ số thập phân, ví dụ 2.86).`,
         ans: 2 / 0.7, tol: 0.02, unit: "điểm",
         explain: `Từ công thức ${M.sub("b", "1")} = r · ${M.frac(M.sub("s", "y"), M.sub("s", "x"))} ⇒ 0.5 = 0.7 × ${M.frac(M.sub("s", "y"), "4")} ⇒ ${M.sub("s", "y")} = ${M.frac("4 × 0.5", "0.7")} = ${M.frac("2.0", "0.7")} ≈ <strong>2.857 điểm</strong>.`
       },
@@ -1219,9 +1224,9 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "CI cho Trung bình μ (σ chưa biết)", formula: `${M.bar("x")} ± t<sub>α/2; n−1</sub> · ${M.frac("s", M.sqrt("n"))}`, note: "Dùng phân phối t với df = n − 1 (khi n lớn, t tiến về z)." },
-              { name: "CI cho Tỷ lệ p (mẫu đủ lớn)", formula: `${M.hat("p")} ± z* · ${M.sqrt(M.frac(`${M.hat("p")}(1 − ${M.hat("p")})`, "n"))}`, note: "Kiểm tra điều kiện n·p̂ ≥ 10 và n·(1 − p̂) ≥ 10." },
-              { name: "Cỡ mẫu tối thiểu với biên E", formula: `n = ⌈ (${M.frac("z* · σ", "E")})² ⌉`, note: "Với tỷ lệ chưa rõ p, lấy trường hợp xấu nhất p(1 − p) = 0.25!" }
+              { name: "CI cho Trung bình μ (σ chưa biết)", formula: `${M.bar("x")} ± t<sub>α/2; n−1</sub> · ${M.frac("s", M.sqrt("n"))}`, note: "Dùng với mẫu SRS (tổng thể gần chuẩn hoặc n đủ lớn theo CLT); df = n − 1 (α/2 = 0.025 với KTC 95%)." },
+              { name: "CI cho Tỷ lệ p (mẫu đủ lớn)", formula: `${M.hat("p")} ± z<sub>α/2</sub> · ${M.sqrt(M.frac(`${M.hat("p")}(1 − ${M.hat("p")})`, "n"))}`, note: "Điều kiện xấp xỉ chuẩn: n·p̂ ≥ 10 và n·(1 − p̂) ≥ 10 (z<sub>α/2</sub> = Φ⁻¹(1 − α/2), vd KTC 95%: z<sub>0.025</sub> = 1.96)." },
+              { name: "Cỡ mẫu tối thiểu với biên E", formula: `n = ⌈ (${M.frac("z<sub>α/2</sub> · σ", "E")})² ⌉`, note: "Với tỷ lệ chưa rõ p, lấy trường hợp xấu nhất p(1 − p) = 0.25!" }
             ]
           },
           {
@@ -1266,7 +1271,7 @@ const LESSONS_15 = [
         id: "w9-cap4", type: "tf",
         prompt: `Đánh giá Đúng / Sai về Phân phối mẫu và Khoảng tin cậy:`,
         statements: [
-          { text: `a) Với cùng một mẫu dữ liệu, KTC 99% luôn rộng hơn KTC 95% vì giá trị tới hạn z<sup>*</sup><sub>0.995</sub> = 2.576 > 1.960.`, ans: true, why: `Tăng độ tin cậy đòi hỏi mở rộng biên sai số ME.` },
+          { text: `a) Với cùng một mẫu dữ liệu, KTC 99% luôn rộng hơn KTC 95% vì giá trị tới hạn z<sub>0.005</sub> = 2.576 &gt; z<sub>0.025</sub> = 1.960.`, ans: true, why: `Tăng độ tin cậy đòi hỏi tăng giá trị tới hạn z<sub>α/2</sub> (Φ⁻¹(0.995) &gt; Φ⁻¹(0.975)) nên mở rộng biên sai số ME.` },
           { text: `b) Tham số quần thể μ thay đổi ngẫu nhiên qua từng mẫu nên mới nằm ngoài KTC 5% số lần.`, ans: false, why: `μ là hằng số cố định; chính <strong>hai cận của khoảng tin cậy mẫu</strong> thay đổi qua các lần lấy mẫu.` }
         ]
       }
@@ -1281,7 +1286,7 @@ const LESSONS_15 = [
     objectives: [
       "Thực hiện được bằng tay & Python bước rút mẫu Bootstrap có hoàn lại cỡ n từ mẫu gốc.",
       "Phân biệt mục đích & tâm phân phối giữa Bootstrap (lập KTC quanh p̂/x̄) và Permutation (kiểm định dưới H₀).",
-      "Phát biểu H₀/Hₐ trước khi xem dữ liệu, tính Z cho 1 tỷ lệ (dùng SE₀ theo p₀) và diễn giải đúng p-value."
+      "Phát biểu H₀/H<sub>A</sub> trước khi xem dữ liệu, tính Z cho 1 tỷ lệ (dùng SE₀ theo p₀) và diễn giải đúng p-value."
     ],
     sections: [
       {
@@ -1313,18 +1318,18 @@ const LESSONS_15 = [
         ]
       },
       {
-        title: "Phần 2 · Đặt giả thuyết H₀/Hₐ, Z một tỷ lệ & Bản chất p-value",
+        title: "Phần 2 · Đặt giả thuyết H₀/H<sub>A</sub>, Z một tỷ lệ & Bản chất p-value",
         blocks: [
           {
             type: "formulaGrid",
             items: [
-              { name: "Kiểm định Z một tỷ lệ", formula: `Z = ${M.frac(`${M.hat("p")} − p₀`, M.sqrt(M.frac("p₀(1 − p₀)", "n")))}`, note: "Dưới giả định H₀ đúng: mẫu số bắt buộc dùng p₀, KHÔNG dùng p̂!" },
-              { name: "p-value (Kiểm định hoán vị)", formula: `p = P<sub>H₀</sub>(Thống kê ≥ t<sub>obs</sub>)`, note: "Cực đoan theo hướng Hₐ đã chọn TRƯỚC khi xem dữ liệu!" }
+              { name: "Kiểm định Z một tỷ lệ", formula: `Z = ${M.frac(`${M.hat("p")} − p₀`, M.sqrt(M.frac("p₀(1 − p₀)", "n")))}`, note: "Kiểm tra n·p₀ ≥ 10 và n·(1 − p₀) ≥ 10. Dưới H₀ đúng: mẫu số bắt buộc dùng p₀, KHÔNG dùng p̂!" },
+              { name: "p-value (một phía vs hai phía)", formula: `1 phía (&gt;): P<sub>H₀</sub>(T ≥ t<sub>obs</sub>)  |  2 phía: 2·min(P(≥), P(≤))`, note: "Đo xác suất cực đoan bằng hoặc hơn t<sub>obs</sub> theo chiều H<sub>A</sub> đã chốt TRƯỚC khi xem dữ liệu." }
             ]
           },
           {
             type: "worked",
-            html: `<strong>Ví dụ tính tay 1 tỷ lệ:</strong> Kiểm tra 100 tín hiệu thấy 70 tín hiệu đúng (${M.hat("p")} = 0.70). Cần kiểm tra H₀: p = 0.50 đối đầu Hₐ: p > 0.50:<br>
+            html: `<strong>Ví dụ tính tay 1 tỷ lệ:</strong> Kiểm tra 100 tín hiệu thấy 70 tín hiệu đúng (${M.hat("p")} = 0.70). Cần kiểm tra H₀: p = 0.50 đối đầu H<sub>A</sub>: p > 0.50:<br>
             • Sai số chuẩn dưới H₀: SE₀ = ${M.sqrt(M.frac("0.5 × 0.5", "100"))} = 0.05.<br>
             • Z = ${M.frac("0.70 − 0.50", "0.05")} = <strong>4.0</strong> ⇒ p-value rất nhỏ (< 0.0001) ⇒ bác bỏ H₀ ở α = 0.05.`
           }
@@ -1344,21 +1349,21 @@ const LESSONS_15 = [
     capstone: [
       {
         id: "w10-cap1", type: "num",
-        prompt: `Kiểm tra n = 120 tín hiệu thấy đúng 84 tín hiệu (${M.hat("p")} = 0.70). Kiểm định H₀: p = 0.60, Hₐ: p > 0.60. Tính giá trị thống kê chuẩn hóa <strong>Z</strong> dưới H₀ (làm tròn 2 chữ số thập phân).`,
+        prompt: `Kiểm tra n = 120 tín hiệu thấy đúng 84 tín hiệu (${M.hat("p")} = 0.70). Kiểm định H₀: p = 0.60, H<sub>A</sub>: p > 0.60. Tính giá trị thống kê chuẩn hóa <strong>Z</strong> dưới H₀ (làm tròn 2 chữ số thập phân).`,
         ans: (0.70 - 0.60) / Math.sqrt((0.60 * 0.40) / 120), tol: 0.02, unit: "",
         explain: `SE₀ = ${M.sqrt(M.frac("0.60 × 0.40", "120"))} = ${M.sqrt("0.002")} ≈ 0.04472.<br>Z = ${M.frac("0.70 − 0.60", "0.04472")} ≈ <strong>2.24</strong>.`
       },
       {
         id: "w10-cap2", type: "mcq",
-        prompt: `Tại sao KHÔNG thể lấy trực tiếp tỷ lệ các giá trị hiệu mẫu bootstrap T* ≥ t_obs (rút có hoàn lại riêng trong nhóm A và nhóm B) để làm p-value cho H₀?`,
+        prompt: `Tại sao KHÔNG thể lấy trực tiếp tỷ lệ các giá trị hiệu mẫu bootstrap T* ≥ t<sub>obs</sub> (rút có hoàn lại riêng trong nhóm A và nhóm B) để làm p-value cho H₀?`,
         options: [
           "Vì bootstrap không cho phép chạy trên Python.",
-          "Vì phân phối bootstrap của hiệu hai nhóm luôn có tâm quanh hiệu quan sát t_obs (chứ không quanh 0 như H₀).",
+          "Vì phân phối bootstrap của hiệu hai nhóm luôn có tâm quanh hiệu quan sát t<sub>obs</sub> (chứ không quanh 0 như H₀).",
           "Vì bootstrap phải dùng ddof=0.",
           "Vì số lần lặp bootstrap B nhỏ hơn 1.000."
         ],
         ans: 1,
-        explain: `Bootstrap tái lấy mẫu riêng từng nhóm có kỳ vọng có điều kiện E*(T*) = t_obs ≠ 0, nên khoảng 50% T* vượt t_obs bất kể H₀ có đúng hay không; phải dùng hoán vị dưới H₀.`
+        explain: `Bootstrap tái lấy mẫu riêng từng nhóm có kỳ vọng có điều kiện E*(T*) = t<sub>obs</sub> ≠ 0, nên khoảng 50% T* vượt t<sub>obs</sub> bất kể H₀ có đúng hay không; phải dùng hoán vị dưới H₀.`
       },
       {
         id: "w10-cap3", type: "num",
@@ -1394,8 +1399,9 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "Kiểm định 2 tỷ lệ (dưới H₀: p₁ = p₂)", formula: `${M.hat("p")}<sub>gộp</sub> = ${M.frac("x₁ + x₂", "n₁ + n₂")}  |  Z = ${M.frac(`${M.hat("p")}₁ − ${M.hat("p")}₂`, M.sqrt(`${M.hat("p")}<sub>gộp</sub>(1 − ${M.hat("p")}<sub>gộp</sub>)(${M.frac(1, "n₁")} + ${M.frac(1, "n₂")})`))}`, note: "Dùng tỷ lệ gộp p̂_gộp để ước lượng SE chung dưới H₀." },
-              { name: "Kiểm định χ² (Khớp / Độc lập)", formula: `χ² = ${M.sum("", "")} ${M.frac("(Oᵢⱼ − Eᵢⱼ)²", "Eᵢⱼ")}  |  Eᵢⱼ = ${M.frac("Tổng hàng i × Tổng cột j", "N")}`, note: "Điều kiện hợp lệ: mọi ô kỳ vọng Eᵢⱼ ≥ 5 (không xét trên ô quan sát Oᵢⱼ!)." }
+              { name: "Kiểm định 2 tỷ lệ (dưới H₀: p₁ = p₂)", formula: `${M.hat("p")}<sub>gộp</sub> = ${M.frac("x₁ + x₂", "n₁ + n₂")}  |  Z = ${M.frac(`${M.hat("p")}₁ − ${M.hat("p")}₂`, M.sqrt(`${M.hat("p")}<sub>gộp</sub>(1 − ${M.hat("p")}<sub>gộp</sub>)(${M.frac(1, "n₁")} + ${M.frac(1, "n₂")})`))}`, note: "Dùng tỷ lệ gộp p̂<sub>gộp</sub> ước lượng SE chung dưới H₀ (cần ≥ 10 kỳ vọng ở mỗi ô)." },
+              { name: "Kiểm định t ghép cặp (Paired t-test)", formula: `T = ${M.frac(`${M.bar("d")} − 0`, M.frac("s<sub>d</sub>", M.sqrt("n")))}  (df = n − 1)`, note: "Tính hiệu dᵢ = x₁ᵢ − x₂ᵢ trên cùng một đối tượng đo 2 lần rồi quy về t-test 1 mẫu." },
+              { name: "Kiểm định χ² (Khớp / Độc lập)", formula: `χ² = ${M.sum("", "")} ${M.frac("(O − E)²", "E")}  |  E<sub>ij</sub> = ${M.frac("Tổng hàng i × Tổng cột j", "N")}`, note: "Khớp (GOF): Eᵢ = N·pᵢ₀, df = k − 1; Độc lập: df = (r−1)(c−1). Điều kiện: mọi E ≥ 5 (KHÔNG xét O!)." }
             ]
           },
           {
@@ -1522,9 +1528,9 @@ const LESSONS_15 = [
             type: "table",
             headers: ["Giả định", "Ý nghĩa cốt lõi", "Ví dụ vi phạm hay gặp"],
             rows: [
-              ["<strong>1. SUTVA</strong>", "Kết quả của i không phụ thuộc can thiệp của người khác; cùng 1 mức Z.", "Học nhóm chung nên điểm bạn A tăng khi bạn B dùng app (can thiệp chéo)."],
-              ["<strong>2. Ignorability</strong>", "Trong mỗi tầng biến nền X, không còn biến gây nhiễu ẩn.", "Bác sĩ kê thuốc theo mức độ nặng trực quan không ghi vào hồ sơ X."],
-              ["<strong>3. Positivity</strong>", `Mọi tầng X đều có cả hai nhóm: 0 < P(Z = 1 | X = x) < 1.`, "Chống chỉ định tuyệt đối: phụ nữ mang thai không bao giờ được kê thuốc mới."]
+              ["<strong>1. SUTVA</strong>", "Nhất quán Y = Z·Y(1) + (1−Z)·Y(0); kết quả của i không phụ thuộc can thiệp của j.", "Học nhóm chung nên điểm bạn A tăng khi bạn B dùng app (can thiệp chéo)."],
+              ["<strong>2. Ignorability</strong>", "(Y(1), Y(0)) ⊥ Z | X: trong mỗi tầng X, không còn biến gây nhiễu ẩn.", "Bác sĩ kê thuốc theo mức độ nặng trực quan không ghi vào hồ sơ X."],
+              ["<strong>3. Positivity</strong>", `Mọi tầng X đều có cả hai nhóm: 0 &lt; P(Z = 1 | X = x) &lt; 1.`, "Chống chỉ định tuyệt đối: phụ nữ mang thai không bao giờ được kê thuốc mới."]
             ]
           },
           {
@@ -1570,7 +1576,7 @@ const LESSONS_15 = [
         prompt: `Đánh giá các phát biểu về Suy luận nhân quả:`,
         statements: [
           { text: `a) Một RCT ước lượng được ATE = 0 suy ra can thiệp không hề tạo ra tác động gì ở từng cá thể (τᵢ = 0 với mọi i).`, ans: false, why: `Tác động cá thể có thể dương ở người này và âm ở người kia rồi triệt tiêu nhau khi lấy trung bình ATE = 0.` },
-          { text: `b) Khi chuẩn hóa khoảng cách ghép cặp đa biến (GPA, tuổi), ta đưa về z-score bằng cách chia độ lệch chuẩn tính trên toàn mẫu (ddof=0 vẫn tái lập đúng thứ tự khoảng cách).`, ans: true, why: `Chuẩn hóa z giúp các biến có thang đo khác nhau đóng góp công bằng vào khoảng cách Euclid.` }
+          { text: `b) Khi chuẩn hóa khoảng cách ghép cặp đa biến (GPA, tuổi), ta đưa về z-score bằng cách chia độ lệch chuẩn tính trên toàn mẫu (ddof=0 vẫn tái lập đúng thứ tự khoảng cách).`, ans: true, why: `Đổi từ ddof=1 sang ddof=0 chỉ nhân tất cả các trục chuẩn hóa thêm cùng một hằng số dương ${M.sqrt(M.frac("n", "n − 1"))}, nên thứ tự khoảng cách Euclid giữa mọi cặp hoàn toàn bất biến.` }
         ]
       },
       {
@@ -1623,15 +1629,19 @@ const LESSONS_15 = [
             type: "formulaGrid",
             items: [
               { name: "Cohort (Nguy cơ tuyệt đối & Tương đối)", formula: `RD = p₁ − p₀  |  RR = ${M.frac("p₁", "p₀")}`, note: "Theo dõi theo nhóm phơi nhiễm (1) và không phơi nhiễm (0) theo thời gian." },
-              { name: "Case–Control (Tỉ số chênh OR)", formula: `OR = ${M.frac("a · d", "b · c")} = ${M.frac(M.frac("a", "b"), M.frac("c", "d"))}`, note: "Chọn sẵn ca bệnh và ca chứng ⇒ CHỈ tính được OR (không ước lượng trực tiếp p₁, RD, RR!)." },
-              { name: "Sai biệt trong sai biệt (DID)", formula: `DID = (${M.bar("Y")}<sub>1,sau</sub> − ${M.bar("Y")}<sub>1,trước</sub>) − (${M.bar("Y")}<sub>0,sau</sub> − ${M.bar("Y")}<sub>0,trước</sub>)`, note: "Trừ đi biến đổi chung theo thời gian của nhóm đối chứng; đòi hỏi xu hướng song song." }
+              { name: "Case–Control (Tỉ số chênh OR)", formula: `OR = ${M.frac("a · d", "b · c")} = ${M.frac(M.frac("a", "b"), M.frac("c", "d"))}`, note: "Với bảng 2×2 (a: Bệnh+PN, b: Chứng+PN, c: Bệnh+Không PN, d: Chứng+Không PN). Chọn theo bệnh ⇒ CHỈ tính được OR!" },
+              { name: "Sai biệt trong sai biệt (DID)", formula: `DID = (${M.bar("Y")}<sub>1,sau</sub> − ${M.bar("Y")}<sub>1,trước</sub>) − (${M.bar("Y")}<sub>0,sau</sub> − ${M.bar("Y")}<sub>0,trước</sub>)`, note: "Trừ biến đổi chung theo thời gian của nhóm đối chứng; đòi hỏi giả định xu hướng song song." }
             ]
           },
           {
             type: "worked",
-            html: `<strong>Ví dụ Case–Control:</strong> Tuyển sẵn 100 ca bệnh (60 có phơi nhiễm, 40 không) và 100 ca chứng khỏe (25 có phơi nhiễm, 75 không):<br>
+            html: `<strong>Ví dụ Case–Control:</strong> Tuyển sẵn 100 ca bệnh (60 có phơi nhiễm, 40 không) và 100 ca chứng khỏe (25 có phơi nhiễm, 75 không) — tổng mẫu có 85 người phơi nhiễm và 115 người không phơi nhiễm:<br>
             • Tỉ số chênh OR = ${M.frac("60 × 75", "25 × 40")} = ${M.frac("4500", "1000")} = <strong>4.5</strong>.<br>
             • Không được lấy ${M.frac("60", "85")} chia ${M.frac("40", "115")} gọi là Risk Ratio vì tỷ lệ 100 ca bệnh / 100 ca chứng do nhà nghiên cứu tự ấn định!`
+          },
+          {
+            type: "trap",
+            html: `<strong>So sánh Trước–Sau (Pre/Post) thiếu nhóm chứng:</strong> Thấy doanh số tăng sau chiến dịch chưa chứng minh được hiệu quả vì có thể do xu hướng mùa vụ theo thời gian — bắt buộc có nhóm đối chứng qua thiết kế DID hoặc đối chứng ngẫu nhiên.`
           }
         ],
         checkpoint: [
@@ -1691,7 +1701,7 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "Kiểm định H₀: ρ = 0 hoặc β₁ = 0", formula: `T = ${M.frac(`r · ${M.sqrt("n − 2")}`, M.sqrt("1 − r²"))}  =  ${M.frac("b₁", "SE(b₁)")}  (df = n − 2)`, note: "So |T| với giá trị tới hạn t<sub>α/2; n−2</sub> hoặc đọc cột P-value." },
+              { name: "Kiểm định H₀: ρ = 0 hoặc β₁ = 0 (p = 1)", formula: `T = ${M.frac(`r · ${M.sqrt("n − 2")}`, M.sqrt("1 − r²"))}  =  ${M.frac("b₁", "SE(b₁)")}  (df = n − 2)`, note: "Hồi quy đơn dùng df = n − 2; với hồi quy bội p biến, kiểm định H₀: βⱼ = 0 dùng T = bⱼ / SE(bⱼ) với df = n − p − 1." },,
               { name: "Hệ số xác định R² & RSE", formula: `R² = 1 − ${M.frac("RSS", "TSS")}  |  RSE = ${M.sqrt(M.frac("RSS", "n − p − 1"))}`, note: "RSE đo sai số dự đoán điển hình theo đúng đơn vị của biến y (đơn vị hồi quy đơn p=1 ⇒ mẫu số n−2)." }
             ]
           },
@@ -1717,8 +1727,8 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "Hệ số phóng đại phương sai VIF", formula: `VIF<sub>j</sub> = ${M.frac("1", "1 − R<sub>j</sub>²")}  (cảnh báo khi VIF > 5)`, note: "Rⱼ² thu được khi hồi quy biến xⱼ theo TẤT CẢ các biến x còn lại." },
-              { name: "R² hiệu chỉnh (chọn biến)", formula: `R²<sub>hiệu chỉnh</sub> = 1 − ${M.frac(M.frac("RSS", "n − p − 1"), M.frac("TSS", "n − 1"))}`, note: "Phạt độ phức tạp p; loại trừ lùi ưu tiên bỏ biến giúp R²_hiệu chỉnh sau khi loại LỚN NHẤT." },
+              { name: "Hệ số phóng đại phương sai VIF", formula: `VIF<sub>j</sub> = ${M.frac("1", "1 − R<sub>j</sub>²")}  (ngưỡng cảnh báo &gt; 5)`, note: "Rⱼ² thu được khi hồi quy xⱼ theo TẤT CẢ các biến giải thích còn lại (tolerance = 1 − Rⱼ²; &gt; 10 rất nghiêm trọng)." },
+              { name: "R² hiệu chỉnh (chọn biến)", formula: `R²<sub>hiệu chỉnh</sub> = 1 − ${M.frac(M.frac("RSS", "n − p − 1"), M.frac("TSS", "n − 1"))}`, note: "Phạt độ phức tạp p; loại trừ lùi ưu tiên bỏ biến giúp R²<sub>hiệu chỉnh</sub> sau khi loại LỚN NHẤT." },
               { name: "Mô hình tương tác x·D", formula: `${M.hat("y")} = b₀ + b₁x + b₂D + b₃(x · D)`, note: "Nhóm D=0 có độ dốc b₁; Nhóm D=1 có độ dốc (b₁ + b₃) và tung độ gốc (b₀ + b₂)." }
             ]
           },
@@ -1780,7 +1790,7 @@ const LESSONS_15 = [
     subtitle: "Phát hiện quá khớp bằng RMSE ngoài mẫu / k-fold CV, tính xác suất Logistic qua odds và cân đối Precision – Recall.",
     objectives: [
       "Tính RMSE trên tập kiểm tra / kiểm định chéo k-fold và chọn độ phức tạp tránh quá khớp.",
-      "Tính xác suất dự đoán p̂, tỉ số chênh odds và diễn giải hệ số e^(bⱼ) trong Hồi quy Logistic.",
+      "Tính xác suất dự đoán p̂, tỉ số chênh odds và diễn giải hệ số e<sup>bⱼ</sup> trong Hồi quy Logistic.",
       "Lập ma trận nhầm lẫn TP/FP/FN/TN, tính Precision, Recall, F1 và chọn ngưỡng theo chi phí sai sót."
     ],
     sections: [
@@ -1794,7 +1804,7 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "RMSE ngoài mẫu (test set)", formula: `RMSE<sub>test</sub> = ${M.sqrt(M.frac("RSS<sub>test</sub>", "n<sub>test</sub>"))} = ${M.sqrt(M.frac(M.sum("i=1", "n<sub>test</sub>") + "(yᵢ − ŷᵢ)²", "n<sub>test</sub>"))}`, note: "Lưu ý chia đúng cho n_test (KHÔNG trừ p − 1 như RSE trong mẫu!)." },
+              { name: "RMSE ngoài mẫu (test set)", formula: `RMSE<sub>test</sub> = ${M.sqrt(M.frac("RSS<sub>test</sub>", "n<sub>test</sub>"))} = ${M.sqrt(M.frac(M.sum("i=1", "n<sub>test</sub>") + "(yᵢ − ŷᵢ)²", "n<sub>test</sub>"))}`, note: "Lưu ý chia đúng cho n<sub>test</sub> (KHÔNG trừ p − 1 như RSE trong mẫu!)." },,
               { name: "Chọn mô hình theo CV", formula: `Chọn mô hình tối thiểu hóa RMSE<sub>CV</sub>`, note: "Giữ tập test cuối cùng hoàn toàn tách biệt cho tới bước báo cáo cuối." }
             ]
           }
@@ -1814,9 +1824,9 @@ const LESSONS_15 = [
           {
             type: "formulaGrid",
             items: [
-              { name: "Hàm liên kết Logit & Sigmoid", formula: `η = log${M.frac("p̂", "1 − p̂")} = b₀ + b₁x₁ + …  |  p̂ = ${M.frac("1", "1 + e<sup>−η</sup>")}`, note: "Chuyển từ giá trị thực η ∈ (−∞, +∞) về xác suất p̂ ∈ (0, 1)." },
-              { name: "Diễn giải hệ số e^(bⱼ)", formula: `xⱼ tăng 1 đv (cố định biến khác) ⇒ odds = ${M.frac("p", "1 − p")} nhân e<sup>bⱼ</sup> lần`, note: "e^(bⱼ) nhân TỈ SỐ CHÊNH odds, không nhân trực tiếp xác suất p!" },
-              { name: "Độ đo phân loại (Ngưỡng p̂ ≥ c)", formula: `Precision = ${M.frac("TP", "TP + FP")}  |  Recall = ${M.frac("TP", "TP + FN")}  |  F1 = ${M.frac("2 · P · R", "P + R")}`, note: "Hạ ngưỡng c tăng Recall (giảm bỏ sót FN), nhưng dễ làm tăng FP." }
+              { name: "Hàm liên kết Logit & Sigmoid", formula: `η = ln${M.parens(M.frac(M.hat("p"), `1 − ${M.hat("p")}`))} = b₀ + b₁x₁ + …<br>${M.hat("p")} = ${M.frac("1", "1 + e<sup>−η</sup>")}`, note: "Trong R/Python hàm <code>log</code> mặc định chính là logarit tự nhiên ln (log<sub>e</sub>); ánh xạ η ∈ (−∞, +∞) sang p̂ ∈ (0, 1)." },
+              { name: "Diễn giải hệ số e<sup>bⱼ</sup>", formula: `xⱼ tăng 1 đv (cố định biến khác) ⇒ odds = ${M.frac("p", "1 − p")} nhân e<sup>bⱼ</sup> lần`, note: "e<sup>bⱼ</sup> nhân TỈ SỐ CHÊNH odds, không nhân trực tiếp xác suất p!" },
+              { name: "Độ đo phân loại (Ngưỡng p̂ ≥ c)", formula: `Precision = ${M.frac("TP", "TP + FP")}<br>Recall = ${M.frac("TP", "TP + FN")}<br>F1 = ${M.frac("2 · P · R", "P + R")}`, note: "F1 là trung bình điều hòa của P & R; hạ ngưỡng c tăng Recall (giảm bỏ sót FN) nhưng dễ tăng FP." }
             ]
           },
           {
