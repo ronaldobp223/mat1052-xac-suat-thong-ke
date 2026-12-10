@@ -604,29 +604,208 @@
     }
 
     /* =====================================================================
-       6. 15-WEEK LESSON MODULE
+       6. UNIFIED 15-WEEK MASTER LESSON (ALL-IN-ONE VISUAL FLOW)
        ===================================================================== */
+    .master-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .master-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .master-tab {
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .master-tab:hover { border-color: var(--indigo); background: var(--tint); }
+    .master-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(70, 80, 199, 0.22);
+    }
+    .chapter-map {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chapter-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .chapter-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo);
+      box-shadow: var(--shadow);
+    }
+    .chapter-tile strong { font-size: 13.5px; color: var(--indigo); }
+    .chapter-tile span { font-size: 12.2px; color: var(--muted); line-height: 1.4; }
+    .week-jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .week-pill {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12.2px;
+      font-weight: 700;
+      transition: all 0.14s;
+    }
+    .week-pill:hover { border-color: var(--indigo); background: var(--tint); color: var(--indigo); }
+    .week-pill.gk { border-left: 3px solid var(--primary); }
+    .week-pill.ck { border-left: 3px solid var(--indigo); }
+    .chapter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 10px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--tint) 0%, var(--pine-tint) 100%);
+      border: 1px solid var(--line-strong);
+    }
+    .chapter-banner:first-child { margin-top: 0; }
+    .chapter-banner h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .lesson-unit {
+      scroll-margin-top: 96px;
+      margin-bottom: 12px;
+      padding: 16px 18px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .lesson-unit.flash-focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px var(--tint);
+    }
+    .lesson-unit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lesson-unit-title {
+      font-family: var(--serif);
+      font-size: 19.5px;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .lesson-two-col {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .lesson-two-col > *, .cheatsheet-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .lesson-bullets {
+      margin: 0 0 10px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.8px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .lesson-formula-box {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12.6px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 100%;
+      overflow-x: auto;
+    }
     .lesson-example {
       background: var(--pine-tint);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 10px 10px 0;
-      padding: 13px 16px;
-      margin: 12px 0;
+      border-left: 3.5px solid var(--primary);
+      border-radius: 0 9px 9px 0;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+    .lesson-trap-box {
+      background: var(--bad-bg);
+      border-left: 3.5px solid var(--bad);
+      border-radius: 0 9px 9px 0;
+      padding: 9px 13px;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .lesson-quiz-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+    .lesson-quiz-q {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
     .lesson-answers {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin: 10px 0;
+      margin: 0;
     }
     .lesson-opt {
       border: 1.5px solid var(--line-strong);
       background: var(--surface-soft);
       color: var(--ink);
-      border-radius: 9px;
-      padding: 8px 14px;
+      border-radius: 8px;
+      padding: 5px 11px;
       font-weight: 650;
-      font-size: 14px;
+      font-size: 13px;
       transition: all 0.15s;
     }
     .lesson-opt:hover { border-color: var(--indigo); background: var(--tint); }
@@ -635,6 +814,27 @@
       border-color: var(--primary);
       color: #fff;
     }
+    .lesson-feedback {
+      width: 100%;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 2px 0 0;
+      min-height: 0;
+    }
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 12px;
+    }
+    .cheatsheet-card {
+      background: var(--paper-solid);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 13.3px;
+      line-height: 1.55;
+    }
+    .cheatsheet-card h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--indigo); }
     .link-row {
       display: flex;
       flex-wrap: wrap;
@@ -1406,13 +1606,15 @@
 
     @media (max-width: 1020px) {
       .hero-grid, .exam-shell, .bank-layout, .summary-grid { grid-template-columns: 1fr; }
+      .chapter-map { grid-template-columns: repeat(2, 1fr); }
+      .lesson-two-col { grid-template-columns: 1fr; }
       .hero-grid > *, .exam-shell > *, .bank-layout > *, .summary-grid > * { min-width: 0; max-width: 100%; }
       .exam-sidebar { position: static; }
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 680px) {
       html, body { overflow-x: clip; }
-      .lib-grid, .schedule-grid { grid-template-columns: 1fr; }
+      .chapter-map, .lib-grid, .schedule-grid { grid-template-columns: 1fr; }
       label, select, input[type="search"] { max-width: 100%; }
       .section-head > label, #weekSelect { width: 100%; }
       .data-table { display: block; overflow-x: auto; }
@@ -1525,8 +1727,8 @@
           Toàn bộ lộ trình 15 tuần học, thí nghiệm trực quan, <strong>4 đề luyện Giữa kỳ & Cuối kỳ (44 câu tự biên soạn có chấm điểm & giải thích)</strong>, ngân hàng hơn 1.000 bài tập, lịch tự học 105 giờ và thư viện tài liệu gốc — gọn trong một trang duy nhất.
         </p>
         <div class="hero-cta-row">
-          <a class="btn-primary" href="#luyen-de">🎯 Vào phòng luyện đề GK & CK</a>
-          <a class="btn-secondary" href="#hoc">📖 Học theo 15 tuần ↓</a>
+          <a class="btn-primary" href="#hoc">📖 Đọc 1 bài tổng hợp 15 tuần ↓</a>
+          <a class="btn-secondary" href="#luyen-de">🎯 Vào phòng luyện đề GK & CK</a>
           <button class="btn-secondary" onclick="openRefModal()">📐 Bảng tra Z / t / χ²</button>
         </div>
         <div class="hero-metrics">
@@ -1553,21 +1755,47 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 2: 15-WEEK INTERACTIVE LESSON MODULE
+       SECTION 2: ALL-IN-ONE VISUAL 15-WEEK MASTER LESSON
        ===================================================================== -->
   <section id="hoc" class="section-block">
     <div class="section-head">
       <div>
-        <span class="section-kicker">📚 LỘ TRÌNH 15 TUẦN</span>
-        <h2>Bài học trọng tâm theo tuần</h2>
-        <p>Tóm tắt ý cốt lõi, ví dụ minh họa, câu tự kiểm tra nhanh và liên kết thẳng tới Slide PDF, Problem Set & Giáo trình STAT20.</p>
+        <span class="section-kicker">📚 CẨM NANG TRỌN BỘ 15 TUẦN (TẤT CẢ TRONG 1)</span>
+        <h2>Bài học trọng tâm MAT1052</h2>
+        <p>Tất cả lý thuyết, công thức chuẩn, ví dụ giải nhanh, bẫy hay mất điểm và câu tự kiểm tra được tổng hợp gọn vào <strong>1 bài duy nhất</strong> — đọc liền mạch, không rối link ngoài.</p>
       </div>
-      <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:700; color:var(--muted);">
-        Chọn tuần học
-        <select id="weekSelect"></select>
-      </label>
     </div>
-    <article id="lessonCard" class="glass-card"></article>
+
+    <div class="master-controls">
+      <div class="master-tabs" id="masterLessonTabs">
+        <button class="master-tab active" onclick="setLessonFilter('all')">📖 Cả 15 tuần (Tất cả trong 1)</button>
+        <button class="master-tab" onclick="setLessonFilter('gk')">🎯 Chỉ Giữa kỳ (T1–8)</button>
+        <button class="master-tab" onclick="setLessonFilter('ck')">🏁 Chỉ Cuối kỳ (T9–15)</button>
+        <button class="master-tab" onclick="setLessonFilter('formulas')">⚡ Bảng Công thức & 6 Bẫy Python</button>
+      </div>
+    </div>
+
+    <div class="chapter-map" id="chapterMap">
+      <button class="chapter-tile" onclick="jumpToLessonChapter('ch1')">
+        <strong>Chương I · Tuần 1–4</strong>
+        <span>Mô tả dữ liệu, Đồ thị plotnine & OLS · <em>50% GK / 20% CK</em></span>
+      </button>
+      <button class="chapter-tile" onclick="jumpToLessonChapter('ch2')">
+        <strong>Chương II · Tuần 5–8</strong>
+        <span>Xác suất, Bayes, Binom/Hyper/Poisson & CLT · <em>50% GK / 20% CK</em></span>
+      </button>
+      <button class="chapter-tile" onclick="jumpToLessonChapter('ch3')">
+        <strong>Chương III · Tuần 9–11</strong>
+        <span>Khoảng tin cậy, Bootstrap, Hoán vị, χ² & Power · <em>40% CK</em></span>
+      </button>
+      <button class="chapter-tile" onclick="jumpToLessonChapter('ch4')">
+        <strong>Chương IV · Tuần 12–15</strong>
+        <span>Nhân quả, RCT/Cohort/OR, VIF/R²_adj & Logistic · <em>20% CK</em></span>
+      </button>
+    </div>
+
+    <div class="week-jump-strip" id="weekJumpStrip"></div>
+    <div id="masterLessonBody"></div>
   </section>
 
   <!-- =====================================================================
@@ -1742,9 +1970,15 @@
       <div>
         <span class="section-kicker">🗓️ KẾ HOẠCH 105 GIỜ</span>
         <h2>7 giờ tự học mỗi tuần</h2>
-        <p>Đồng bộ tự động theo tuần đang chọn ở mục Bài học. Đánh dấu từng buổi đã hoàn thành để lưu tiến độ học kỳ.</p>
+        <p>Chọn tuần muốn theo dõi và đánh dấu từng buổi đã hoàn thành để lưu tiến độ học kỳ.</p>
       </div>
-      <div class="badge time" id="scheduleProgressBadge" style="font-size:13px; padding:6px 12px;"></div>
+      <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap;">
+        <label style="display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:700; color:var(--muted);">
+          Tuần kế hoạch
+          <select id="weekSelect"></select>
+        </label>
+        <div class="badge time" id="scheduleProgressBadge" style="font-size:13px; padding:7px 12px;"></div>
+      </div>
     </div>
     <div class="glass-card">
       <div id="scheduleHeader" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"></div>
@@ -2755,6 +2989,7 @@ let state = {
   snowOn: true,
   mouseFxOn: true,
   week: 1,
+  lessonFilter: "all",
   scheduleDone: {},
   fcIdx: 0,
   fcScope: "all",
@@ -2851,6 +3086,374 @@ function drawBinomial() {
   $("expect").textContent = `Kỳ vọng E(X) = 8 × ${p.toLocaleString("vi-VN")} = ${(8 * p).toLocaleString("vi-VN")} mặt ngửa · Độ lệch chuẩn SD(X) = ${Math.sqrt(8 * p * (1 - p)).toFixed(2)}.`;
 }
 
+const MASTER_CHAPTERS = [
+  { id: "ch1", title: "Chương I · Tuần 1–4: Khám phá, Đồ thị & Hồi quy mô tả (CLO1)", weeks: [1, 2, 3, 4], tag: "50% GK · 20% CK" },
+  { id: "ch2", title: "Chương II · Tuần 5–8: Xác suất, Phân phối & Định lý giới hạn (CLO2)", weeks: [5, 6, 7, 8], tag: "50% GK · 20% CK" },
+  { id: "ch3", title: "Chương III · Tuần 9–11: Suy luận, Bootstrap, Hoán vị & Kiểm định (CLO3)", weeks: [9, 10, 11], tag: "40% CK" },
+  { id: "ch4", title: "Chương IV · Tuần 12–15: Nhân quả, Thiết kế, Cải thiện Hồi quy & Logistic (CLO4)", weeks: [12, 13, 14, 15], tag: "20% CK" }
+];
+
+const MASTER_LESSONS = [
+  {
+    w: 1, clo: "CLO1", scope: "gk",
+    title: "Câu hỏi, Khẳng định & Đơn vị quan sát",
+    bullets: [
+      "<strong>4 loại khẳng định:</strong> Mô tả (dữ liệu hiện có), Khái quát (từ mẫu → tổng thể), Nhân quả (tác động can thiệp), Dự đoán (ước lượng y mới từ x).",
+      "<strong>Phân loại biến theo ý nghĩa:</strong> Định danh (nhãn không thứ tự) · Thứ bậc (có thứ tự) · Định lượng rời rạc / liên tục.",
+      "<strong>Đơn vị quan sát:</strong> Hỏi xem 1 hàng trong bảng đại diện cho đối tượng nào trước khi gộp tính."
+    ],
+    formula: "Kiểm tra Python: df.groupby('sv_id')['diem'].mean()\ndtype (int64/object) ≠ loại biến thống kê!",
+    example: "Bảng 30 dòng đo 3 lần trên mỗi sinh viên ⇒ thực chất chỉ có <strong>30 / 3 = 10 sinh viên</strong>. Muốn so sánh sinh viên phải gộp theo người trước.",
+    trap: "Cột <code>server_id</code> hay <code>ma_sv</code> lưu kiểu <code>int64</code> vẫn là biến <strong>định danh</strong>, tuyệt đối không tính trung bình hay độ lệch chuẩn."
+  },
+  {
+    w: 2, clo: "CLO1", scope: "gk",
+    title: "Tóm tắt Phân loại, Số liệu & Boxplot",
+    bullets: [
+      "<strong>3 tỷ lệ bảng chéo:</strong> Đồng thời (<code>nᵢⱼ/N</code>), Biên (<code>nᵢ·/N</code>), Có điều kiện (<code>nᵢⱼ/n·ⱼ</code> — mẫu số chỉ là nhóm điều kiện).",
+      "<strong>Hàm mất mát:</strong> <code>L₁ = ∑|xᵢ−c|</code> đạt cực tiểu tại <strong>Trung vị (Med)</strong>; <code>L₂ = ∑(xᵢ−c)²</code> đạt cực tiểu tại <strong>Trung bình (x̄)</strong>.",
+      "<strong>Đo phân tán:</strong> Dùng <code>SD</code> đi cùng <code>x̄</code> (nhạy ngoại lệ) và <code>IQR = Q₃ − Q₁</code> đi cùng <code>Med</code> (bền vững)."
+    ],
+    formula: "s² = ∑(xᵢ − x̄)² / (n − 1)  ⇒  np.var(x, ddof=1)\nHàng rào Boxplot: [Q₁ − 1.5·IQR , Q₃ + 1.5·IQR]",
+    example: "Nhóm A lỗi <code>8/20</code> (40%), nhóm B lỗi <code>12/60</code> (20%) ⇒ tỷ lệ chung cả 80 máy là <strong>(8+12)/(20+60) = 25%</strong>, không lấy trung bình cộng (40%+20%)/2.",
+    trap: "Đầu râu trên Boxplot (<code>whis=1.5</code>) dừng tại <strong>điểm dữ liệu thực tế lớn nhất ≤ Q₃ + 1.5·IQR</strong>, không vẽ ngang vạch hàng rào nếu không có điểm tại đó."
+  },
+  {
+    w: 3, clo: "CLO1", scope: "gk",
+    title: "Đồ thị plotnine, Histogram mật độ & Nghịch lý Simpson",
+    bullets: [
+      "<strong>Histogram mật độ:</strong> Trục tung là <code>mật độ = tỷ lệ / độ rộng bin</code>, để <strong>diện tích thanh = tỷ lệ</strong> quan sát (quan trọng khi độ rộng bin khác nhau).",
+      "<strong>Ngữ pháp plotnine:</strong> Ánh xạ theo cột dữ liệu đặt trong <code>aes(...)</code>; thuộc tính cố định đặt ngoài <code>aes()</code>.",
+      "<strong>Nghịch lý Simpson:</strong> Xu hướng ở từng tầng bị đảo ngược khi gộp chung vì tỷ trọng nhóm giữa các tầng chênh lệch mạnh."
+    ],
+    formula: "Mật độ = tỷ lệ / bề rộng khoảng\nggplot(df, aes(x='gio', color='nhom')) + geom_point(alpha=0.5)",
+    example: "Một bin rộng <code>4</code> đơn vị chứa <code>20%</code> dữ liệu ⇒ chiều cao mật độ = <code>0.20 / 4 = 0.05</code> (vẽ cao 0.20 sẽ làm diện tích phình gấp 4 lần).",
+    trap: "Đưa màu hằng số vào trong <code>aes(color='blue')</code> sẽ bị plotnine hiểu nhầm là biến chuỗi tên là 'blue' và tự tạo chú giải sai màu."
+  },
+  {
+    w: 4, clo: "CLO1", scope: "gk",
+    title: "Tương quan Pearson & Hồi quy tuyến tính OLS mô tả",
+    bullets: [
+      "<strong>Hệ số tương quan <code>r ∈ [−1, 1]</code>:</strong> Đo mức độ & chiều <em>liên hệ tuyến tính</em>; không có đơn vị; không đổi khi nhân dương hay cộng hằng số.",
+      "<strong>Đường OLS:</strong> Cực tiểu hóa <code>SSE = ∑(yᵢ−ŷᵢ)²</code>, luôn đi qua <code>(x̄, ȳ)</code>; tổng phần dư <code>∑(yᵢ−ŷᵢ) = 0</code>.",
+      "<strong>Hồi quy bội & biến giả:</strong> Hệ số <code>bⱼ</code> nghĩa là thay đổi dự đoán khi <code>xⱼ</code> tăng 1 đơn vị và <em>giữ cố định các biến còn lại</em>."
+    ],
+    formula: "b₁ = r · (s_y / s_x)  |  b₀ = ȳ − b₁·x̄  |  eᵢ = yᵢ − ŷᵢ\nBiến giả: ŷ = b₀ + b₁x + b₂D ⇒ 2 đường song song lệch b₂",
+    example: "<code>x̄=5, ȳ=30, s_x=2, s_y=10, r=0.8</code> ⇒ <code>b₁ = 0.8×10/2 = 4</code>, <code>b₀ = 30 − 4×5 = 10</code> ⇒ tại <code>x=6</code>, <code>ŷ = 34</code>.",
+    trap: "Đường OLS <code>y ~ x</code> và <code>x ~ y</code> <strong>không</strong> phải hàm ngược của nhau (<code>b_{y|x}·b_{x|y} = r²</code>); <code>r = 0</code> vẫn có thể có quan hệ phi tuyến."
+  },
+  {
+    w: 5, clo: "CLO2", scope: "gk",
+    title: "Biến cố, Xác suất có điều kiện & Định lý Bayes",
+    bullets: [
+      "<strong>Đếm đồng khả năng:</strong> Phân biệt kết quả có thứ tự (2 xúc xắc có 36 cặp, tổng 2..12 không đồng khả năng).",
+      "<strong>3 quy tắc vàng:</strong> Cộng tổng quát, Nhân tổng quát (thu hẹp mẫu số khi có điều kiện), Phần bù (<code>1 − P(Aᶜ)</code> cho bài <em>ít nhất một</em>).",
+      "<strong>Công thức Toàn phần & Bayes:</strong> Cập nhật xác suất nguyên nhân sau khi biết bằng chứng mới."
+    ],
+    formula: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)  |  P(A|B) = P(A∩B)/P(B)\nBayes: P(H|E) = P(E|H)P(H) / [P(E|H)P(H) + P(E|Hᶜ)P(Hᶜ)]",
+    example: "40 người đi xe buýt có 10 người muộn; 60 người còn lại có 6 muộn ⇒ <code>P(muộn | buýt) = 10/40 = 25%</code> (chỉ xét mẫu số 40 người đi buýt).",
+    trap: "<strong>Xung khắc</strong> (<code>P(A∩B)=0</code>) khác hoàn toàn <strong>Độc lập</strong> (<code>P(A∩B)=P(A)P(B)</code>). Hai biến cố có xác suất > 0 không thể vừa xung khắc vừa độc lập. Tránh đảo <code>P(Bệnh|+)</code> thành <code>P(+|Bệnh)</code>."
+  },
+  {
+    w: 6, clo: "CLO2", scope: "gk",
+    title: "Biến ngẫu nhiên rời rạc & 4 Phân phối kinh điển",
+    bullets: [
+      "<strong>PMF & CDF:</strong> <code>p(x) ≥ 0, ∑p(x)=1</code>; hàm phân phối tích lũy <code>F(t) = P(X ≤ t)</code> (luôn dùng dấu ≤).",
+      "<strong>Nhị thức Binom(n, p):</strong> <code>n</code> phép thử độc lập, xác suất <code>p</code> cố định (rút <em>có hoàn lại</em>).",
+      "<strong>Siêu bội Hypergeom(M, K, N):</strong> Rút <code>N</code> mẫu <em>không hoàn lại</em> từ tổng thể <code>M</code> có <code>K</code> phần tử tốt. <strong>Poisson(λ):</strong> Đếm số sự kiện với trung bình <code>λ</code>."
+    ],
+    formula: "binom.pmf(k, n, p)  |  poisson.pmf(k, mu=λ)\nhypergeom.pmf(k, M, n, N)  [M=tổng, n=K tốt, N=cỡ mẫu!]",
+    example: "Lô 40 SP có 6 lỗi, kiểm tra 5 SP không hoàn lại ⇒ xác suất gặp <code>k</code> lỗi dùng <code>hypergeom.pmf(k, 40, 6, 5)</code>, không dùng <code>binom</code>.",
+    trap: "Nhầm thứ tự tham số <code>hypergeom.pmf(k, M, n, N)</code> hoặc quên đổi <code>λ</code> tỷ lệ theo khoảng thời gian/không gian mới."
+  },
+  {
+    w: 7, clo: "CLO2", scope: "gk",
+    title: "Kỳ vọng, Phương sai, Biến liên tục & CLT",
+    bullets: [
+      "<strong>Tuyến tính kỳ vọng:</strong> <code>E(aX + bY) = aE(X) + bE(Y)</code> luôn đúng kể cả khi phụ thuộc.",
+      "<strong>Phương sai biến đổi:</strong> Cộng hằng số không đổi Var; với X, Y độc lập thì <strong>hiệu vẫn cộng Var</strong>: <code>Var(X−Y) = Var(X)+Var(Y)</code>.",
+      "<strong>Liên tục & CLT:</strong> Chuẩn <code>N(μ, σ)</code>, Đều, Mũ (<em>tính không nhớ</em> <code>P(X>s+t|X>s)=P(X>t)</code>). Trung bình mẫu <code>X̄</code> có <code>SE = σ/√n</code> xấp xỉ chuẩn khi <code>n</code> lớn."
+    ],
+    formula: "Var(aX + b) = a²Var(X)  |  SE(X̄) = σ / √n\nnorm(loc=μ, scale=σ)  |  rng.exponential(scale=1/λ)",
+    example: "<code>SD(X)=12</code>, <code>n=144</code> ⇒ <code>SE(X̄) = 12/√144 = 1</code>. Hai biến độc lập cùng phương sai 9 ⇒ <code>Var(X₁ − X₂) = 9 + 9 = 18</code> ⇒ <code>SD = √18</code>.",
+    trap: "<strong>2 bẫy SciPy/NumPy:</strong> <code>norm(loc, scale)</code> truyền <strong>SD σ</strong> (không truyền phương sai σ²); <code>exponential(scale)</code> truyền <strong>1/λ</strong> (không truyền λ)."
+  },
+  {
+    w: 8, clo: "CLO1–2", scope: "gk",
+    title: "Tổng ôn & Chiến thuật thi Giữa kỳ (60 phút · 10 câu)",
+    bullets: [
+      "<strong>Cấu trúc chuẩn:</strong> 60 phút · 10 câu chia đều <strong>5.0đ CLO1 (Tuần 1–4) + 5.0đ CLO2 (Tuần 5–7)</strong>. Tuần 8 không có Slide/PDF mới riêng.",
+      "<strong>Quy trình giải 3 bước:</strong> (1) Xác định biến & cơ chế lấy mẫu → (2) Chọn công thức / phân phối + kiểm điều kiện → (3) Kết luận đúng đơn vị & ngữ cảnh.",
+      "<strong>Quản lý nhịp làm bài:</strong> ~4–6 phút/câu; đánh dấu câu tính dài để làm lượt 2."
+    ],
+    formula: "Rà nhanh Python: np.std(..., ddof=1) | whis=1.5\n1 − F(k−1) = P(X ≥ k) với biến rời rạc nguyên",
+    example: "Gặp câu 4 ý Đ/S đọc DataFrame: luôn kiểm tra ngay câu đầu xem cột mã ID có bị xem là biến định lượng hay không và 1 dòng có bị lặp đối tượng không.",
+    trap: "Quên trừ 1 khi lấy phần bù rời rạc <code>P(X ≥ 3) = 1 − binom.cdf(2, n, p)</code> (chứ không phải <code>cdf(3)</code>)."
+  },
+  {
+    w: 9, clo: "CLO3", scope: "ck",
+    title: "Từ Mẫu đến Quần thể & Khoảng tin cậy (CI)",
+    bullets: [
+      "<strong>3 phân phối tách bạch:</strong> Quần thể (tham số cố định <code>μ, p</code>), Dữ liệu 1 mẫu (<code>x̄, s</code>), Phân phối mẫu (dao động của <code>x̄, p̂</code> qua nhiều mẫu, đo bằng <code>SE</code>).",
+      "<strong>Ý nghĩa Khoảng tin cậy 95%:</strong> 95% là độ tin cậy của <em>quy trình lặp lại</em> (95% số khoảng sẽ phủ tham số thật <code>μ</code>), không phải xác suất 1 cá thể rơi vào khoảng.",
+      "<strong>Tìm cỡ mẫu tối thiểu:</strong> Muốn giảm <code>SE</code> 2 lần cần tăng cỡ mẫu <code>n</code> lên <strong>4 lần</strong>; tìm <code>n</code> luôn làm tròn lên."
+    ],
+    formula: "CI(μ) = x̄ ± t*·(s/√n)  |  CI(p) = p̂ ± z*·√[p̂(1−p̂)/n]\nCỡ mẫu biên sai số E: n = ceil((z*·σ / E)²)",
+    example: "<code>x̄ = 50, s = 10, n = 100</code> ⇒ <code>SE = 10/10 = 1</code> ⇒ KTC 95% cho <code>μ</code> xấp xỉ <code>50 ± 1.96×1 = (48.04, 51.96)</code>.",
+    trap: "Diễn giải sai '95% người trong tổng thể có giá trị thuộc KTC'; dùng <code>s</code> thay cho <code>SE = s/√n</code>; mẫu tiện lợi cỡ lớn vẫn giữ nguyên độ chệch (bias)."
+  },
+  {
+    w: 10, clo: "CLO3", scope: "ck",
+    title: "Bootstrap & Mở đầu Kiểm định giả thuyết",
+    bullets: [
+      "<strong>Bootstrap:</strong> Coi mẫu hiện có như quần thể, rút lại <strong>cỡ n có hoàn lại</strong> <code>B</code> lần (<code>B</code> lớn giảm nhiễu mô phỏng, không bù cỡ mẫu <code>n</code> nhỏ hoặc mẫu thiên lệch).",
+      "<strong>Bootstrap vs Hoán vị:</strong> Bootstrap lấy tâm quanh ước lượng mẫu (<code>x̄, p̂</code>) để ước lượng sai số/CI; Hoán vị giữ kết quả và tráo nhãn dưới <strong>H₀</strong> (tâm = 0).",
+      "<strong>p-value:</strong> Xác suất quan sát thống kê cực đoan ít nhất bằng mẫu <em>nếu H₀ đúng</em> — chọn chiều Hₐ trước khi xem dữ liệu."
+    ],
+    formula: "rng.choice(x, size=(B, n), replace=True) → ddof=1\n1 tỷ lệ dưới H₀: Z = (p̂ − p₀) / √[p₀(1−p₀)/n]",
+    example: "Kiểm định <code>H₀: p = 0.6</code> trên 120 tín hiệu đúng 84 (<code>p̂ = 0.7</code>) ⇒ mẫu số sai số chuẩn <strong>bắt buộc dùng p₀ = 0.6</strong>: <code>SE₀ = √(0.6×0.4/120)</code>.",
+    trap: "Rút <code>n</code> phần tử từ <code>n</code> phần tử <em>không hoàn lại</em> chỉ hoán đổi thứ tự nên trung bình không dao động! Tuyệt đối không hiểu <code>p-value = P(H₀ đúng)</code>."
+  },
+  {
+    w: 11, clo: "CLO3", scope: "ck",
+    title: "Kiểm định Hai nhóm, Bảng χ², Sai lầm I–II & Power",
+    bullets: [
+      "<strong>Hai tỷ lệ & Ghép cặp:</strong> So 2 tỷ lệ dùng tỷ lệ gộp <code>p̂_gộp = (x₁+x₂)/(n₁+n₂)</code> trong <code>SE₀</code>; dữ liệu trước–sau trên cùng đối tượng dùng Paired t-test (<code>dᵢ = x₁ᵢ − x₂ᵢ</code>).",
+      "<strong>Kiểm định χ²:</strong> <code>χ² = ∑(O−E)²/E</code> trên số đếm, bậc tự do <code>(r−1)(c−1)</code> với bảng hai chiều; điều kiện <strong>tần số kỳ vọng E ≥ 5</strong>.",
+      "<strong>Sai lầm & Power:</strong> Loại I (<code>α</code>) = bác bỏ <code>H₀</code> khi <code>H₀</code> đúng; Loại II (<code>β</code>) = bỏ sót <code>H₀</code> sai. Lực kiểm định <strong>Power = 1 − β</strong>."
+    ],
+    formula: "Eᵢⱼ = (Tổng hàng i × Tổng cột j) / N\nχ² = ∑(O − E)² / E  |  Power = 1 − β",
+    example: "100 lần thử có <code>O=(60, 40)</code> với <code>H₀=(0.5, 0.5)</code> ⇒ <code>E=(50, 50)</code> ⇒ <code>χ² = 10²/50 + (−10)²/50 = 4</code> (chú ý kiểm tra <code>E ≥ 5</code> chứ không nhìn <code>O</code>).",
+    trap: "Nhầm <code>Power = 1 − α</code>; dùng <code>p > 0.05</code> để khẳng định 'chứng minh H₀ đúng'; nhầm ý nghĩa thống kê (p nhỏ do n rất lớn) với ý nghĩa thực tiễn."
+  },
+  {
+    w: 12, clo: "CLO4", scope: "ck",
+    title: "Suy luận nhân quả & Dữ liệu quan sát",
+    bullets: [
+      "<strong>Kết quả tiềm năng (Phản thực):</strong> Tác động cá thể <code>τᵢ = Yᵢ(1) − Yᵢ(0)</code>; chỉ thấy 1 trạng thái thực. Liên hệ: <code>ATE = P(Z=1)·ATT + P(Z=0)·ATC</code>.",
+      "<strong>3 giả định nhận diện từ quan sát:</strong> (1) <strong>SUTVA</strong> (không can thiệp chéo, nhất quán), (2) <strong>Ignorability</strong> (không còn biến nhiễu chưa đo trong tầng X), (3) <strong>Positivity</strong> (<code>0 < P(Z=1|X=x) < 1</code>).",
+      "<strong>Ước lượng:</strong> Chuẩn hóa theo tầng theo cơ cấu tổng thể mục tiêu hoặc ghép cặp (matching theo z-score khoảng cách Euclid trên X)."
+    ],
+    formula: "ATE_chuẩn hóa = ∑ₓ [Ȳ₁,ₓ − Ȳ₀,ₓ] · P(X = x)\nGhép cặp chuẩn: (X − mean(X)) / std(X, ddof=0)",
+    example: "Khảo sát app học từ vựng thấy nhóm dùng app hơn thô +10đ, nhưng chia tầng theo GPA thì từng tầng chênh lệch đều âm ⇒ do SV giỏi chọn dùng app nhiều hơn (nhiễu GPA).",
+    trap: "Chuẩn hóa hay ghép cặp chỉ khử được biến nhiễu <strong>đã quan sát X</strong>; nếu bác sĩ chọn thuốc dựa vào đánh giá ngầm không ghi hồ sơ, Ignorability vẫn bị vi phạm."
+  },
+  {
+    w: 13, clo: "CLO4", scope: "ck",
+    title: "Thiết kế thí nghiệm (RCT) & Nghiên cứu Cohort / Case–Control",
+    bullets: [
+      "<strong>Thiết kế RCT:</strong> Ngẫu nhiên hoàn toàn (CRD), <strong>Phân khối (Block)</strong> theo đặc điểm nền rồi chia ngẫu nhiên trong từng khối, <strong>Phân cụm (Cluster)</strong> gán cả lớp/bệnh viện.",
+      "<strong>Đơn vị thí nghiệm vs quan sát:</strong> Cấp nào được bốc thăm gán ngẫu nhiên thì cấp đó là <em>đơn vị thí nghiệm độc lập</em>.",
+      "<strong>Quan sát Dịch tễ & Thời gian:</strong> <strong>Cohort</strong> (theo phơi nhiễm → tính được <code>RD, RR</code>); <strong>Case–Control</strong> (chọn sẵn bệnh/chứng → chỉ tính hợp lệ <code>OR</code>). <strong>DID</strong> cần xu hướng song song."
+    ],
+    formula: "RD = p₁ − p₀  |  RR = p₁ / p₀  |  OR = (a·d) / (b·c)\nDID = (Ȳ₁,sau − Ȳ₁,trước) − (Ȳ₀,sau − Ȳ₀,trước)",
+    example: "Gán ngẫu nhiên phương pháp dạy theo 10 lớp học (mỗi lớp 30 SV) ⇒ số lần lặp độc lập thực chất là <strong>10 lớp</strong>, không phải 300 sinh viên.",
+    trap: "Tính thẳng <code>RR</code> hay nguy cơ tuyệt đối trên thiết kế <strong>Case–Control</strong> (do tỷ lệ bệnh/chứng bị cố định lúc chọn mẫu nên chỉ tính được <code>OR</code>!)."
+  },
+  {
+    w: 14, clo: "CLO4", scope: "ck",
+    title: "Kiểm định, Đánh giá & Cải thiện mô hình hồi quy",
+    bullets: [
+      "<strong>Kiểm định ý nghĩa hệ số:</strong> Thống kê <code>T = r√(n−2)/√(1−r²)</code> hay <code>T = b₁/SE(b₁)</code> theo phân phối <code>t(df = n − 2)</code>; đánh giá độ khớp bằng <code>R²</code>, <code>RSE</code> và đồ thị phần dư.",
+      "<strong>Đa cộng tuyến (VIF):</strong> <code>VIFⱼ = 1 / (1 − Rⱼ²)</code>; ngưỡng kinh nghiệm <strong>VIF > 5</strong> cảnh báo biến thừa/cộng tuyến cao.",
+      "<strong>Chọn biến & Mô hình mở rộng:</strong> <code>R² hiệu chỉnh</code> phạt số biến <code>p</code> (có thể giảm nếu thêm biến vô ích); thêm biến giả <code>D</code> (dịch tung độ) và <strong>tương tác <code>x·D</code></strong> (đổi độ dốc)."
+    ],
+    formula: "R² = 1 − RSS/TSS  |  RSE = √[RSS/(n − p − 1)]\nR²_adj = 1 − [RSS/(n−p−1)]/[TSS/(n−1)]  |  VIF = 1/(1−Rⱼ²)\nPython: variance_inflation_factor(sm.add_constant(X).values, j)",
+    example: "Hồi quy biến <code>x₁</code> theo các biến còn lại được <code>R₁² = 0.84</code> ⇒ <code>VIF₁ = 1/(1−0.84) = 6.25 > 5</code> ⇒ cảnh báo đa cộng tuyến đáng kể.",
+    trap: "Quên truyền <code>sm.add_constant(X)</code> vào hàm tính VIF của <code>statsmodels</code>; tin nhầm <code>R²</code> thường khi so 2 mô hình có số biến khác nhau."
+  },
+  {
+    w: 15, clo: "CLO4", scope: "ck",
+    title: "Đánh giá ngoài mẫu, Cross-Validation & Hồi quy Logistic",
+    bullets: [
+      "<strong>Chống quá khớp (Overfitting):</strong> Sai số trên tập huấn luyện luôn giảm khi tăng bậc, phải chọn mô hình theo <strong>RMSE kiểm định chéo k-fold (CV)</strong> / tập test.",
+      "<strong>Hồi quy Logistic:</strong> Mô hình hóa <code>log-odds (η) = log(p/(1−p)) = b₀ + b₁x₁ + ...</code>; chuyển thành xác suất <code>p̂ = 1 / (1 + e⁻ᶯ)</code>.",
+      "<strong>Ngưỡng & Ma trận nhầm lẫn:</strong> Hạ ngưỡng cắt <code>p̂ ≥ c</code> tăng <strong>Recall</strong> (bắt đủ ca dương) nhưng thường giảm <strong>Precision</strong>."
+    ],
+    formula: "RMSE_test = √(RSS_test / n_test)  |  odds = p / (1 − p)\nxⱼ tăng 1 đơn vị ⇒ odds nhân e^{bⱼ} lần\nPrecision = TP/(TP+FP)  |  Recall = TP/(TP+FN)",
+    example: "Mô hình logistic <code>log-odds = −4 + 0.08x</code>: tại <code>x = 50</code> có <code>η = 0</code> ⇒ <code>odds = 1 ⇒ p̂ = 0.50</code>. Với <code>b = 0.25</code>, tăng <code>x</code> thêm 1 đơn vị nhân odds lên <code>e⁰·²⁵ ≈ 1.284</code>.",
+    trap: "Hiểu nhầm <code>e^{b}</code> là nhân trực tiếp xác suất <code>p</code> (thực ra nhân <strong>odds</strong>); dùng Accuracy khi dữ liệu lệch 99%–1% thay cho Precision / Recall."
+  }
+];
+
+function jumpToLessonChapter(id) {
+  if (state.lessonFilter !== "all") {
+    state.lessonFilter = "all";
+    saveState();
+    renderMasterLessons();
+  }
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function jumpToLessonWeek(w) {
+  const scope = w <= 8 ? "gk" : "ck";
+  if (state.lessonFilter !== "all" && state.lessonFilter !== scope) {
+    state.lessonFilter = "all";
+    saveState();
+    renderMasterLessons();
+  }
+  const el = document.getElementById("lesson-w" + w);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.add("flash-focus");
+    setTimeout(() => el.classList.remove("flash-focus"), 1100);
+  }
+}
+
+function setLessonFilter(filter) {
+  state.lessonFilter = filter;
+  saveState();
+  renderMasterLessons();
+}
+
+function answerMasterQuiz(w, optIdx, key, why) {
+  const btns = document.querySelectorAll(`#lq-ans-${w} .lesson-opt`);
+  btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === optIdx)));
+  const fb = document.getElementById(`lq-fb-${w}`);
+  if (fb) {
+    fb.style.color = optIdx === key ? "var(--good)" : "var(--bad)";
+    fb.textContent = (optIdx === key ? "✓ Chính xác! " : "✕ Chưa đúng. ") + why;
+  }
+}
+
+function renderCheatsheetBlock() {
+  return `
+    <div class="chapter-banner" id="lesson-cheatsheet">
+      <h3>⚡ Bảng tra Công thức cốt lõi & 6 Bẫy Python 2026 (Tóm tắt 1 trang)</h3>
+      <span class="badge clo">CLO1 → CLO4</span>
+    </div>
+    <div class="cheatsheet-grid">
+      <div class="cheatsheet-card">
+        <h4>📊 Chương I · Mô tả & OLS (T1–4)</h4>
+        <div>• <code>L₁</code> min tại <strong>Med</strong>; <code>L₂</code> min tại <strong>x̄</strong></div>
+        <div>• <code>s = √[∑(x−x̄)²/(n−1)]</code> (<code>ddof=1</code>)</div>
+        <div>• Histogram: <code>mật độ = tỷ lệ / độ rộng bin</code></div>
+        <div>• OLS: <code>b₁ = r·s_y/s_x</code>, <code>b₀ = ȳ − b₁x̄</code>, <code>e = y − ŷ</code></div>
+      </div>
+      <div class="cheatsheet-card">
+        <h4>🎲 Chương II · Xác suất & Phân phối (T5–8)</h4>
+        <div>• <code>P(A|B) = P(A∩B)/P(B)</code>; Bayes cập nhật P(H|E)</div>
+        <div>• Xung khắc: <code>P(A∩B)=0</code> ≠ Độc lập: <code>P(A)P(B)</code></div>
+        <div>• <code>Var(X−Y) = Var(X)+Var(Y)</code> (X, Y độc lập)</div>
+        <div>• CLT: <code>SE(X̄) = σ/√n</code>; Mũ: không nhớ</div>
+      </div>
+      <div class="cheatsheet-card">
+        <h4>📐 Chương III · CI & Kiểm định (T9–11)</h4>
+        <div>• CI <code>p</code>: <code>p̂ ± z*√[p̂(1−p̂)/n]</code>; CI <code>μ</code>: dùng <code>t*</code></div>
+        <div>• Cỡ mẫu <code>n = ceil((z*σ/E)²)</code> (luôn làm tròn lên)</div>
+        <div>• 1 tỷ lệ dưới H₀: dùng <code>p₀</code> tính <code>SE₀</code></div>
+        <div>• <code>χ² = ∑(O−E)²/E</code> (check <code>E ≥ 5</code>); <code>Power = 1 − β</code></div>
+      </div>
+      <div class="cheatsheet-card">
+        <h4>🧪 Chương IV · Nhân quả, VIF & Logistic (T12–15)</h4>
+        <div>• Nhân quả: <code>ATE = P(Z=1)ATT + P(Z=0)ATC</code> · SUTVA / Ignorability / Positivity</div>
+        <div>• <strong>Cohort:</strong> RD, RR · <strong>Case–Control:</strong> chỉ tính <code>OR</code></div>
+        <div>• <code>VIF = 1/(1−Rⱼ²) > 5</code>; <code>R²_adj</code> dùng <code>n−p−1</code></div>
+        <div>• Logistic: <code>e^{bⱼ}</code> nhân <strong>odds</strong> <code>p/(1−p)</code></div>
+      </div>
+      <div class="cheatsheet-card" style="grid-column: 1 / -1; background: var(--warn-bg); border-color: rgba(217,119,6,0.35);">
+        <h4>🐍 6 Bẫy Code Python / SciPy hay mất điểm nhất</h4>
+        <div>(1) <code>scipy.stats.hypergeom.pmf(k, M, n, N)</code> — M=tổng thể, n=số tốt K, N=cỡ mẫu rút. · (2) <code>scipy.stats.norm(loc=μ, scale=σ)</code> — tham số <code>scale</code> là <strong>SD σ</strong>, không phải σ². · (3) <code>rng.exponential(scale=1/λ)</code> — tham số <code>scale</code> là trung bình <code>1/λ</code>. · (4) Độ lệch chuẩn mẫu Python mặc định <code>ddof=0</code>, phải ghi <code>ddof=1</code>. · (5) <code>plotnine</code>: thuộc tính cố định (<code>color='blue'</code>) đặt <strong>ngoài</strong> <code>aes()</code>. · (6) <code>variance_inflation_factor(X, j)</code> bắt buộc có cột hằng <code>sm.add_constant(X)</code>.</div>
+      </div>
+    </div>`;
+}
+
+const MASTER_SHORT_TITLES = [
+  "Đơn vị & Biến",
+  "Bảng & Boxplot",
+  "plotnine & Simpson",
+  "r & OLS mô tả",
+  "Xác suất & Bayes",
+  "Rời rạc & 4 PP",
+  "E, Var, Chuẩn & CLT",
+  "Ôn tập GK",
+  "Mẫu & CI",
+  "Bootstrap & p-value",
+  "χ² & Power",
+  "Suy luận nhân quả",
+  "RCT & Cohort/OR",
+  "VIF & R²_adj",
+  "CV & Logistic"
+];
+
+function renderMasterLessons() {
+  const filter = state.lessonFilter || "all";
+  const tabs = document.querySelectorAll("#masterLessonTabs .master-tab");
+  const filterKeys = ["all", "gk", "ck", "formulas"];
+  tabs.forEach((btn, idx) => btn.classList.toggle("active", filterKeys[idx] === filter));
+
+  const jumpStrip = $("weekJumpStrip");
+  if (jumpStrip) {
+    jumpStrip.style.display = filter === "formulas" ? "none" : "flex";
+    const visibleWeeks = filter === "gk" ? MASTER_LESSONS.slice(0, 8) : (filter === "ck" ? MASTER_LESSONS.slice(8) : MASTER_LESSONS);
+    jumpStrip.innerHTML = visibleWeeks.map(item =>
+      `<button class="week-pill ${item.scope}" onclick="jumpToLessonWeek(${item.w})">T${item.w} · ${esc(MASTER_SHORT_TITLES[item.w - 1])}</button>`
+    ).join("");
+  }
+
+  const body = $("masterLessonBody");
+  if (!body) return;
+
+  if (filter === "formulas") {
+    body.innerHTML = renderCheatsheetBlock();
+    return;
+  }
+
+  const activeChapters = MASTER_CHAPTERS.filter(ch => {
+    if (filter === "gk") return ch.id === "ch1" || ch.id === "ch2";
+    if (filter === "ck") return ch.id === "ch3" || ch.id === "ch4";
+    return true;
+  });
+
+  const chaptersHtml = activeChapters.map(ch => {
+    const cardsHtml = ch.weeks.map(w => {
+      const m = MASTER_LESSONS[w - 1];
+      const [, , , q, opts, key, why] = APP_LESSONS[w - 1];
+      const tag = String(w).padStart(2, "0");
+      const scopeLabel = w <= 7 ? "Giữa kỳ + Cuối kỳ" : (w === 8 ? "Ôn thi Giữa kỳ" : "Cuối kỳ");
+      const optsHtml = opts.split("|").map((o, oi) =>
+        `<button class="lesson-opt" onclick="answerMasterQuiz(${w}, ${oi}, ${key}, ${JSON.stringify(why).replace(/"/g, "&quot;")})">${esc(o)}</button>`
+      ).join("");
+      return `
+        <article class="glass-card lesson-unit" id="lesson-w${w}">
+          <div class="lesson-unit-head">
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="badge clo">TUẦN ${tag}</span>
+              <span class="badge">${m.clo}</span>
+            </div>
+            <span class="badge time">${scopeLabel}</span>
+          </div>
+          <h4 class="lesson-unit-title">${esc(m.title)}</h4>
+          <div class="lesson-two-col">
+            <div>
+              <ul class="lesson-bullets">${m.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+              <div class="lesson-formula-box">${esc(m.formula).replace(/\n/g, "<br>")}</div>
+            </div>
+            <div>
+              <div class="lesson-example"><strong>💡 Ví dụ nhanh:</strong> ${m.example}</div>
+              <div class="lesson-trap-box"><strong>⚠️ Tránh bẫy:</strong> ${m.trap}</div>
+            </div>
+          </div>
+          <div class="lesson-quiz-bar">
+            <span class="lesson-quiz-q">Tự kiểm tra: ${esc(q)}</span>
+            <div class="lesson-answers" id="lq-ans-${w}">${optsHtml}</div>
+            <p class="lesson-feedback" id="lq-fb-${w}" role="status"></p>
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <div class="chapter-banner" id="${ch.id}">
+        <h3>${esc(ch.title)}</h3>
+        <span class="badge clo">${esc(ch.tag)}</span>
+      </div>
+      ${cardsHtml}`;
+  }).join("");
+
+  body.innerHTML = chaptersHtml + (filter === "all" ? renderCheatsheetBlock() : "");
+}
+
 const WEEK8_SESSIONS = [
   ["Thứ hai · 90 phút","45 phút rà lại tóm tắt Tuần 1–7 & Bảng tra Z/t/χ² + 45 phút ôn 6 bẫy Python/SciPy thường gặp."],
   ["Thứ tư · 120 phút","60 phút thi thử bấm giờ Đề GK-01 + 60 phút tự chấm, đọc giải thích chi tiết & chữa bài PDF Tuần 4–7."],
@@ -2877,65 +3480,7 @@ function renderLessonAndSchedule() {
   const w = Number($("weekSelect").value);
   state.week = w;
   saveState();
-  const [title, idea, example, q, opts, key, why] = APP_LESSONS[w - 1];
-  const tag = String(w).padStart(2, "0");
-  const weekDocs = APP_RESOURCES.filter(p => p.includes("week" + tag) || p.includes("set_" + tag));
-  const docs = w === 1 ? ["SlideBaiGiang/week00.pdf", ...weekDocs] : weekDocs;
-  const hlWeek = w === 12 ? 13 : (w === 13 ? 12 : w);
-  const courseDeep = `Hoc_lieu_MAT1052_UET.html#lesson/${hlWeek}/`;
-
-  let extraCourseChips = "";
-  if (w === 12) {
-    extraCourseChips = hrefExt("Hoc_lieu_MAT1052_UET.html#lesson/12/learn", "🔗 Học liệu Bài 12: Phản thực & Causal");
-  } else if (w === 13) {
-    extraCourseChips = hrefExt("Hoc_lieu_MAT1052_UET.html#lesson/13/learn", "🔗 Học liệu Bài 13: Cohort & Case–Control");
-  }
-
-  let weekNote = "";
-  if (w === 8) {
-    weekNote = `<div class="lesson-note"><strong>📌 Lưu ý Tuần 8:</strong> Tuần ôn tập & thi Giữa kỳ nên <em>không có Slide/PDF bài tập riêng</em>. Lịch tự học bên dưới đã chuyển sang bộ đề GK-01, GK-02 và tổng ôn Tuần 1–7.</div>`;
-  } else if (w === 12) {
-    weekNote = `<div class="lesson-note"><strong>📌 Đối chiếu Slide 2026 & Đề cương:</strong> Slide Tuần 12 trình bày <em>Quan hệ nhân quả & Dữ liệu quan sát</em> (mục 4.1 & 4.4–4.5), nên liên kết Học liệu mở thẳng Bài 13 (Quan sát) kèm Bài 12 (Phản thực). <code>problem_set_12.pdf</code> bỏ đánh số 6–7 và lặp số 23–24 ở trang 7 — đã lập chỉ mục đầy đủ trong Kho bài tập.</div>`;
-  } else if (w === 13) {
-    weekNote = `<div class="lesson-note"><strong>📌 Đối chiếu Slide 2026 & Đề cương:</strong> Slide Tuần 13 trình bày <em>Thiết kế thí nghiệm (RCT) & Cohort / Case–Control</em> (mục 4.2–4.4), nên liên kết Học liệu ưu tiên Bài 12 (Thí nghiệm ngẫu nhiên) kèm Bài 13 (Quan sát).</div>`;
-  }
-
-  $("lessonCard").innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <span class="badge clo">TUẦN ${tag}</span>
-      <span class="badge time">${w <= 7 ? "Phạm vi Giữa kỳ + Cuối kỳ" : (w === 8 ? "Tuần thi Giữa kỳ" : "Phạm vi Cuối kỳ")}</span>
-    </div>
-    <h3 style="font-family:var(--serif); font-size:25px; margin:8px 0 6px;">${esc(title)}</h3>
-    <p style="margin:0 0 10px; max-width:82ch;">${esc(idea)}</p>
-    <div class="lesson-example"><strong>Ví dụ minh họa:</strong> ${esc(example)}</div>
-    ${weekNote}
-    <h4 style="margin:14px 0 6px;">Tự kiểm tra nhanh</h4>
-    <p style="margin:0 0 8px;">${esc(q)}</p>
-    <div class="lesson-answers" id="lessonAnswers"></div>
-    <p id="lessonFeedback" role="status" style="font-weight:700; min-height:22px; margin:6px 0 0;"></p>
-    <div class="link-row">
-      ${docs.map(p => hrefExt(p, p.includes("week00") ? "🧭 Tuần 0: Làm quen & Cài đặt" : (p.includes("Problem") ? "📄 Bài tập PDF" : (p.includes("plotnine") ? "📊 Slide plotnine" : "📑 Slide bài giảng")))).join("")}
-      ${APP_HUB_BANK.some(r => r.week === w) ? hrefExt(HUB_BASE_URL + "/?week=" + w, "🌐 Câu hỏi Study Hub") : ""}
-      ${hrefExt(courseDeep + "learn", "Bài giảng & mô phỏng")}
-      ${hrefExt(courseDeep + "practice", "🛠️ Thực hành tương tác")}
-      ${hrefExt(courseDeep + "quiz", "Quiz 10 câu Học liệu")}
-      ${hrefExt(courseDeep + "source", "💻 Mã nguồn Python")}
-      ${extraCourseChips}
-      ${APP_LOCAL_BANK.some(r => r[0] === w) ? `<a class="link-chip" href="#kho" onclick="filterBankWeek(${w})">🔎 Lọc bài tập PDF tuần ${w}</a>` : ""}
-    </div>`;
-
-  opts.split("|").forEach((o, i) => {
-    const b = document.createElement("button");
-    b.className = "lesson-opt";
-    b.textContent = o;
-    b.onclick = () => {
-      document.querySelectorAll("#lessonAnswers .lesson-opt").forEach(a => a.setAttribute("aria-pressed", String(a === b)));
-      const fb = $("lessonFeedback");
-      fb.style.color = i === key ? "var(--good)" : "var(--bad)";
-      fb.textContent = (i === key ? "✓ Chính xác! " : "✕ Chưa đúng. ") + why;
-    };
-    $("lessonAnswers").appendChild(b);
-  });
+  const [title] = APP_LESSONS[w - 1];
 
   // Sync 7-hour schedule for active week
   const totalSlots = APP_LESSONS.length * STUDY_SESSIONS.length;
@@ -3806,6 +4351,7 @@ function bootstrap() {
 
   $("bias").oninput = drawBinomial;
   drawBinomial();
+  renderMasterLessons();
   renderLessonAndSchedule();
   renderBank();
   renderFlashcard();
