@@ -1171,19 +1171,90 @@
     }
     .flag-btn.flagged { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
 
-    .q-prompt p { margin: 0 0 9px; }
-    .q-prompt p:last-child { margin-bottom: 0; }
-    .frac {
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+    }
+    .roadmap-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .roadmap-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo);
+      box-shadow: var(--shadow-hover);
+    }
+    .roadmap-title {
+      font-family: var(--serif);
+      font-size: 17.5px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.32;
+    }
+    .roadmap-sub {
+      margin: 0;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.48;
+      flex: 1;
+    }
+    .roadmap-meta {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .roadmap-go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 750;
+      text-decoration: none;
+      margin-top: 2px;
+    }
+    .roadmap-go:hover { filter: brightness(1.06); text-decoration: none; }
+    .m-frac, .frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       vertical-align: middle;
       margin: 0 3px;
-      font-size: 0.9em;
-      line-height: 1.1;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-size: 0.92em;
+      line-height: 1.12;
     }
-    .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 2px; }
-    .frac > span:last-child { padding: 2px 3px 0; }
+    .m-frac > .m-num, .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; display: block; text-align: center; }
+    .m-frac > .m-den, .frac > span:last-child { padding: 2px 4px 0; display: block; text-align: center; }
+    .m-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      margin: 0 3px;
+    }
+    .m-rad-svg { width: 0.7em; height: auto; flex-shrink: 0; display: block; }
+    .m-sqrt > .m-rad-body { border-top: 1.5px solid currentColor; padding: 2px 5px 1px 2px; margin-top: 0.6px; display: inline-flex; align-items: center; gap: 2px; }
+    .m-over { position: relative; display: inline-block; font-family: "Cambria Math", Georgia, serif; font-style: italic; padding: 0 1px; }
+    .m-bar::before { content: ""; position: absolute; top: 0.08em; left: 0.05em; right: 0.05em; border-top: 1.4px solid currentColor; }
+    .m-hat::before { content: "^"; position: absolute; top: -0.34em; left: 50%; transform: translateX(-50%) scaleX(1.15); font-style: normal; font-size: 0.84em; line-height: 1; }
+    .m-hat.m-hat-hi::before { top: -0.44em; }
+    .m-var { font-family: "Cambria Math", Georgia, serif; font-style: italic; }
+    .m-sum { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 0.95; }
+    .m-sum-sup, .m-sum-sub { font-size: 0.68em; min-height: 0.7em; }
+    .m-sum-sym { font-size: 1.2em; line-height: 1; }
+    .py-inline { font-family: var(--mono); font-size: 0.88em; background: var(--surface-soft); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; color: var(--indigo); }
+    .q-prompt p { margin: 0 0 9px; }
+    .q-prompt p:last-child { margin-bottom: 0; }
 
     .data-table {
       width: auto;
@@ -1727,8 +1798,8 @@
           Toàn bộ lộ trình 15 tuần học, thí nghiệm trực quan, <strong>4 đề luyện Giữa kỳ & Cuối kỳ (44 câu tự biên soạn có chấm điểm & giải thích)</strong>, ngân hàng hơn 1.000 bài tập, lịch tự học 105 giờ và thư viện tài liệu gốc — gọn trong một trang duy nhất.
         </p>
         <div class="hero-cta-row">
-          <a class="btn-primary" href="#hoc">📖 Đọc 1 bài tổng hợp 15 tuần ↓</a>
-          <a class="btn-secondary" href="#luyen-de">🎯 Vào phòng luyện đề GK & CK</a>
+          <a class="btn-primary" href="#hoc">📖 Khám phá 15 bài giảng tuần ↓</a>
+          <a class="btn-secondary" href="#luyen-de">🎯 Vào phòng luyện đề GK &amp; CK</a>
           <button class="btn-secondary" onclick="openRefModal()">📐 Bảng tra Z / t / χ²</button>
         </div>
         <div class="hero-metrics">
@@ -1760,41 +1831,40 @@
   <section id="hoc" class="section-block">
     <div class="section-head">
       <div>
-        <span class="section-kicker">📚 CẨM NANG TRỌN BỘ 15 TUẦN (TẤT CẢ TRONG 1)</span>
-        <h2>Bài học trọng tâm MAT1052</h2>
-        <p>Tất cả lý thuyết, công thức chuẩn, ví dụ giải nhanh, bẫy hay mất điểm và câu tự kiểm tra được tổng hợp gọn vào <strong>1 bài duy nhất</strong> — đọc liền mạch, không rối link ngoài.</p>
+        <span class="section-kicker">📚 LỘ TRÌNH BÀI GIẢNG 15 TUẦN</span>
+        <h2>Bài giảng chuyên sâu theo tuần</h2>
+        <p>Chọn tuần học để mở <strong>trang học tập riêng biệt</strong>: lý thuyết trực quan + hình vẽ minh họa + câu hỏi xen kẽ từng phần + bài tập tổng hợp cuối bài (hiện đáp án &amp; giải thích ngay lập tức).</p>
       </div>
     </div>
 
     <div class="master-controls">
       <div class="master-tabs" id="masterLessonTabs">
-        <button class="master-tab active" onclick="setLessonFilter('all')">📖 Cả 15 tuần (Tất cả trong 1)</button>
-        <button class="master-tab" onclick="setLessonFilter('gk')">🎯 Chỉ Giữa kỳ (T1–8)</button>
-        <button class="master-tab" onclick="setLessonFilter('ck')">🏁 Chỉ Cuối kỳ (T9–15)</button>
-        <button class="master-tab" onclick="setLessonFilter('formulas')">⚡ Bảng Công thức & 6 Bẫy Python</button>
+        <button class="master-tab active" onclick="setLessonFilter('all')">📖 Tất cả 15 tuần</button>
+        <button class="master-tab" onclick="setLessonFilter('gk')">🎯 Giữa kỳ (T1–8)</button>
+        <button class="master-tab" onclick="setLessonFilter('ck')">🏁 Cuối kỳ (T9–15)</button>
+        <button class="master-tab" onclick="setLessonFilter('formulas')">⚡ Bảng Công thức &amp; 6 Bẫy Python</button>
       </div>
     </div>
 
     <div class="chapter-map" id="chapterMap">
       <button class="chapter-tile" onclick="jumpToLessonChapter('ch1')">
         <strong>Chương I · Tuần 1–4</strong>
-        <span>Mô tả dữ liệu, Đồ thị plotnine & OLS · <em>50% GK / 20% CK</em></span>
+        <span>Mô tả dữ liệu, Đồ thị plotnine &amp; OLS · <em>50% GK / 20% CK</em></span>
       </button>
       <button class="chapter-tile" onclick="jumpToLessonChapter('ch2')">
         <strong>Chương II · Tuần 5–8</strong>
-        <span>Xác suất, Bayes, Binom/Hyper/Poisson & CLT · <em>50% GK / 20% CK</em></span>
+        <span>Xác suất, Bayes, Binom/Hyper/Poisson &amp; CLT · <em>50% GK / 20% CK</em></span>
       </button>
       <button class="chapter-tile" onclick="jumpToLessonChapter('ch3')">
         <strong>Chương III · Tuần 9–11</strong>
-        <span>Khoảng tin cậy, Bootstrap, Hoán vị, χ² & Power · <em>40% CK</em></span>
+        <span>Khoảng tin cậy, Bootstrap, Hoán vị, χ² &amp; Power · <em>40% CK</em></span>
       </button>
       <button class="chapter-tile" onclick="jumpToLessonChapter('ch4')">
         <strong>Chương IV · Tuần 12–15</strong>
-        <span>Nhân quả, RCT/Cohort/OR, VIF/R²_adj & Logistic · <em>20% CK</em></span>
+        <span>Nhân quả, RCT/Cohort/OR, VIF/R²<sub>hiệu chỉnh</sub> &amp; Logistic · <em>20% CK</em></span>
       </button>
     </div>
 
-    <div class="week-jump-strip" id="weekJumpStrip"></div>
     <div id="masterLessonBody"></div>
   </section>
 
@@ -2030,6 +2100,7 @@
 <!-- Load existing local bank & study-hub indices (safe fallback if standalone) -->
 <script src="hoc-lieu.js"></script>
 <script src="study-hub.js"></script>
+<script src="bai-giang-data.js"></script>
 
 <script>
 /* =========================================================================
@@ -2077,24 +2148,24 @@ const FLASHCARDS = [
   { id: "fc04", scope: "gk", w: "Tuần 02", q: "Đầu râu trên của Boxplot (whis=1.5) dừng ở đâu?", a: "Dừng tại <strong>giá trị quan sát lớn nhất ≤ Q₃ + 1.5·IQR</strong> (KHÔNG dừng ở đúng đường hàng rào nếu không có điểm dữ liệu tại đó)." },
   { id: "fc05", scope: "gk", w: "Tuần 03", q: "Nghịch lý Simpson xảy ra khi nào?", a: "Khi một nhóm thắng trên từng tầng phân nhóm nhưng thua khi gộp chung, do <strong>cơ cấu trọng số tầng</strong> giữa hai nhóm chênh lệch mạnh." },
   { id: "fc06", scope: "gk", w: "Tuần 03", q: "Mapping vs Setting trong plotnine?", a: "Ánh xạ theo cột dữ liệu đặt <strong>trong <code>aes(...)</code></strong>; hằng số cố định như <code>color='blue'</code>, <code>alpha=0.5</code> đặt <strong>ngoài <code>aes()</code></strong>." },
-  { id: "fc07", scope: "gk", w: "Tuần 04", q: "Hai đường hồi quy OLS (y theo x) và (x theo y) có ngược nhau không?", a: "<strong>Không!</strong> Chúng cắt nhau tại (x̄, ȳ) và thỏa mãn tích độ dốc <code>b_{y|x} · b_{x|y} = r²</code> (chỉ bằng 1 khi |r| = 1)." },
-  { id: "fc08", scope: "gk", w: "Tuần 05", q: "Phân biệt Xung khắc (Disjoint) và Độc lập (Independent)?", a: "Xung khắc: <code>P(A∩B) = 0</code>. Độc lập: <code>P(A∩B) = P(A)P(B)</code>. Hai biến cố xác suất dương không thể vừa xung khắc vừa độc lập." },
-  { id: "fc09", scope: "gk", w: "Tuần 05", q: "Công thức Bayes & lỗi nghịch đảo điều kiện P(A|B) vs P(B|A)?", a: "<code>P(B|A) = P(A|B)P(B) / P(A)</code>. Độ nhạy xét nghiệm <code>P(+|Bệnh)</code> khác hoàn toàn xác suất thực sự mắc bệnh <code>P(Bệnh|+)</code> khi bệnh hiếm." },
+  { id: "fc07", scope: "gk", w: "Tuần 04", q: "Hai đường hồi quy OLS (y theo x) và (x theo y) có ngược nhau không?", a: "<strong>Không!</strong> Chúng cắt nhau tại (x̄, ȳ) và thỏa mãn tích độ dốc <code>b<sub>y|x</sub> · b<sub>x|y</sub> = r²</code> (chỉ bằng 1 khi |r| = 1)." },
+  { id: "fc08", scope: "gk", w: "Tuần 05", q: "Phân biệt Xung khắc (Disjoint) và Độc lập (Independent)?", a: "Xung khắc: <code>P(A ∩ B) = 0</code>. Độc lập: <code>P(A ∩ B) = P(A)P(B)</code>. Hai biến cố xác suất dương không thể vừa xung khắc vừa độc lập." },
+  { id: "fc09", scope: "gk", w: "Tuần 05", q: "Công thức Bayes & lỗi nghịch đảo điều kiện P(A|B) vs P(B|A)?", a: `<code>P(B|A) = </code>${`<span class="m-frac"><span class="m-num">P(A|B)P(B)</span><span class="m-den">P(A)</span></span>`}. Độ nhạy xét nghiệm <code>P(+|Bệnh)</code> khác hoàn toàn xác suất thực sự mắc bệnh <code>P(Bệnh|+)</code> khi bệnh hiếm.` },
   { id: "fc10", scope: "gk", w: "Tuần 06", q: "Quy ước tham số <code>scipy.stats.hypergeom</code>?", a: "<code>hypergeom.pmf(k, M, n, N)</code> với <strong>M</strong> = cỡ tổng thể, <strong>n</strong> = số phần tử loại quan tâm trong tổng thể (K), <strong>N</strong> = cỡ mẫu rút ra." },
-  { id: "fc11", scope: "gk", w: "Tuần 07", q: "Bẫy tham số <code>scale</code> trong SciPy Normal & NumPy Exponential?", a: "<code>norm(loc=μ, scale=σ)</code> nhận <strong>độ lệch chuẩn σ</strong> (không phải σ²). <code>rng.exponential(scale=1/λ)</code> nhận <strong>trung bình 1/λ</strong>." },
-  { id: "fc12", scope: "gk", w: "Tuần 07", q: "Hiệu hai biến độc lập: Var(X₁ − X₂) bằng gì?", a: "Phương sai vẫn <strong>CỘNG</strong>: <code>Var(X₁ − X₂) = Var(X₁) + Var(X₂)</code>, nên <code>SD(X₁ − X₂) = √(σ₁² + σ₂²)</code>." },
-  { id: "fc13", scope: "gk", w: "Tuần 07", q: "Tính không nhớ (memoryless) của Phân phối Mũ?", a: "Với s, t > 0: <code>P(X > s + t | X > s) = P(X > t) = e^{-λt}</code>. Thời gian chờ còn lại không phụ thuộc vào thời gian đã chờ trước đó." },
+  { id: "fc11", scope: "gk", w: "Tuần 07", q: "Bẫy tham số <code>scale</code> trong SciPy Normal & NumPy Exponential?", a: `<code>norm(loc=μ, scale=σ)</code> nhận <strong>độ lệch chuẩn σ</strong> (không phải σ²). <code>rng.exponential(scale=...)</code> nhận <strong>trung bình</strong> <span class="m-frac"><span class="m-num">1</span><span class="m-den">λ</span></span>.` },
+  { id: "fc12", scope: "gk", w: "Tuần 07", q: "Hiệu hai biến độc lập: Var(X₁ − X₂) bằng gì?", a: `Phương sai vẫn <strong>CỘNG</strong>: <code>Var(X₁ − X₂) = Var(X₁) + Var(X₂)</code>, nên <code>SD(X₁ − X₂) = </code><span class="m-sqrt"><span class="m-rad">√</span><span class="m-rad-body">σ₁² + σ₂²</span></span>.` },
+  { id: "fc13", scope: "gk", w: "Tuần 07", q: "Tính không nhớ (memoryless) của Phân phối Mũ?", a: "Với s, t > 0: <code>P(X > s + t | X > s) = P(X > t) = e<sup>−λt</sup></code>. Thời gian chờ còn lại không phụ thuộc vào thời gian đã chờ trước đó." },
   { id: "fc14", scope: "ck", w: "Tuần 09", q: "Diễn giải đúng Khoảng tin cậy 95% cho μ?", a: "Nếu lặp lại quá trình lấy mẫu nhiều lần, khoảng 95% các khoảng tạo ra sẽ phủ tham số cố định μ — KHÔNG phải 95% cá thể rơi vào khoảng." },
   { id: "fc15", scope: "ck", w: "Tuần 10", q: "Bootstrap khác Kiểm định hoán vị (Permutation) ở tâm phân phối nào?", a: "<strong>Bootstrap</strong> lấy tâm quanh ước lượng mẫu (<code>p̂, x̄</code>) để tạo KTC; <strong>Permutation</strong> mô phỏng thế giới rỗng dưới <code>H₀</code> (quanh <code>p₀</code> hoặc hiệu <code>0</code>)." },
-  { id: "fc16", scope: "ck", w: "Tuần 11", q: "Điều kiện ≥ 5 của kiểm định χ² và công thức Power?", a: "Kiểm tra ≥ 5 trên <strong>tần số kỳ vọng Eᵢⱼ</strong> (không phải Oᵢⱼ). Lực kiểm định <code>Power = 1 − β</code> (xác suất bác bỏ H₀ khi H₀ sai)." },
-  { id: "fc17", scope: "ck", w: "Tuần 12", q: "Liên hệ giữa ATE, ATT và ATC trong suy luận nhân quả?", a: "<code>ATE = P(Z=1)·ATT + P(Z=0)·ATC</code>. ATT đo tác động trên nhóm đã nhận can thiệp; ATC đo trên nhóm chưa nhận can thiệp." },
+  { id: "fc16", scope: "ck", w: "Tuần 11", q: "Điều kiện ≥ 5 của kiểm định χ² và công thức Power?", a: "Kiểm tra ≥ 5 trên <strong>tần số kỳ vọng E<sub>ij</sub></strong> (không phải O<sub>ij</sub>). Lực kiểm định <code>Power = 1 − β</code> (xác suất bác bỏ H₀ khi H₀ sai)." },
+  { id: "fc17", scope: "ck", w: "Tuần 12", q: "Liên hệ giữa ATE, ATT và ATC trong suy luận nhân quả?", a: "<code>ATE = P(Z = 1)·ATT + P(Z = 0)·ATC</code>. ATT đo tác động trên nhóm đã nhận can thiệp; ATC đo trên nhóm chưa nhận can thiệp." },
   { id: "fc18", scope: "ck", w: "Tuần 12", q: "Ba giả định nhận diện tác động nhân quả từ dữ liệu quan sát?", a: "(1) <strong>SUTVA</strong> (không can thiệp chéo, nhất quán), (2) <strong>Ignorability</strong> (không còn biến gây nhiễu chưa đo trong tầng X), (3) <strong>Positivity</strong> (<code>0 < e(X) < 1</code>)." },
   { id: "fc19", scope: "ck", w: "Tuần 13", q: "Phân biệt phân khối (Block) và phân cụm (Cluster) trong RCT?", a: "<strong>Block</strong> chia tầng trước rồi bốc thăm <em>bên trong</em> từng khối để giảm nhiễu; <strong>Cluster</strong> chọn ngẫu nhiên <em>cả cụm</em> (lớp/bệnh viện) — đơn vị thí nghiệm là cụm." },
-  { id: "fc20", scope: "ck", w: "Tuần 13", q: "Cohort (RD, RR) vs Case–Control (OR) khác nhau thế nào?", a: "<strong>Cohort</strong> theo dõi nhóm phơi nhiễm/chứng nên tính trực tiếp <code>RD = p₁ − p₀</code> và <code>RR = p₁/p₀</code>. <strong>Case–Control</strong> chọn theo bệnh nên chỉ ước lượng hợp lệ <code>OR</code>." },
-  { id: "fc21", scope: "ck", w: "Tuần 14", q: "Phân biệt R² và R² hiệu chỉnh khi chọn biến hồi quy?", a: "<code>R² = 1 − RSS/TSS</code> luôn không giảm khi thêm biến. <code>R²_adj = 1 − [RSS/(n−p−1)]/[TSS/(n−1)]</code> phạt số biến p, chỉ tăng nếu biến mới giảm RSS đáng kể." },
-  { id: "fc22", scope: "ck", w: "Tuần 14", q: "Ngưỡng VIF > 5 báo hiệu gì và bẫy code statsmodels?", a: "<code>VIFⱼ = 1/(1 − Rⱼ²) > 5</code> cảnh báo đa cộng tuyến mạnh giữa xⱼ và các biến giải thích khác. Hàm <code>variance_inflation_factor</code> bắt buộc truyền <code>sm.add_constant(X)</code>." },
+  { id: "fc20", scope: "ck", w: "Tuần 13", q: "Cohort (RD, RR) vs Case–Control (OR) khác nhau thế nào?", a: `<strong>Cohort</strong> theo dõi nhóm phơi nhiễm/chứng nên tính trực tiếp <code>RD = p₁ − p₀</code> và <code>RR = </code><span class="m-frac"><span class="m-num">p₁</span><span class="m-den">p₀</span></span>. <strong>Case–Control</strong> chọn theo bệnh nên chỉ ước lượng hợp lệ <code>OR</code>.` },
+  { id: "fc21", scope: "ck", w: "Tuần 14", q: "Phân biệt R² và R² hiệu chỉnh khi chọn biến hồi quy?", a: `<code>R² = 1 − </code><span class="m-frac"><span class="m-num">RSS</span><span class="m-den">TSS</span></span> luôn không giảm khi thêm biến. <code>R²<sub>hiệu chỉnh</sub> = 1 − </code><span class="m-frac"><span class="m-num">RSS/(n−p−1)</span><span class="m-den">TSS/(n−1)</span></span> phạt số biến p.` },
+  { id: "fc22", scope: "ck", w: "Tuần 14", q: "Ngưỡng VIF > 5 báo hiệu gì và bẫy code statsmodels?", a: `<code>VIF<sub>j</sub> = </code><span class="m-frac"><span class="m-num">1</span><span class="m-den">1 − R<sub>j</sub>²</span></span><code> &gt; 5</code> cảnh báo đa cộng tuyến mạnh giữa x<sub>j</sub> và các biến khác. Bắt buộc truyền <code>sm.add_constant(X)</code>.` },
   { id: "fc23", scope: "ck", w: "Tuần 15", q: "Tại sao chọn độ phức tạp mô hình theo CV RMSE thay vì RMSE tập huấn luyện?", a: "RMSE huấn luyện giảm mãi khi mô hình phức tạp hơn (học cả nhiễu). <strong>k-fold CV RMSE</strong> ước lượng sai số ngoài mẫu để phát hiện quá khớp." },
-  { id: "fc24", scope: "ck", w: "Tuần 15", q: "Ý nghĩa hệ số e^{bⱼ} trong Hồi quy Logistic & ảnh hưởng của ngưỡng cắt?", a: "Khi xⱼ tăng 1 đơn vị, <strong>odds = p/(1−p)</strong> nhân <code>e^{bⱼ}</code> lần (không nhân p). Giảm ngưỡng phân loại p̂ ≥ c làm tăng <strong>Recall</strong> nhưng thường giảm <strong>Precision</strong>." }
+  { id: "fc24", scope: "ck", w: "Tuần 15", q: "Ý nghĩa hệ số e<sup>bⱼ</sup> trong Hồi quy Logistic &amp; ảnh hưởng của ngưỡng cắt?", a: `Khi x<sub>j</sub> tăng 1 đơn vị, <strong>odds</strong> = <span class="m-frac"><span class="m-num">p</span><span class="m-den">1 − p</span></span> nhân <code>e<sup>bⱼ</sup></code> lần (không nhân p). Giảm ngưỡng phân loại p̂ ≥ c làm tăng <strong>Recall</strong> nhưng thường giảm <strong>Precision</strong>.` }
 ];
 
 /* =========================================================================
@@ -2148,7 +2219,8 @@ function parseNumericInput(raw) {
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
-function frac(a, b) { return `<span class="frac"><span>${a}</span><span>${b}</span></span>`; }
+function frac(a, b) { return `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`; }
+function mSqrt(inner) { return `<span class="m-sqrt"><svg class="m-rad-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1,14 L3.6,12.5 L6.8,22.5 L11.6,1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-rad-body">${inner}</span></span>`; }
 function fmtSec(sec) {
   const s = Math.max(0, Math.round(sec));
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -2360,8 +2432,8 @@ const SVG_DIAGRAMS = {
         <line x1="135" y1="136" x2="355" y2="28" stroke="var(--svg-teal)" stroke-width="2.2" stroke-dasharray="5 3" />
         <circle cx="245" cy="82" r="4.5" fill="var(--svg-accent)" />
         <text x="254" y="96" font-size="11" font-weight="700" fill="var(--svg-accent)">(x̄=10, ȳ=50)</text>
-        <text x="480" y="42" font-size="11" font-weight="700" fill="var(--svg-primary)" text-anchor="end">y theo x (b_{y|x})</text>
-        <text x="480" y="22" font-size="11" font-weight="700" fill="var(--svg-teal)" text-anchor="end">x theo y (từ b_{x|y})</text>
+        <text x="480" y="42" font-size="11" font-weight="700" fill="var(--svg-primary)" text-anchor="end">y theo x (b y|x)</text>
+        <text x="480" y="22" font-size="11" font-weight="700" fill="var(--svg-teal)" text-anchor="end">x theo y (từ b x|y)</text>
         <text x="250" y="160" font-size="10.5" fill="var(--svg-muted)" text-anchor="middle">Hai đường luôn cắt nhau tại (x̄, ȳ) nhưng KHÔNG phải hàm ngược của nhau (r = 0.6 &lt; 1)</text>
       </svg>`;
   },
@@ -2485,7 +2557,7 @@ const EXAMS = {
                  <table class="data-table"><tr><th class="left">Khu vực</th><th>Trễ hạn</th><th>Đúng hạn</th><th>Tổng hàng</th></tr><tr><td class="left"><strong>Bắc</strong></td><td>30</td><td>120</td><td>150</td></tr><tr><td class="left"><strong>Nam</strong></td><td>25</td><td>225</td><td>250</td></tr></table>
                  <p>Tính hiệu hai phân phối có điều kiện: <strong>P(Trễ hạn | Bắc) − P(Trễ hạn | Nam)</strong>.</p>`,
         steps: `• P(Trễ hạn | Bắc) = ${frac(30,150)} = <strong>0.20</strong>; P(Trễ hạn | Nam) = ${frac(25,250)} = <strong>0.10</strong>.<br>• Hiệu hai tỷ lệ: 0.20 − 0.10 = <strong>0.10</strong> (hoặc ${frac(1,10)}).`,
-        trap: "Chia theo tổng cột (30/55) hoặc tổng bảng (30/400) thay vì tổng từng điều kiện Bắc (150) và Nam (250).",
+        trap: `Chia theo tổng cột (${frac(30, 55)}) hoặc tổng bảng (${frac(30, 400)}) thay vì tổng từng điều kiện Bắc (150) và Nam (250).`,
         source: "Tuần 02 · Slide Tuần 02 · Problem Set 02 · STAT20 Ch.4"
       },
       {
@@ -2500,11 +2572,11 @@ const EXAMS = {
       {
         id: "GK1-04", clo: "CLO1", week: "Tuần 03", pts: 1.0, minutes: 6, type: "mcq",
         viz: "gk1_simpson",
-        prompt: `<p>Hai hệ thống chấm bài tự động <strong>X</strong> và <strong>Y</strong> có tỷ lệ chính xác theo độ khó đề thi như biểu đồ trên (X: Dễ 80/100 = 80%, Khó 10/50 = 20%; Y: Dễ 18/20 = 90%, Khó 30/100 = 30%). Mã vẽ <code>plotnine</code> viết: <code>ggplot(df, aes(x='he_thong', y='ty_le', fill='loai_bai'))</code>.</p><p>Phát biểu nào dưới đây <strong>ĐÚNG</strong>?</p>`,
+        prompt: `<p>Hai hệ thống chấm bài tự động <strong>X</strong> và <strong>Y</strong> có tỷ lệ chính xác theo độ khó đề thi như biểu đồ trên (X: Dễ ${frac(80, 100)} = 80%, Khó ${frac(10, 50)} = 20%; Y: Dễ ${frac(18, 20)} = 90%, Khó ${frac(30, 100)} = 30%). Mã vẽ <code>plotnine</code> viết: <code>ggplot(df, aes(x='he_thong', y='ty_le', fill='loai_bai'))</code>.</p><p>Phát biểu nào dưới đây <strong>ĐÚNG</strong>?</p>`,
         options: [
           "Vì tỷ lệ gộp của X là 60% &gt; 40% của Y nên X chắc chắn làm tốt hơn Y ở cả hai loại bài tập.",
-          "Đây là nghịch lý Simpson: Y tốt hơn X trong cả hai nhóm (90% &gt; 80% và 30% &gt; 20%), nhưng tỷ lệ gộp của X lại cao hơn (60% &gt; 40%) do X làm tỷ trọng bài Dễ cao hơn nhiều (2/3 so với 1/6); tham số <code>fill='loai_bai'</code> trong <code>aes()</code> là ánh xạ (mapping).",
-          "Nếu lấy trung bình cộng (80%+20%)/2 = 50% cho X và (90%+30%)/2 = 60% cho Y thì đó là tỷ lệ gộp đúng vì mỗi nhóm luôn có trọng số 1/2.",
+          `Đây là nghịch lý Simpson: Y tốt hơn X trong cả hai nhóm (90% &gt; 80% và 30% &gt; 20%), nhưng tỷ lệ gộp của X lại cao hơn (60% &gt; 40%) do X làm tỷ trọng bài Dễ cao hơn nhiều (${frac(2, 3)} so với ${frac(1, 6)}); tham số <code>fill='loai_bai'</code> trong <code>aes()</code> là ánh xạ (mapping).`,
+          `Nếu lấy trung bình cộng ${frac("80% + 20%", 2)} = 50% cho X và ${frac("90% + 30%", 2)} = 60% cho Y thì đó là tỷ lệ gộp đúng vì mỗi nhóm luôn có trọng số ${frac(1, 2)}.`,
           "Để mọi cột cùng màu xanh cố định, ta đặt <code>fill='blue'</code> vào bên trong hàm <code>aes()</code>."
         ],
         ans: 1,
@@ -2550,7 +2622,7 @@ const EXAMS = {
         statements: [
           { text: "a) Biến ngẫu nhiên X tuân theo phân phối siêu bội <code>Hypergeometric(N=20, K=4, n=5)</code>.", ans: true, why: "Rút không hoàn lại từ tổng thể hữu hạn N=20 có K=4 lỗi với cỡ mẫu n=5." },
           { text: "b) Trong <code>scipy.stats</code>, xác suất P(X = k) viết là <code>hypergeom.pmf(k, M=20, n=4, N=5)</code>.", ans: true, why: "Quy ước SciPy: M = tổng thể (20), n = số lỗi (4), N = cỡ mẫu (5)." },
-          { text: "c) P(X = 1) = C(4,1)·C(16,4) / C(20,5) = 455/969 ≈ 0.4696.", ans: true, why: "4 × 1820 / 15504 = 7280 / 15504 = 455 / 969 ≈ 0.4696." },
+          { text: `c) P(X = 1) = ${frac("C(4,1)·C(16,4)", "C(20,5)")} = ${frac(455, 969)} ≈ 0.4696.`, ans: true, why: `${frac("4 × 1820", "15504")} = ${frac(7280, 15504)} = ${frac(455, 969)} ≈ 0.4696.` },
           { text: "d) Xác suất chọn được ít hơn 2 bo mạch lỗi P(X &lt; 2) bằng <code>hypergeom.cdf(2, 20, 4, 5)</code>.", ans: false, why: "CDF tính P(X ≤ k); ít hơn 2 (X ≤ 1) phải là <code>cdf(1, 20, 4, 5)</code>." }
         ],
         steps: `Tổng hợp: <strong>Đúng – Đúng – Đúng – Sai</strong>.`,
@@ -2562,7 +2634,7 @@ const EXAMS = {
         prompt: `<p>Biến ngẫu nhiên rời rạc X có bảng phân phối:</p>
                  <table class="data-table"><tr><th>x</th><td>0</td><td>2</td><td>4</td></tr><tr><th>P(X = x)</th><td>0.2</td><td>0.5</td><td>0.3</td></tr></table>
                  <p>Đặt <strong>Y = 5X − 3</strong> và gọi <strong>X̄₁₆</strong> là trung bình 16 bản sao i.i.d. của X. Tính tổng <strong>SD(Y) + SD(X̄₁₆)</strong>.</p>`,
-        steps: `• E(X)=2.2, E(X²)=6.8 ⇒ Var(X)=1.96 ⇒ SD(X)=1.4.<br>• SD(Y)=5×1.4=7.0; SD(X̄₁₆)=1.4/√16=0.35 ⇒ Tổng = <strong>7.35</strong>.`,
+        steps: `• E(X) = 2.2, E(X²) = 6.8 ⇒ Var(X) = 1.96 ⇒ SD(X) = 1.4.<br>• SD(Y) = 5 × 1.4 = 7.0; SD(X̄₁₆) = ${frac("1.4", mSqrt("16"))} = 0.35 ⇒ Tổng = <strong>7.35</strong>.`,
         trap: "Trừ 3 vào SD(Y) hoặc chia 16 thay vì √16.",
         source: "Tuần 07 · Slide Tuần 07 · Problem Set 07 · STAT20 Ch.16, 18"
       },
@@ -2574,11 +2646,11 @@ const EXAMS = {
           "0.4013 — gọi <code>norm(loc=3.0, scale=0.8).sf(3.2)</code>.",
           "0.0228 — vì theo CLT, T̄₆₄ ≈ N(3.0, 0.1²), Z = +2.0; gọi <code>norm(loc=3.0, scale=0.1).sf(3.2)</code>.",
           "0.9772 — truyền phương sai <code>scale=0.01</code>.",
-          "0.0020 — vì SE = 0.8/64 = 0.0125."
+          `0.0020 — vì SE = ${frac(0.8, 64)} = 0.0125.`
         ],
         ans: 1,
-        steps: `• SE = 0.8/√64 = 0.1 ⇒ Z = (3.20−3.0)/0.1 = +2.0 ⇒ 1 − Φ(2.0) = <strong>0.0228</strong>.<br>• <code>norm</code> nhận <code>scale = SD = 0.1</code>.`,
-        trap: "Quên √n hoặc truyền phương sai 0.01 vào <code>scale</code>.",
+        steps: `• SE = ${frac(0.8, mSqrt("64"))} = 0.1 ⇒ Z = ${frac("3.20 − 3.0", 0.1)} = +2.0 ⇒ 1 − Φ(2.0) = <strong>0.0228</strong>.<br>• <code>norm</code> nhận <code>scale = SD = 0.1</code>.`,
+        trap: `Quên ${mSqrt("n")} hoặc truyền phương sai 0.01 vào <code>scale</code>.`,
         source: "Tuần 07 · Slide Tuần 07 · Problem Set 07 · STAT20 Ch.19–20"
       }
     ]
@@ -2602,7 +2674,7 @@ const EXAMS = {
         prompt: `<p>Đo nhiệt độ 3 viên pin với số lần đo không đều: P1: <code>[10, 14]</code> (TB 12°C); P2: <code>[20, 20, 20, 20]</code> (TB 20°C); P3: <code>[30]</code> (TB 30°C).</p><p>Phát biểu nào <strong>CHÍNH XÁC NHẤT</strong>?</p>`,
         options: [
           "Trung bình gộp 7 lần đo (19.14°C) và trung bình cộng 3 viên pin (20.67°C) thực chất luôn phải bằng nhau.",
-          "Trung bình gộp theo lần đo là 134/7 ≈ 19.14°C (P2 chiếm trọng số 4/7), còn trung bình theo từng viên pin là (12+20+30)/3 ≈ 20.67°C; sự chênh lệch phát sinh do đơn vị quan sát không đồng đều trọng số.",
+          `Trung bình gộp theo lần đo là ${frac(134, 7)} ≈ 19.14°C (P2 chiếm trọng số ${frac(4, 7)}), còn trung bình theo từng viên pin là ${frac("12 + 20 + 30", 3)} ≈ 20.67°C; sự chênh lệch phát sinh do đơn vị quan sát không đồng đều trọng số.`,
           "Cách tính 19.14°C luôn sai vì bắt buộc phải vứt bỏ các lần đo lặp của P2.",
           "Cách tính 20.67°C là trung vị của 7 lần đo."
         ],
@@ -2643,23 +2715,23 @@ const EXAMS = {
       {
         id: "GK2-05", clo: "CLO1", week: "Tuần 04", pts: 1.0, minutes: 7, type: "mcq",
         viz: "gk2_two_reg",
-        prompt: `<p>Cho <code>x̄ = 10, sₓ = 2, ȳ = 50, sᵧ = 10, r = 0.6</code>. Gọi <code>b_{y|x}</code> và <code>b_{x|y}</code> là độ dốc hai đường hồi quy OLS. Khẳng định nào <strong>ĐÚNG</strong>?</p>`,
+        prompt: `<p>Cho <code>x̄ = 10, s<sub>x</sub> = 2, ȳ = 50, s<sub>y</sub> = 10, r = 0.6</code>. Gọi <code>b<sub>y|x</sub></code> và <code>b<sub>x|y</sub></code> là độ dốc hai đường hồi quy OLS. Khẳng định nào <strong>ĐÚNG</strong>?</p>`,
         options: [
-          "b_{y|x} = 3.0 và b_{x|y} = 1/3 ≈ 0.333 vì hai đường là hàm ngược của nhau.",
-          "b_{y|x} = 3.0 và b_{x|y} = 0.12; tích b_{y|x}·b_{x|y} = r² = 0.36 ≠ 1.",
-          "b_{y|x} = 0.12 và b_{x|y} = 3.0.",
-          "b_{y|x} = 0.6 và b_{x|y} = 0.6."
+          `b<sub>y|x</sub> = 3.0 và b<sub>x|y</sub> = ${frac(1, 3)} ≈ 0.333 vì hai đường là hàm ngược của nhau.`,
+          `b<sub>y|x</sub> = 3.0 và b<sub>x|y</sub> = 0.12; tích b<sub>y|x</sub> · b<sub>x|y</sub> = r² = 0.36 ≠ 1.`,
+          `b<sub>y|x</sub> = 0.12 và b<sub>x|y</sub> = 3.0.`,
+          `b<sub>y|x</sub> = 0.6 và b<sub>x|y</sub> = 0.6.`
         ],
         ans: 1,
-        steps: `• b_{y|x} = 0.6×(10/2) = <strong>3.0</strong>; b_{x|y} = 0.6×(2/10) = <strong>0.12</strong>; tích = 0.36 = r².`,
-        trap: "Nghịch đảo b_{y|x} thành 1/3 để lấy độ dốc x theo y.",
+        steps: `• b<sub>y|x</sub> = 0.6 × ${frac(10, 2)} = <strong>3.0</strong>; b<sub>x|y</sub> = 0.6 × ${frac(2, 10)} = <strong>0.12</strong>; tích = 0.36 = r².`,
+        trap: `Nghịch đảo b<sub>y|x</sub> thành ${frac(1, 3)} để lấy độ dốc x theo y.`,
         source: "Tuần 04 · Slide Tuần 04 · Problem Set 04 · STAT20 Ch.10–11"
       },
       {
         id: "GK2-06", clo: "CLO2", week: "Tuần 05", pts: 1.0, minutes: 6, type: "num", unit: "(thập phân / phân số)", tol: 0.002, ans: 0.8333,
         prompt: `<p>Hộp 4 thẻ <code>{1, 2, 3, 4}</code>, rút <strong>không hoàn lại</strong> 2 thẻ. Với <strong>A = {thẻ 1 lẻ}</strong> và <strong>B = {thẻ 2 ≥ 2}</strong>, tính <strong>P(B | A)</strong> (nhập <code>5/6</code> hoặc <code>0.8333</code>).</p>`,
         steps: `• 6 cặp khi biết A: (1,2),(1,3),(1,4),(3,1),(3,2),(3,4) — có 5 cặp thỏa thẻ 2 ≥ 2 ⇒ ${frac(5,6)} ≈ <strong>0.8333</strong>.`,
-        trap: "Tính như có hoàn lại (cho 3/4 = 0.75).",
+        trap: `Tính như có hoàn lại (cho ${frac(3, 4)} = 0.75).`,
         source: "Tuần 05 · Slide Tuần 05 · Problem Set 05 · STAT20 Ch.14"
       },
       {
@@ -2687,7 +2759,7 @@ const EXAMS = {
         id: "GK2-09", clo: "CLO2", week: "Tuần 07", pts: 1.0, minutes: 7, type: "num", unit: "", tol: 0.002, ans: 2.375,
         viz: "gk2_pdf",
         prompt: `<p>Biến liên tục X có mật độ <code>f(x) = c·x²</code> trên <code>(0, 2)</code>. Tìm c rồi tính tổng <strong>E(X) + P(X &gt; 1)</strong>.</p>`,
-        steps: `• c = 3/8 = 0.375; P(X &gt; 1) = 7/8 = 0.875; E(X) = 1.5 ⇒ Tổng = <strong>2.375</strong> (${frac(19,8)}).`,
+        steps: `• c = ${frac(3, 8)} = 0.375; P(X &gt; 1) = ${frac(7, 8)} = 0.875; E(X) = 1.5 ⇒ Tổng = <strong>2.375</strong> (${frac(19,8)}).`,
         trap: "Quên nhân thêm x khi tính tích phân E(X).",
         source: "Tuần 07 · Slide Tuần 07 · Problem Set 07"
       },
@@ -2696,12 +2768,12 @@ const EXAMS = {
         prompt: `<p>Đánh giá 4 phát biểu về phân phối liên tục, Chebyshev & WLLN (Tuần 07):</p>`,
         statements: [
           { text: "a) Với <code>T ~ Exp(λ = 0.1 phút⁻¹)</code>, biết đã chạy 10 phút thì xác suất chạy thêm ≥ 5 phút vẫn đúng bằng <code>e⁻⁰·⁵ ≈ 0.6065</code>.", ans: true, why: "Tính không nhớ của phân phối mũ." },
-          { text: "b) <code>U ~ Uniform(10, 20)</code> có <code>Var(U) = 100/12</code>; trong NumPy <code>rng.exponential(scale=10)</code>, <code>scale</code> là trung bình <code>1/λ = 10</code>.", ans: true, why: "Var=(b−a)²/12 và NumPy dùng scale = 1/λ." },
+          { text: `b) <code>U ~ Uniform(10, 20)</code> có <code>Var(U) = </code>${frac(100, 12)}; trong NumPy <code>rng.exponential(scale=10)</code>, <code>scale</code> là trung bình ${frac(1, "λ")} = 10.`, ans: true, why: `Var = ${frac("(b − a)²", 12)} và NumPy dùng scale = ${frac(1, "λ")}.` },
           { text: "c) Luật số lớn yếu (WLLN) đảm bảo chắc chắn 100% ở n = 100 lần tung xu thì tần suất ngửa nằm trong [0.45, 0.55].", ans: false, why: "WLLN là hội tụ theo xác suất khi n → ∞, không phải đảm bảo tất định tại n = 100." },
-          { text: "d) Với các biến i.i.d. σ = 2, dùng Chebyshev muốn <code>P(|X̄ₙ − μ| ≥ 0.5) ≤ 0.04</code> chỉ cần <code>n ≥ 400</code>.", ans: true, why: "4/(0.25n) = 16/n ≤ 0.04 ⇔ n ≥ 400." }
+          { text: "d) Với các biến i.i.d. σ = 2, dùng Chebyshev muốn <code>P(|X̄ₙ − μ| ≥ 0.5) ≤ 0.04</code> chỉ cần <code>n ≥ 400</code>.", ans: true, why: `${frac(4, "0.25·n")} = ${frac(16, "n")} ≤ 0.04 ⇔ n ≥ 400.` }
         ],
         steps: `Tổng hợp: <strong>Đúng – Đúng – Sai – Đúng</strong>.`,
-        trap: "Hiểu nhầm WLLN là mệnh đề chắc chắn ở n hữu hạn, hoặc truyền λ thay vì 1/λ vào NumPy.",
+        trap: `Hiểu nhầm WLLN là mệnh đề chắc chắn ở n hữu hạn, hoặc truyền λ thay vì ${frac(1, "λ")} vào NumPy.`,
         source: "Tuần 07 · Slide Tuần 07 · Problem Set 07 · STAT20 Ch.21"
       }
     ]
@@ -2738,8 +2810,8 @@ const EXAMS = {
       {
         id: "CK1-02", clo: "CLO1", week: "Tuần 04", pts: 1.0, minutes: 8, type: "num", unit: "lỗi", tol: 0.01, ans: 21.6,
         prompt: `<p>Khảo sát <code>n = 40</code> sinh viên: giờ tự học <code>x̄ = 80, sₓ = 10</code>; lỗi biên dịch <code>ȳ = 24, sᵧ = 6</code>; <code>r = −0.8</code>. Tính số lỗi dự báo OLS tại <strong>x = 85 giờ</strong>.</p>`,
-        steps: `• b₁ = −0.8×(6/10) = −0.48; b₀ = 24 + 0.48×80 = 62.4 ⇒ ŷ(85) = 62.4 − 40.8 = <strong>21.6</strong>.`,
-        trap: "Nhầm tỷ số sₓ/sᵧ hoặc bỏ quên dấu trừ của r.",
+        steps: `• b₁ = −0.8 × ${frac(6, 10)} = −0.48; b₀ = 24 + 0.48 × 80 = 62.4 ⇒ ŷ(85) = 62.4 − 40.8 = <strong>21.6</strong>.`,
+        trap: `Nhầm tỷ số ${frac("s<sub>x</sub>", "s<sub>y</sub>")} hoặc bỏ quên dấu trừ của r.`,
         source: "Tuần 04 · Slide Tuần 04 · Problem Set 04 · STAT20 Ch.11"
       },
       {
@@ -2788,7 +2860,7 @@ const EXAMS = {
       {
         id: "CK1-07", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 2.0,
         viz: () => SVG_DIAGRAMS.normal_tail("p₀ = 0.60", "p̂ = 0.68 (Z=2.0)", 2.0, "Z = +2.0", "Phân phối rỗng dưới H₀: p = 0.60"),
-        prompt: `<p>Kiểm định <code>H₀: p = 0.60</code> vs <code>H_A: p &gt; 0.60</code> với mẫu <code>n = 150, x = 102</code>. Tính thống kê kiểm định <strong>Z</strong>.</p>`,
+        prompt: `<p>Kiểm định <code>H₀: p = 0.60</code> vs <code>H<sub>A</sub>: p &gt; 0.60</code> với mẫu <code>n = 150, x = 102</code>. Tính thống kê kiểm định <strong>Z</strong>.</p>`,
         steps: `• p̂ = 0.68; SE₀ = √(0.60×0.40/150) = 0.04 ⇒ Z = (0.68−0.60)/0.04 = <strong>2.0</strong>.`,
         trap: "Thay nhầm p̂ = 0.68 vào công thức SE thay vì p₀ = 0.60 dưới H₀.",
         source: "Tuần 10 · Slide Tuần 10 · Problem Set 10"
@@ -2819,7 +2891,7 @@ const EXAMS = {
         id: "CK1-10", clo: "CLO4", week: "Tuần 12", pts: 0.7, minutes: 6, type: "num", unit: "điểm", tol: 0.01, ans: 7.2,
         prompt: `<p>Chuẩn hóa nhân quả (ATE) theo 2 tầng: Tầng Nền Cao chiếm <code>40%</code> (Δ = +6.0), Tầng Nền Thấp chiếm <code>60%</code> (Δ = +8.0). Tính <strong>ATE</strong> toàn tổng thể.</p>`,
         steps: `• ATE = 0.40×6.0 + 0.60×8.0 = 2.4 + 4.8 = <strong>7.2</strong>.`,
-        trap: "Lấy trung bình cộng (6+8)/2 = 7.0 bỏ qua trọng số 40%/60%.",
+        trap: `Lấy trung bình cộng ${frac("6 + 8", 2)} = 7.0 bỏ qua trọng số 40%/60%.`,
         source: "Tuần 12 · Slide Tuần 12 · Problem Set 12"
       },
       {
@@ -2828,7 +2900,7 @@ const EXAMS = {
         statements: [
           { text: "a) Chọn mẫu cụm (bốc 8/40 lớp rồi khảo sát hết sinh viên trong 8 lớp) thường có sai số chuẩn lớn hơn SRS cùng cỡ mẫu do tương quan nội cụm.", ans: true, why: "Cá thể cùng cụm tương đồng nhau hơn giữa các cụm." },
           { text: "b) Trong nghiên cứu bệnh-chứng (case-control), OR ước lượng hợp lý mối liên hệ, nhưng tỷ lệ bệnh thô trong mẫu không phản ánh nguy cơ thật P(Bệnh).", ans: true, why: "Số ca Bệnh và Chứng được ấn định trước." },
-          { text: "c) Mô hình OLS có n = 25, p = 3, RSS = 105, TSS = 600 thì <code>R²_adj = 0.80</code>.", ans: true, why: "1 − (105/21)/(600/24) = 1 − 5/25 = 0.80." },
+          { text: `c) Mô hình OLS có n = 25, p = 3, RSS = 105, TSS = 600 thì <code>R²<sub>hiệu chỉnh</sub> = 0.80</code>.`, ans: true, why: `1 − ${frac(frac(105, 21), frac(600, 24))} = 1 − ${frac(5, 25)} = 0.80.` },
           { text: "d) Tính VIF trong <code>statsmodels</code> không cần cột hằng <code>add_constant(X)</code> vẫn luôn chính xác.", ans: false, why: "Thiếu cột hằng làm hồi quy phụ đi qua gốc tọa độ và sai VIF." }
         ],
         steps: `Tổng hợp: <strong>Đúng – Đúng – Đúng – Sai</strong>.`,
@@ -2838,7 +2910,7 @@ const EXAMS = {
       {
         id: "CK1-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.8182,
         prompt: `<p>Ma trận nhầm lẫn trên 100 mẫu: <code>TP = 18, FP = 2, FN = 6, TN = 74</code>. Tính <strong>F1-score</strong> (<code>9/11</code> hoặc <code>0.8182</code>).</p>`,
-        steps: `• Precision = 18/20 = 0.90; Recall = 18/24 = 0.75 ⇒ F1 = ${frac("2×0.90×0.75","1.65")} = ${frac(9,11)} ≈ <strong>0.8182</strong>.`,
+        steps: `• Precision = ${frac(18, 20)} = 0.90; Recall = ${frac(18, 24)} = 0.75 ⇒ F1 = ${frac("2 × 0.90 × 0.75", "1.65")} = ${frac(9, 11)} ≈ <strong>0.8182</strong>.`,
         trap: "Dùng trung bình cộng (0.825) thay cho trung bình điều hòa F1.",
         source: "Tuần 15 · Slide Tuần 15 · Problem Set 15"
       }
@@ -2904,16 +2976,16 @@ const EXAMS = {
       },
       {
         id: "CK2-05", clo: "CLO3", week: "Tuần 09", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 6,
-        prompt: `<p>Mẫu <strong>n = 9</strong> (chuẩn, chưa biết σ) cho KTC 95% của μ là <strong>(215.388, 224.612)</strong> với <code>t_{0.025; 8} = 2.306</code>. Tính ngược độ lệch chuẩn mẫu <strong>s</strong>.</p>`,
-        steps: `• ME = (224.612 − 215.388)/2 = 4.612 = 2.306 · (s/3) ⇒ s = <strong>6</strong>.`,
+        prompt: `<p>Mẫu <strong>n = 9</strong> (chuẩn, chưa biết σ) cho KTC 95% của μ là <strong>(215.388, 224.612)</strong> với <code>t<sub>0.025; 8</sub> = 2.306</code>. Tính ngược độ lệch chuẩn mẫu <strong>s</strong>.</p>`,
+        steps: `• ME = ${frac("224.612 − 215.388", 2)} = 4.612 = 2.306 · ${frac("s", 3)} ⇒ s = <strong>6</strong>.`,
         trap: "Quên chia đôi bề rộng khoảng để tìm ME.",
         source: "Tuần 09 · Slide Tuần 09 · Problem Set 09"
       },
       {
         id: "CK2-06", clo: "CLO3", week: "Tuần 10", pts: 0.8, minutes: 7, type: "num", unit: "(thập phân / phân số)", tol: 0.001, ans: 0.05,
-        prompt: `<p>Gán ngẫu nhiên 6 thiết bị thành 2 nhóm (3-3): A = <code>{7, 8, 9}</code>, B = <code>{10, 11, 12}</code>. Kiểm định <strong>hoán vị chính xác một phía</strong> <code>H_A: μ_B &gt; μ_A</code> cho <strong>p-value</strong> bằng bao nhiêu (<code>1/20</code> hoặc <code>0.05</code>)?</p>`,
+        prompt: `<p>Gán ngẫu nhiên 6 thiết bị thành 2 nhóm (3–3): A = <code>{7, 8, 9}</code>, B = <code>{10, 11, 12}</code>. Kiểm định <strong>hoán vị chính xác một phía</strong> <code>H<sub>A</sub>: μ<sub>B</sub> &gt; μ<sub>A</sub></code> cho <strong>p-value</strong> bằng bao nhiêu (<code>1/20</code> hoặc <code>0.05</code>)?</p>`,
         steps: `• Số cách chia C(6,3) = 20; chỉ có đúng 1 cách chia {10,11,12} đạt hiệu ≥ +3 ⇒ p = ${frac(1,20)} = <strong>0.05</strong>.`,
-        trap: "Tính nhầm 2 phía (2/20 = 0.10) khi đề ghi rõ một phía.",
+        trap: `Tính nhầm 2 phía (${frac(2, 20)} = 0.10) khi đề ghi rõ một phía.`,
         source: "Tuần 10 · Slide Tuần 10 · Problem Set 10 · STAT20 Ch.22–23"
       },
       {
@@ -2921,7 +2993,7 @@ const EXAMS = {
         prompt: `<p>Đánh giá 4 phát biểu về p-value, Bootstrap & Permutation (Tuần 10–11):</p>`,
         statements: [
           { text: "a) p-value = 0.03 nghĩa là xác suất giả thuyết không H₀ đúng bằng 3%.", ans: false, why: "p-value = P(dữ liệu ≥ cực đoan quan sát | H₀ đúng), không phải P(H₀ | dữ liệu)." },
-          { text: "b) Mô phỏng hoán vị B = 500 lần có 0 lần vượt ngưỡng (0/500) chứng tỏ p-value = 0 tuyệt đối.", ans: false, why: "Chỉ báo cáo p &lt; 1/500 hoặc (0+1)/(500+1)." },
+          { text: `b) Mô phỏng hoán vị B = 500 lần có 0 lần vượt ngưỡng (${frac(0, 500)}) chứng tỏ p-value = 0 tuyệt đối.`, ans: false, why: `Chỉ báo cáo p &lt; ${frac(1, 500)} hoặc ${frac("0 + 1", "500 + 1")}.` },
           { text: "c) Không được nhìn chiều dữ liệu trước rồi mới đổi kiểm định hai phía thành một phía.", ans: true, why: "Đổi sau khi nhìn dữ liệu là gian lận p-hacking." },
           { text: "d) Bootstrap đặt tâm quanh ước lượng mẫu (p̂), còn hoán vị mô phỏng thế giới rỗng dưới H₀ (hiệu bằng 0).", ans: true, why: "Khác biệt cốt lõi giữa Bootstrap và Permutation." }
         ],
@@ -2932,16 +3004,16 @@ const EXAMS = {
       {
         id: "CK2-08", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 8, type: "num", unit: "", tol: 0.01, ans: 3.0,
         viz: () => SVG_DIAGRAMS.normal_tail("p_B − p_A = 0 (H₀)", "chênh = 0.12 (z=3.0)", 2.8, "z = +3.0", "Kiểm định so sánh hai tỷ lệ với SE gộp"),
-        prompt: `<p>Thử nghiệm A/B độc lập: A có <code>28/200</code> (0.14), B có <code>52/200</code> (0.26). Kiểm định <code>H₀: p_B − p_A = 0</code>, tính thống kê <strong>z</strong> dùng tỷ lệ gộp.</p>`,
-        steps: `• p̂_gộp = 80/400 = 0.20; SE_gộp = √(0.2×0.8×0.01) = 0.04 ⇒ z = 0.12 / 0.04 = <strong>3.0</strong>.`,
-        trap: "Dùng SE không gộp khi kiểm định H₀: p_A = p_B.",
+        prompt: `<p>Thử nghiệm A/B độc lập: A có ${frac(28, 200)} (0.14), B có ${frac(52, 200)} (0.26). Kiểm định <code>H₀: p<sub>B</sub> − p<sub>A</sub> = 0</code>, tính thống kê <strong>z</strong> dùng tỷ lệ gộp.</p>`,
+        steps: `• p̂<sub>gộp</sub> = ${frac(80, 400)} = 0.20; SE<sub>gộp</sub> = ${mSqrt("0.2 × 0.8 × 0.01")} = 0.04 ⇒ z = ${frac(0.12, 0.04)} = <strong>3.0</strong>.`,
+        trap: "Dùng SE không gộp khi kiểm định H₀: p<sub>A</sub> = p<sub>B</sub>.",
         source: "Tuần 11 · Slide Tuần 11 · Problem Set 11 · STAT20 Ch.24"
       },
       {
         id: "CK2-09", clo: "CLO3", week: "Tuần 11", pts: 0.8, minutes: 7, type: "num", unit: "", tol: 0.01, ans: 4.55,
         viz: () => SVG_DIAGRAMS.chi2_tail(4.55, 7.815, 3),
         prompt: `<p>Kiểm định phù hợp <strong>χ²</strong> trên <code>n = 200</code> với tỷ lệ kỳ vọng <code>(0.4, 0.3, 0.2, 0.1)</code> và tần số quan sát <code>O = (70, 72, 42, 16)</code>. Tính <strong>χ²</strong>.</p>`,
-        steps: `• E = (80, 60, 40, 20) ⇒ χ² = 100/80 + 144/60 + 4/40 + 16/20 = 1.25 + 2.40 + 0.10 + 0.80 = <strong>4.55</strong>.`,
+        steps: `• E = (80, 60, 40, 20) ⇒ χ² = ${frac(100, 80)} + ${frac(144, 60)} + ${frac(4, 40)} + ${frac(16, 20)} = 1.25 + 2.40 + 0.10 + 0.80 = <strong>4.55</strong>.`,
         trap: "Tính trên tỷ lệ thay vì tần số đếm Oᵢ, Eᵢ.",
         source: "Tuần 11 · Slide Tuần 11 · Problem Set 11 · STAT20 Ch.25"
       },
@@ -2949,14 +3021,14 @@ const EXAMS = {
         id: "CK2-10", clo: "CLO4", week: "Tuần 12–13", pts: 0.7, minutes: 7, type: "mcq",
         prompt: `<p>Nghiên cứu bệnh-chứng chọn cố định <code>100</code> Bệnh (60 phơi nhiễm) và <code>100</code> Đối chứng (25 phơi nhiễm). Kết luận <strong>ĐÚNG</strong>:</p>`,
         options: [
-          "Nguy cơ mắc bệnh của người phơi nhiễm gấp 60/25 = 2.4 lần.",
-          "Odds Ratio OR = (60×75)/(25×40) = 4.5; không đọc trực tiếp là Risk Ratio RR khi bệnh không hiếm vì thiết kế cố định số ca bệnh/chứng, đồng thời vẫn có thể còn biến nhiễu.",
+          `Nguy cơ mắc bệnh của người phơi nhiễm gấp ${frac(60, 25)} = 2.4 lần.`,
+          `Odds Ratio OR = ${frac("60 × 75", "25 × 40")} = 4.5; không đọc trực tiếp là Risk Ratio RR khi bệnh không hiếm vì thiết kế cố định số ca bệnh/chứng, đồng thời vẫn có thể còn biến nhiễu.`,
           "OR = 1.5 và đây là RCT nên suy ra nhân quả trực tiếp.",
           "Mẫu vi phạm điều kiện vì 60 + 25 &lt; 100."
         ],
         ans: 1,
-        steps: `• OR = (60×75)/(25×40) = 4500/1000 = <strong>4.5</strong>.`,
-        trap: "Chia ngang 60/25 hoặc đọc OR thành RR.",
+        steps: `• OR = ${frac("60 × 75", "25 × 40")} = ${frac(4500, 1000)} = <strong>4.5</strong>.`,
+        trap: `Chia ngang ${frac(60, 25)} hoặc đọc OR thành RR.`,
         source: "Tuần 12–13 · Slide Tuần 12 & 13 · Problem Set 12–13"
       },
       {
@@ -2970,9 +3042,9 @@ const EXAMS = {
       {
         id: "CK2-12", clo: "CLO4", week: "Tuần 15", pts: 0.6, minutes: 6, type: "num", unit: "(0–1)", tol: 0.001, ans: 0.7311,
         viz: "sigmoid_curve",
-        prompt: `<p>Hồi quy logistic: <code>log(p/(1−p)) = −3.0 + 0.4·x</code>. Cho <code>e⁻¹ ≈ 0.36788</code>. Tính xác suất <strong>p̂</strong> tại <strong>x = 10</strong>.</p>`,
+        prompt: `<p>Hồi quy logistic: <code>log</code>${frac("p", "1 − p")}<code> = −3.0 + 0.4·x</code>. Cho <code>e⁻¹ ≈ 0.36788</code>. Tính xác suất <strong>p̂</strong> tại <strong>x = 10</strong>.</p>`,
         steps: `• logit = 1.0 ⇒ p̂ = ${frac(1,"1 + e⁻¹")} ≈ <strong>0.7311</strong>. (Hệ số e⁰·⁴ nhân <em>odds</em>, không nhân p.)`,
-        trap: "Nhầm dấu thành 1/(1+e⁺¹) ≈ 0.2689.",
+        trap: `Nhầm dấu thành ${frac(1, "1 + e⁺¹")} ≈ 0.2689.`,
         source: "Tuần 15 · Slide Tuần 15 · Problem Set 15"
       }
     ]
@@ -2990,6 +3062,7 @@ let state = {
   mouseFxOn: true,
   week: 1,
   lessonFilter: "all",
+  lessonProgress: {},
   scheduleDone: {},
   fcIdx: 0,
   fcScope: "all",
@@ -3320,77 +3393,79 @@ function answerMasterQuiz(w, optIdx, key, why) {
 function renderCheatsheetBlock() {
   return `
     <div class="chapter-banner" id="lesson-cheatsheet">
-      <h3>⚡ Bảng tra Công thức cốt lõi & 6 Bẫy Python 2026 (Tóm tắt 1 trang)</h3>
+      <h3>⚡ Bảng tra Công thức cốt lõi &amp; 6 Bẫy Python 2026 (Tóm tắt 1 trang)</h3>
       <span class="badge clo">CLO1 → CLO4</span>
     </div>
     <div class="cheatsheet-grid">
       <div class="cheatsheet-card">
-        <h4>📊 Chương I · Mô tả & OLS (T1–4)</h4>
-        <div>• <code>L₁</code> min tại <strong>Med</strong>; <code>L₂</code> min tại <strong>x̄</strong></div>
-        <div>• <code>s = √[∑(x−x̄)²/(n−1)]</code> (<code>ddof=1</code>)</div>
-        <div>• Histogram: <code>mật độ = tỷ lệ / độ rộng bin</code></div>
-        <div>• OLS: <code>b₁ = r·s_y/s_x</code>, <code>b₀ = ȳ − b₁x̄</code>, <code>e = y − ŷ</code></div>
+        <h4>📊 Chương I · Mô tả &amp; OLS (T1–4)</h4>
+        <div>• L₁ min tại <strong>Med</strong>; L₂ min tại <strong>x̄</strong></div>
+        <div>• <code>s = </code>${mSqrt(frac("∑(xᵢ − x̄)²", "n − 1"))} (Python: <code>ddof=1</code>)</div>
+        <div>• Histogram: <code>Mật độ = </code>${frac("Tỷ lệ khoảng", "Độ rộng bin")}</div>
+        <div>• OLS: <code>b₁ = r · </code>${frac("s<sub>y</sub>", "s<sub>x</sub>")}, <code>b₀ = ȳ − b₁x̄</code>, <code>eᵢ = yᵢ − ŷᵢ</code></div>
       </div>
       <div class="cheatsheet-card">
-        <h4>🎲 Chương II · Xác suất & Phân phối (T5–8)</h4>
-        <div>• <code>P(A|B) = P(A∩B)/P(B)</code>; Bayes cập nhật P(H|E)</div>
-        <div>• Xung khắc: <code>P(A∩B)=0</code> ≠ Độc lập: <code>P(A)P(B)</code></div>
-        <div>• <code>Var(X−Y) = Var(X)+Var(Y)</code> (X, Y độc lập)</div>
-        <div>• CLT: <code>SE(X̄) = σ/√n</code>; Mũ: không nhớ</div>
+        <h4>🎲 Chương II · Xác suất &amp; Phân phối (T5–8)</h4>
+        <div>• <code>P(A|B) = </code>${frac("P(A ∩ B)", "P(B)")}; Bayes cập nhật P(H | E)</div>
+        <div>• Xung khắc: <code>P(A∩B) = 0</code> ≠ Độc lập: <code>P(A)P(B)</code></div>
+        <div>• <code>Var(X − Y) = Var(X) + Var(Y)</code> (X, Y độc lập)</div>
+        <div>• CLT: <code>SE(X̄) = </code>${frac("σ", mSqrt("n"))}; Phân phối Mũ: không nhớ</div>
       </div>
       <div class="cheatsheet-card">
-        <h4>📐 Chương III · CI & Kiểm định (T9–11)</h4>
-        <div>• CI <code>p</code>: <code>p̂ ± z*√[p̂(1−p̂)/n]</code>; CI <code>μ</code>: dùng <code>t*</code></div>
-        <div>• Cỡ mẫu <code>n = ceil((z*σ/E)²)</code> (luôn làm tròn lên)</div>
-        <div>• 1 tỷ lệ dưới H₀: dùng <code>p₀</code> tính <code>SE₀</code></div>
-        <div>• <code>χ² = ∑(O−E)²/E</code> (check <code>E ≥ 5</code>); <code>Power = 1 − β</code></div>
+        <h4>📐 Chương III · CI &amp; Kiểm định (T9–11)</h4>
+        <div>• CI <code>p</code>: <code>p̂ ± z<sup>*</sup></code>${mSqrt(frac("p̂(1 − p̂)", "n"))}; CI <code>μ</code>: dùng <code>t<sup>*</sup></code></div>
+        <div>• Cỡ mẫu <code>n = ⌈(</code>${frac("z<sup>*</sup> · σ", "E")}<code>)²⌉</code> (luôn làm tròn lên)</div>
+        <div>• 1 tỷ lệ dưới H₀: dùng <code>p₀</code> tính <code>SE₀ = </code>${mSqrt(frac("p₀(1 − p₀)", "n"))}</div>
+        <div>• <code>χ² = ∑</code>${frac("(O − E)²", "E")} (kiểm <code>E ≥ 5</code>); <code>Power = 1 − β</code></div>
       </div>
       <div class="cheatsheet-card">
-        <h4>🧪 Chương IV · Nhân quả, VIF & Logistic (T12–15)</h4>
+        <h4>🧪 Chương IV · Nhân quả, VIF &amp; Logistic (T12–15)</h4>
         <div>• Nhân quả: <code>ATE = P(Z=1)ATT + P(Z=0)ATC</code> · SUTVA / Ignorability / Positivity</div>
-        <div>• <strong>Cohort:</strong> RD, RR · <strong>Case–Control:</strong> chỉ tính <code>OR</code></div>
-        <div>• <code>VIF = 1/(1−Rⱼ²) > 5</code>; <code>R²_adj</code> dùng <code>n−p−1</code></div>
-        <div>• Logistic: <code>e^{bⱼ}</code> nhân <strong>odds</strong> <code>p/(1−p)</code></div>
+        <div>• <strong>Cohort:</strong> <code>RD = p₁ − p₀</code>, <code>RR = </code>${frac("p₁", "p₀")} · <strong>Case–Control:</strong> chỉ <code>OR</code></div>
+        <div>• <code>VIF<sub>j</sub> = </code>${frac(1, "1 − R<sub>j</sub>²")} &gt; 5; <code>R²<sub>hiệu chỉnh</sub> = 1 − </code>${frac(frac("RSS", "n − p − 1"), frac("TSS", "n − 1"))}</div>
+        <div>• Logistic: <code>e<sup>bⱼ</sup></code> nhân <strong>odds</strong> = ${frac("p", "1 − p")}</div>
       </div>
       <div class="cheatsheet-card" style="grid-column: 1 / -1; background: var(--warn-bg); border-color: rgba(217,119,6,0.35);">
         <h4>🐍 6 Bẫy Code Python / SciPy hay mất điểm nhất</h4>
-        <div>(1) <code>scipy.stats.hypergeom.pmf(k, M, n, N)</code> — M=tổng thể, n=số tốt K, N=cỡ mẫu rút. · (2) <code>scipy.stats.norm(loc=μ, scale=σ)</code> — tham số <code>scale</code> là <strong>SD σ</strong>, không phải σ². · (3) <code>rng.exponential(scale=1/λ)</code> — tham số <code>scale</code> là trung bình <code>1/λ</code>. · (4) Độ lệch chuẩn mẫu Python mặc định <code>ddof=0</code>, phải ghi <code>ddof=1</code>. · (5) <code>plotnine</code>: thuộc tính cố định (<code>color='blue'</code>) đặt <strong>ngoài</strong> <code>aes()</code>. · (6) <code>variance_inflation_factor(X, j)</code> bắt buộc có cột hằng <code>sm.add_constant(X)</code>.</div>
+        <div>(1) <code>scipy.stats.hypergeom.pmf(k, M, n, N)</code> — M = tổng thể, n = số tốt K, N = cỡ mẫu rút. · (2) <code>scipy.stats.norm(loc=μ, scale=σ)</code> — <code>scale</code> là <strong>SD σ</strong> (không phải σ²). · (3) <code>rng.exponential(scale=1/λ)</code> — <code>scale</code> nhận trung bình ${frac(1, "λ")}. · (4) <code>np.std(..., ddof=1)</code> mới chia n−1. · (5) <code>plotnine</code>: hằng số (<code>color='blue'</code>) đặt <strong>ngoài</strong> <code>aes()</code>. · (6) <code>VIF</code> bắt buộc <code>sm.add_constant(X)</code>.</div>
       </div>
     </div>`;
 }
 
-const MASTER_SHORT_TITLES = [
-  "Đơn vị & Biến",
-  "Bảng & Boxplot",
-  "plotnine & Simpson",
-  "r & OLS mô tả",
-  "Xác suất & Bayes",
-  "Rời rạc & 4 PP",
-  "E, Var, Chuẩn & CLT",
-  "Ôn tập GK",
-  "Mẫu & CI",
-  "Bootstrap & p-value",
-  "χ² & Power",
-  "Suy luận nhân quả",
-  "RCT & Cohort/OR",
-  "VIF & R²_adj",
-  "CV & Logistic"
-];
+function getLessonWeekStats(w) {
+  const lessons = typeof LESSONS_15 !== "undefined" ? LESSONS_15 : [];
+  const l = lessons[w - 1];
+  if (!l) return { solved: 0, total: 0 };
+  const prog = state.lessonProgress?.[w] || {};
+  const qs = [];
+  (l.sections || []).forEach(s => (s.checkpoint || []).forEach(q => qs.push(q)));
+  (l.capstone || []).forEach(q => qs.push(q));
+  const solved = qs.filter(q => {
+    const e = prog[q.id];
+    if (!e) return false;
+    if (q.type === "mcq") return e.choice === q.ans;
+    if (q.type === "num") return !!e.correct;
+    if (q.type === "tf") return Array.isArray(e.stmts) && q.statements.every((st, i) => e.stmts[i] === st.ans);
+    return false;
+  }).length;
+  return { solved, total: qs.length };
+}
+
+function jumpToLessonChapter(id) {
+  if (state.lessonFilter === "formulas" || (state.lessonFilter === "gk" && (id === "ch3" || id === "ch4")) || (state.lessonFilter === "ck" && (id === "ch1" || id === "ch2"))) {
+    state.lessonFilter = "all";
+    saveState();
+    renderMasterLessons();
+  }
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function renderMasterLessons() {
   const filter = state.lessonFilter || "all";
   const tabs = document.querySelectorAll("#masterLessonTabs .master-tab");
   const filterKeys = ["all", "gk", "ck", "formulas"];
   tabs.forEach((btn, idx) => btn.classList.toggle("active", filterKeys[idx] === filter));
-
-  const jumpStrip = $("weekJumpStrip");
-  if (jumpStrip) {
-    jumpStrip.style.display = filter === "formulas" ? "none" : "flex";
-    const visibleWeeks = filter === "gk" ? MASTER_LESSONS.slice(0, 8) : (filter === "ck" ? MASTER_LESSONS.slice(8) : MASTER_LESSONS);
-    jumpStrip.innerHTML = visibleWeeks.map(item =>
-      `<button class="week-pill ${item.scope}" onclick="jumpToLessonWeek(${item.w})">T${item.w} · ${esc(MASTER_SHORT_TITLES[item.w - 1])}</button>`
-    ).join("");
-  }
 
   const body = $("masterLessonBody");
   if (!body) return;
@@ -3406,40 +3481,34 @@ function renderMasterLessons() {
     return true;
   });
 
-  const chaptersHtml = activeChapters.map(ch => {
+  const lessonsData = typeof LESSONS_15 !== "undefined" ? LESSONS_15 : [];
+
+  body.innerHTML = activeChapters.map(ch => {
     const cardsHtml = ch.weeks.map(w => {
       const m = MASTER_LESSONS[w - 1];
-      const [, , , q, opts, key, why] = APP_LESSONS[w - 1];
+      const rich = lessonsData[w - 1];
       const tag = String(w).padStart(2, "0");
       const scopeLabel = w <= 7 ? "Giữa kỳ + Cuối kỳ" : (w === 8 ? "Ôn thi Giữa kỳ" : "Cuối kỳ");
-      const optsHtml = opts.split("|").map((o, oi) =>
-        `<button class="lesson-opt" onclick="answerMasterQuiz(${w}, ${oi}, ${key}, ${JSON.stringify(why).replace(/"/g, "&quot;")})">${esc(o)}</button>`
-      ).join("");
+      const stats = getLessonWeekStats(w);
+      const isDone = stats.total > 0 && stats.solved === stats.total;
+      const badgeText = stats.total > 0 ? (isDone ? `✓ Đã đạt ${stats.solved}/${stats.total}` : `${stats.solved}/${stats.total} BT đạt`) : "Bài giảng mới";
+      const badgeCls = isDone ? "badge status-good" : (stats.solved > 0 ? "badge status-partial" : "badge time");
+      const secCount = rich ? rich.sections.length : 2;
+      const capCount = rich ? rich.capstone.length : 3;
+
       return `
-        <article class="glass-card lesson-unit" id="lesson-w${w}">
-          <div class="lesson-unit-head">
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <article class="glass-card roadmap-card" id="lesson-w${w}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; gap:5px; align-items:center;">
               <span class="badge clo">TUẦN ${tag}</span>
-              <span class="badge">${m.clo}</span>
+              <span class="badge">${esc(m.clo)}</span>
             </div>
-            <span class="badge time">${scopeLabel}</span>
+            <span class="${badgeCls}">${badgeText}</span>
           </div>
-          <h4 class="lesson-unit-title">${esc(m.title)}</h4>
-          <div class="lesson-two-col">
-            <div>
-              <ul class="lesson-bullets">${m.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
-              <div class="lesson-formula-box">${esc(m.formula).replace(/\n/g, "<br>")}</div>
-            </div>
-            <div>
-              <div class="lesson-example"><strong>💡 Ví dụ nhanh:</strong> ${m.example}</div>
-              <div class="lesson-trap-box"><strong>⚠️ Tránh bẫy:</strong> ${m.trap}</div>
-            </div>
-          </div>
-          <div class="lesson-quiz-bar">
-            <span class="lesson-quiz-q">Tự kiểm tra: ${esc(q)}</span>
-            <div class="lesson-answers" id="lq-ans-${w}">${optsHtml}</div>
-            <p class="lesson-feedback" id="lq-fb-${w}" role="status"></p>
-          </div>
+          <h4 class="roadmap-title">${esc(rich ? rich.title : m.title)}</h4>
+          <p class="roadmap-sub">${esc(rich ? rich.subtitle : "")}</p>
+          <div class="roadmap-meta">${secCount} phần vừa học vừa làm · ${capCount} câu Tổng hợp (${scopeLabel})</div>
+          <a class="roadmap-go" href="bai-giang.html?tuan=${w}">📖 Vào học bài Tuần ${tag} →</a>
         </article>`;
     }).join("");
 
@@ -3448,10 +3517,8 @@ function renderMasterLessons() {
         <h3>${esc(ch.title)}</h3>
         <span class="badge clo">${esc(ch.tag)}</span>
       </div>
-      ${cardsHtml}`;
+      <div class="roadmap-grid">${cardsHtml}</div>`;
   }).join("");
-
-  body.innerHTML = chaptersHtml + (filter === "all" ? renderCheatsheetBlock() : "");
 }
 
 const WEEK8_SESSIONS = [
@@ -3464,13 +3531,20 @@ const WEEK8_SESSIONS = [
 function renderStudyProgressStrip() {
   const strip = $("studyProgressStrip");
   if (!strip) return;
+  let lessonSolved = 0, lessonTotal = 0;
+  for (let w = 1; w <= APP_LESSONS.length; w++) {
+    const st = getLessonWeekStats(w);
+    lessonSolved += st.solved;
+    lessonTotal += st.total;
+  }
   const totalSlots = APP_LESSONS.length * STUDY_SESSIONS.length;
   const doneSlots = Object.values(state.scheduleDone || {}).filter(Boolean).length;
   const masteredCount = FLASHCARDS.filter(c => state.masteredCards?.[c.id]).length;
   const examIds = Object.keys(EXAMS);
   const doneExams = examIds.filter(id => state.exams?.[id]?.submitted).length;
   strip.innerHTML = `
-    <span>📅 Lộ trình tuần: <strong>${doneSlots}/${totalSlots}</strong> buổi</span>
+    <span>📖 Bài giảng tuần: <strong>${lessonSolved}/${lessonTotal || 85}</strong> câu</span>
+    <span>📅 Lịch học: <strong>${doneSlots}/${totalSlots}</strong> buổi</span>
     <span>🃏 Thẻ nhớ: <strong>${masteredCount}/${FLASHCARDS.length}</strong> đã thuộc</span>
     <span>🎯 Phòng luyện đề: <strong>${doneExams}/${examIds.length}</strong> đề đã nộp</span>
   `;
@@ -3611,6 +3685,7 @@ function formatResourceLabel(p) {
   const name = p.split("/").pop();
   if (p === "UET_Đề cương học phần_UET.MAT1052_Xác suất thống kê_7420201.01.24.2506.pdf") return "📘 Đề cương học phần UET.MAT1052";
   if (p === "Hoc_lieu_MAT1052_UET.html") return "🧭 Cổng Học liệu 15 Tuần (Hoc_lieu_MAT1052_UET.html)";
+  if (p === "bai-giang.html") return "📖 Trang Bài giảng tương tác 15 Tuần (bai-giang.html)";
   if (p === "on-tap.html") return "🎯 Phòng Luyện Đề Độc Lập & In đề (on-tap.html)";
   if (p === "STAT20_in_Vietnamese_2026.10.05.html") return "📗 Giáo trình STAT20 Tiếng Việt — Bản mới 05/10/2026 (Khuyên dùng)";
   if (p === "STAT20_in_Vietnamese.html") return "📖 Giáo trình STAT20 Tiếng Việt — Bản gốc 23/09 (Link từ Học liệu)";
@@ -4062,12 +4137,12 @@ function switchRefTab(tab, btnEl) {
       <table class="data-table" style="width:100%;"><tr><th>df</th><th>α=0.10</th><th>α=0.05</th><th>α=0.01</th></tr><tr><td>1</td><td>2.706</td><td>3.841</td><td>6.635</td></tr><tr><td>2</td><td>4.605</td><td>5.991</td><td>9.210</td></tr><tr><td>3</td><td>6.251</td><td>7.815</td><td>11.345</td></tr><tr><td>4</td><td>7.779</td><td>9.488</td><td>13.277</td></tr><tr><td>6</td><td>10.645</td><td>12.592</td><td>16.812</td></tr></table>`;
   } else {
     body.innerHTML = `
-      <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;">
-        <div class="calc-card"><strong>Tuần 1–4 (CLO1):</strong> Kiểu biến vs <code>dtype</code> · Đơn vị quan sát · L₁(Med) vs L₂(Mean) · Boxplot <code>whis=1.5</code> · Histogram mật độ · Nghịch lý Simpson · OLS mô tả: <code>b₁ = r·sᵧ/sₓ</code>, <code>b₀ = ȳ − b₁x̄</code>, biến giả song song, phần dư, điểm đòn bẩy.</div>
-        <div class="calc-card"><strong>Tuần 5–7 (CLO2):</strong> Xác suất toàn phần & Bayes · Xung khắc vs Độc lập · Nhị thức, Siêu bội, Poisson · Kỳ vọng, Phương sai, phép biến đổi tuyến tính · Chuẩn, Đều, Mũ (không nhớ) · Chebyshev, WLLN & CLT (<code>SE = σ/√n</code>).</div>
-        <div class="calc-card"><strong>Tuần 9–11 (CLO3):</strong> KTC <code>z / t</code> & cỡ mẫu tối thiểu (làm tròn lên) · Bootstrap (<code>ddof=1</code>, percentile CI) · Hoán vị (dưới H₀) vs Bootstrap (quanh ước lượng) · Kiểm định 1 tỷ lệ (<code>SE₀</code>), 2 tỷ lệ (<code>p̂_gộp</code>), Paired t-test, <code>χ²</code> (kiểm tra <code>E ≥ 5</code>) · Power = <code>1 − β</code>.</div>
-        <div class="calc-card"><strong>Tuần 12–15 (CLO4):</strong> Chuẩn hóa nhân quả (ATE) · Chọn mẫu cụm/tầng/SRS · Bệnh-chứng (OR) · Hồi quy bội (tương tác <code>x·D</code>, <code>R²_adj</code> dùng <code>n−p−1</code>, VIF cần <code>add_constant</code>) · Phân loại nhị phân (Precision, Recall, F1) & Logistic (<code>e^{bⱼ}</code> nhân <strong>odds</strong>).</div>
-        <div class="trap-box"><strong>6 Bẫy Python/SciPy 2026:</strong> (1) <code>hypergeom.pmf(k, M, n, N)</code> · (2) <code>norm(loc=μ, scale=σ)</code> nhận SD không phải σ² · (3) <code>rng.exponential(scale=1/λ)</code> · (4) <code>np.std(..., ddof=1)</code> · (5) <code>plotnine</code>: hằng số đặt ngoài <code>aes()</code> · (6) <code>VIF</code> bắt buộc <code>sm.add_constant(X)</code>.</div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; line-height:1.7;">
+        <div class="calc-card"><strong>Tuần 1–4 (CLO1):</strong> Kiểu biến vs <code>dtype</code> · Đơn vị quan sát · L₁(Med) vs L₂(Mean) · Boxplot <code>whis=1.5</code> · Histogram mật độ · Nghịch lý Simpson · OLS mô tả: <code>b₁ = r · </code>${frac("s<sub>y</sub>", "s<sub>x</sub>")}, <code>b₀ = ȳ − b₁x̄</code>, biến giả song song, phần dư, điểm đòn bẩy.</div>
+        <div class="calc-card"><strong>Tuần 5–7 (CLO2):</strong> Xác suất toàn phần &amp; Bayes · Xung khắc vs Độc lập · Nhị thức, Siêu bội, Poisson · Kỳ vọng, Phương sai, phép biến đổi tuyến tính · Chuẩn, Đều, Mũ (không nhớ) · Chebyshev, WLLN &amp; CLT (<code>SE = </code>${frac("σ", mSqrt("n"))}).</div>
+        <div class="calc-card"><strong>Tuần 9–11 (CLO3):</strong> KTC <code>z / t</code> &amp; cỡ mẫu tối thiểu (làm tròn lên) · Bootstrap (<code>ddof=1</code>, percentile CI) · Hoán vị (dưới H₀) vs Bootstrap (quanh ước lượng) · Kiểm định 1 tỷ lệ (<code>SE₀</code>), 2 tỷ lệ (<code>p̂<sub>gộp</sub></code>), Paired t-test, <code>χ²</code> (kiểm tra <code>E ≥ 5</code>) · <code>Power = 1 − β</code>.</div>
+        <div class="calc-card"><strong>Tuần 12–15 (CLO4):</strong> Chuẩn hóa nhân quả (ATE) · Chọn mẫu cụm/tầng/SRS · Bệnh-chứng (<code>OR</code>) · Hồi quy bội (tương tác <code>x·D</code>, <code>R²<sub>hiệu chỉnh</sub></code> dùng <code>n − p − 1</code>, <code>VIF = </code>${frac(1, "1 − R<sub>j</sub>²")} cần <code>add_constant</code>) · Phân loại nhị phân (Precision, Recall, F1) &amp; Logistic (<code>e<sup>bⱼ</sup></code> nhân <strong>odds</strong>).</div>
+        <div class="trap-box"><strong>6 Bẫy Python/SciPy 2026:</strong> (1) <code>hypergeom.pmf(k, M, n, N)</code> · (2) <code>norm(loc=μ, scale=σ)</code> nhận SD không phải σ² · (3) <code>rng.exponential(scale=1/λ)</code> (truyền ${frac(1, "λ")}) · (4) <code>np.std(..., ddof=1)</code> · (5) <code>plotnine</code>: hằng số đặt ngoài <code>aes()</code> · (6) <code>VIF</code> bắt buộc <code>sm.add_constant(X)</code>.</div>
       </div>`;
   }
 }

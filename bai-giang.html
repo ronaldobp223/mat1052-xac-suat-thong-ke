@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAT1052 · Bài giảng theo tuần — Xác suất thống kê (UET)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a634f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='38' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --sky-top: #dceaf7;
+      --sky-mid: #edf4fb;
+      --sky-bot: #f7f9fc;
+      --paper: rgba(255, 255, 255, 0.92);
+      --paper-solid: #ffffff;
+      --surface-soft: #f2f7fc;
+      --surface-hover: #e5eff9;
+      --ink: #132730;
+      --muted: #4b6270;
+      --line: rgba(145, 174, 202, 0.42);
+      --line-strong: rgba(98, 134, 168, 0.56);
+
+      --primary: #1a634f;
+      --primary-dark: #114738;
+      --indigo: #4650c7;
+      --indigo-dark: #333ca8;
+      --tint: rgba(70, 80, 199, 0.11);
+      --pine-tint: rgba(26, 99, 79, 0.10);
+
+      --good: #147454;
+      --good-bg: rgba(20, 116, 84, 0.11);
+      --bad: #b82838;
+      --bad-bg: rgba(184, 40, 56, 0.10);
+      --warn: #9b6511;
+      --warn-bg: rgba(217, 149, 32, 0.14);
+
+      --topbar-bg: rgba(246, 250, 255, 0.90);
+      --shadow: 0 10px 28px rgba(24, 52, 82, 0.08);
+
+      --svg-bg: #f6fafe;
+      --svg-surface: #ffffff;
+      --svg-ink: #172b34;
+      --svg-muted: #526876;
+      --svg-axis: #b2c5d6;
+      --svg-grid: #e2ecf5;
+      --svg-primary: #4650c7;
+      --svg-primary-soft: #e6e8fc;
+      --svg-teal: #1e755c;
+      --svg-accent: #c4323f;
+      --svg-warn: #b47012;
+
+      --sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --math: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    }
+
+    html[data-theme="dark"] {
+      --sky-top: #050d17;
+      --sky-mid: #0a192b;
+      --sky-bot: #0c1f2e;
+      --paper: rgba(15, 29, 46, 0.88);
+      --paper-solid: #112136;
+      --surface-soft: rgba(22, 41, 64, 0.82);
+      --surface-hover: rgba(31, 56, 86, 0.92);
+      --ink: #eef5fc;
+      --muted: #9eb4ca;
+      --line: rgba(132, 180, 228, 0.20);
+      --line-strong: rgba(147, 197, 245, 0.36);
+
+      --primary: #37c399;
+      --primary-dark: #259c79;
+      --indigo: #8d96ff;
+      --indigo-dark: #adb3ff;
+      --tint: rgba(141, 150, 255, 0.16);
+      --pine-tint: rgba(55, 195, 153, 0.14);
+
+      --good: #3fd0a1;
+      --good-bg: rgba(55, 195, 153, 0.16);
+      --bad: #ff7a86;
+      --bad-bg: rgba(242, 100, 112, 0.16);
+      --warn: #f6c453;
+      --warn-bg: rgba(245, 196, 81, 0.16);
+
+      --topbar-bg: rgba(8, 19, 32, 0.90);
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+
+      --svg-bg: #0c1826;
+      --svg-surface: #122337;
+      --svg-ink: #eaf3fc;
+      --svg-muted: #9eb4ca;
+      --svg-axis: #4a6885;
+      --svg-grid: #1b314a;
+      --svg-primary: #8d96ff;
+      --svg-primary-soft: rgba(141, 150, 255, 0.18);
+      --svg-teal: #37c399;
+      --svg-accent: #ff7a86;
+      --svg-warn: #f6c453;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      line-height: 1.66;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 35%, var(--sky-bot) 100%) fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--indigo); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; cursor: pointer; }
+
+    /* =====================================================================
+       TRUE MATHEMATICAL TYPESETTING PRIMITIVES (.m-frac, .m-sqrt, .m-bar, .m-hat)
+       ===================================================================== */
+    .m-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-family: var(--math);
+      font-size: 0.94em;
+      line-height: 1.12;
+    }
+    .m-frac > .m-num {
+      display: block;
+      padding: 0 5px 2px;
+      border-bottom: 1.5px solid currentColor;
+      text-align: center;
+    }
+    .m-frac > .m-den {
+      display: block;
+      padding: 2px 5px 0;
+      text-align: center;
+    }
+    .formula-val .m-frac { font-size: 1em; line-height: 1.18; }
+
+    .m-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      font-family: var(--math);
+      margin: 0 3px;
+    }
+    .m-rad-svg {
+      width: 0.7em;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+    .m-sqrt > .m-rad-body {
+      border-top: 1.5px solid currentColor;
+      padding: 2px 5px 1px 2px;
+      margin-top: 0.6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .m-over {
+      position: relative;
+      display: inline-block;
+      font-family: var(--math);
+      font-style: italic;
+      padding: 0 1px;
+    }
+    .m-bar::before {
+      content: "";
+      position: absolute;
+      top: 0.08em;
+      left: 0.05em;
+      right: 0.05em;
+      border-top: 1.4px solid currentColor;
+    }
+    .m-bar.m-cap::before { top: 0.02em; }
+    .m-hat::before {
+      content: "^";
+      position: absolute;
+      top: -0.34em;
+      left: 50%;
+      transform: translateX(-50%) scaleX(1.15);
+      font-style: normal;
+      font-size: 0.84em;
+      line-height: 1;
+    }
+    .m-hat.m-hat-hi::before { top: -0.44em; }
+
+    .m-var { font-family: var(--math); font-style: italic; }
+    .m-sum {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 0.95;
+      font-family: var(--math);
+    }
+    .m-sum-sup, .m-sum-sub { font-size: 0.68em; min-height: 0.7em; }
+    .m-sum-sym { font-size: 1.25em; line-height: 1; }
+    .m-binom {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: var(--math);
+    }
+    .m-binom .m-paren { font-size: 1.65em; font-weight: 300; line-height: 1; }
+    .m-binom-col {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8em;
+      line-height: 1.05;
+      padding: 0 2px;
+    }
+    .py-inline {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--indigo);
+    }
+
+    /* =====================================================================
+       TOPBAR & PAGE LAYOUT
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .back-btn:hover { background: var(--tint); border-color: var(--indigo); text-decoration: none; }
+    .top-title { display: flex; flex-direction: column; }
+    .top-title strong { font-size: 15px; color: var(--ink); }
+    .top-title span { font-size: 12px; color: var(--muted); }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .week-select {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 260px;
+    }
+    .tool-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tool-btn:hover { border-color: var(--indigo); background: var(--tint); }
+
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .side-heading {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .toc-item:hover { border-color: var(--indigo); background: var(--tint); text-decoration: none; }
+    .toc-item.done { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+    .prog-track {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--indigo));
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       LESSON HERO, SVG VISUAL, CONTENT BLOCKS & INTERACTIVE EXERCISES
+       ===================================================================== */
+    .main-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 750;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .badge.clo { background: var(--tint); border-color: var(--indigo); color: var(--indigo); }
+    .badge.scope { background: var(--pine-tint); border-color: var(--primary); color: var(--primary); }
+
+    .hero-lesson h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(23px, 3vw, 31px);
+      line-height: 1.24;
+    }
+    .hero-sub { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .obj-list {
+      margin: 0 0 16px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: var(--pine-tint);
+      border-left: 4px solid var(--primary);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 14px;
+    }
+    .viz-wrap {
+      background: var(--svg-bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .viz-wrap svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
+
+    .section-card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--indigo);
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 8px;
+    }
+    .prose-block { margin: 0 0 12px; font-size: 15px; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 11px;
+      margin: 12px 0;
+    }
+    .formula-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .formula-name { font-size: 13px; font-weight: 800; color: var(--indigo); letter-spacing: 0.01em; }
+    .formula-val { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.75; overflow-x: auto; }
+    .formula-note { font-size: 12.8px; color: var(--muted); line-height: 1.45; }
+
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      background: var(--paper-solid);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th { background: var(--surface-soft); font-weight: 750; color: var(--ink); }
+
+    .worked-box {
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: var(--pine-tint);
+      border-left: 4px solid var(--primary);
+      margin: 12px 0;
+      font-size: 14.4px;
+      line-height: 1.75;
+    }
+    .trap-box {
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: var(--bad-bg);
+      border-left: 4px solid var(--bad);
+      margin: 12px 0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* Interactive Question Widgets (MCQ / Đúng-Sai / Trả lời ngắn) */
+    .practice-zone {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .practice-zone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .q-box {
+      background: var(--paper-solid);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .q-prompt { font-size: 14.8px; margin-bottom: 11px; line-height: 1.65; }
+    .mcq-list { display: flex; flex-direction: column; gap: 7px; }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 14.2px;
+      transition: all 0.14s;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--indigo); background: var(--tint); }
+    .mcq-opt.picked-right, .mcq-opt.reveal-right {
+      border-color: var(--good);
+      background: var(--good-bg);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .mcq-opt.picked-wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      color: var(--ink);
+    }
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tf-stmt {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: var(--surface-soft);
+    }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tf-text { flex: 1; min-width: 220px; font-size: 14.2px; line-height: 1.6; }
+    .tf-btns { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .tf-btn {
+      padding: 5px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tf-btn:hover { border-color: var(--indigo); }
+    .tf-btn.right { background: var(--good); border-color: var(--good); color: #fff; }
+    .tf-btn.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .stmt-explain {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13.4px;
+      line-height: 1.6;
+      background: var(--paper-solid);
+      border-left: 3px solid var(--good);
+    }
+    .stmt-explain.bad { border-left-color: var(--bad); }
+
+    .num-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .num-input {
+      width: 170px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .num-input:focus { outline: none; border-color: var(--indigo); }
+    .check-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 0;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 750;
+    }
+    .retry-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .explain-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--good-bg);
+      border-left: 3.5px solid var(--good);
+      font-size: 13.8px;
+      line-height: 1.75;
+    }
+    .explain-box.bad {
+      background: var(--bad-bg);
+      border-left-color: var(--bad);
+    }
+
+    .capstone-card {
+      border: 2px solid var(--indigo);
+      background: var(--paper);
+    }
+    .capstone-card h2 {
+      color: var(--primary);
+      border-bottom-color: var(--line-strong);
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-solid);
+      color: var(--ink);
+      font-size: 13.8px;
+      font-weight: 750;
+    }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      border: 0;
+      color: #fff;
+    }
+    .nav-btn:hover { text-decoration: none; filter: brightness(1.04); }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+    @media (max-width: 640px) {
+      html, body { overflow-x: clip; }
+      .layout { padding: 14px 12px 64px; }
+      .card { padding: 15px 14px; }
+      .formula-grid { grid-template-columns: 1fr; }
+      .main-col > * { min-width: 0; max-width: 100%; }
+      .topbar { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="back-btn" href="index.html#hoc">← Lộ trình 15 tuần</a>
+    <div class="top-title">
+      <strong id="topWeekTitle">MAT1052 · Bài giảng Tuần 01</strong>
+      <span id="topWeekSub">Học tương tác — vừa học vừa thực hành</span>
+    </div>
+  </div>
+  <div class="top-right">
+    <select id="lessonWeekJump" class="week-select" aria-label="Chuyển nhanh tuần học"></select>
+    <button class="tool-btn" id="themeBtn" onclick="toggleTheme()">🌙 Nền tối</button>
+    <a class="back-btn" href="on-tap.html" title="Mở phòng luyện đề GK & CK">🎯 Phòng luyện đề</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="card">
+      <h3 class="side-heading">Mục lục bài học</h3>
+      <div class="toc-list" id="tocList"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="side-heading">Tiến độ bài tuần này</h3>
+      <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:750;">
+        <span>Câu đã làm đúng</span>
+        <span id="progCountText">0 / 0</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progBarFill" style="width:0%"></div></div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="progHintText">Trả lời các câu xen kẽ và bài tập tổng hợp để hoàn thành tuần.</div>
+      <button class="retry-btn" style="width:100%; padding:7px;" onclick="resetWeekProgress()">↺ Làm lại toàn bộ bài tập tuần này</button>
+    </div>
+
+    <div class="card" style="padding:14px 16px;">
+      <details>
+        <summary style="cursor:pointer; font-size:13px; font-weight:750; color:var(--ink);">📂 Slide &amp; Bài tập PDF gốc (tùy chọn)</summary>
+        <div id="pdfLinksBox" style="margin-top:10px; display:flex; flex-direction:column; gap:6px; font-size:13px;"></div>
+      </details>
+    </div>
+  </aside>
+
+  <main class="main-col" id="lessonMain"></main>
+</div>
+
+<script src="hoc-lieu.js"></script>
+<script src="bai-giang-data.js"></script>
+<script>
+const STORAGE_KEY = "uet_mat1052_unified_noel_v1";
+const $ = id => document.getElementById(id);
+
+let appState = { theme: null, lessonProgress: {} };
+let currentWeek = 1;
+
+function loadAppState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) appState = { ...appState, ...JSON.parse(raw) };
+  } catch {}
+  if (!appState.theme) {
+    appState.theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  if (!appState.lessonProgress) appState.lessonProgress = {};
+}
+function saveAppState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", appState.theme);
+  $("themeBtn").textContent = appState.theme === "dark" ? "☀️ Nền sáng" : "🌙 Nền tối";
+}
+function toggleTheme() {
+  appState.theme = appState.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveAppState();
+}
+
+function getWeekProgress(w) {
+  if (!appState.lessonProgress[w]) appState.lessonProgress[w] = {};
+  return appState.lessonProgress[w];
+}
+
+function parseNum(raw) {
+  if (raw == null) return null;
+  let s = String(raw).trim();
+  if (!s) return null;
+  s = s.replace(/\s+/g, "").replace(/,/g, ".");
+  if (s.endsWith("%")) {
+    const v = Number(s.slice(0, -1));
+    return Number.isFinite(v) ? v / 100 : null;
+  }
+  if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(s)) {
+    const [a, b] = s.split("/").map(Number);
+    return Number.isFinite(a) && Number.isFinite(b) && b !== 0 ? a / b : null;
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function getAllQuestions(lesson) {
+  const qs = [];
+  lesson.sections.forEach(sec => (sec.checkpoint || []).forEach(q => qs.push(q)));
+  (lesson.capstone || []).forEach(q => qs.push(q));
+  return qs;
+}
+
+function isQuestionSolved(q, prog) {
+  const entry = prog[q.id];
+  if (!entry) return false;
+  if (q.type === "mcq") return entry.choice === q.ans;
+  if (q.type === "num") return !!entry.correct;
+  if (q.type === "tf") {
+    return Array.isArray(entry.stmts) && q.statements.every((st, i) => entry.stmts[i] === st.ans);
+  }
+  return false;
+}
+
+function renderProgressAndToc(lesson) {
+  const prog = getWeekProgress(lesson.w);
+  const allQs = getAllQuestions(lesson);
+  const solved = allQs.filter(q => isQuestionSolved(q, prog)).length;
+  const pct = allQs.length ? Math.round((solved / allQs.length) * 100) : 0;
+
+  $("progCountText").textContent = `${solved} / ${allQs.length} (${pct}%)`;
+  $("progBarFill").style.width = `${pct}%`;
+  $("progHintText").textContent = solved === allQs.length
+    ? "Tuyệt vời! Bạn đã hoàn thành toàn bộ bài tập tuần này."
+    : "Chọn đáp án để xem giải thích chi tiết ngay lập tức.";
+
+  const secItems = lesson.sections.map((sec, idx) => {
+    const secDone = (sec.checkpoint || []).every(q => isQuestionSolved(q, prog));
+    return `<a class="toc-item ${secDone ? "done" : ""}" href="#sec-${idx + 1}"><span>${idx + 1}. ${sec.title.split("·")[1]?.trim() || sec.title}</span><span>${secDone ? "✓" : "○"}</span></a>`;
+  }).join("");
+  const capDone = (lesson.capstone || []).every(q => isQuestionSolved(q, prog));
+  $("tocList").innerHTML = `
+    <a class="toc-item" href="#lesson-hero"><span>🎯 Mục tiêu &amp; Tổng quan</span><span>↓</span></a>
+    ${secItems}
+    <a class="toc-item ${capDone ? "done" : ""}" href="#lesson-capstone"><span>🏆 Bài tập Tổng hợp</span><span>${capDone ? "✓" : "○"}</span></a>
+  `;
+}
+
+function renderQuestionBox(q, prog) {
+  const saved = prog[q.id];
+  const typeLabel = q.type === "mcq" ? "Trắc nghiệm (chọn 1)" : (q.type === "tf" ? "Đúng / Sai từng ý" : "Trả lời ngắn");
+  const isOk = isQuestionSolved(q, prog);
+
+  let bodyHtml = "";
+  if (q.type === "mcq") {
+    const picked = saved ? saved.choice : null;
+    const answered = picked !== null && picked !== undefined;
+    const letters = ["A", "B", "C", "D"];
+    bodyHtml = `
+      <div class="mcq-list">
+        ${q.options.map((opt, idx) => {
+          let cls = "mcq-opt";
+          if (answered) {
+            if (idx === picked) cls += (idx === q.ans ? " picked-right" : " picked-wrong");
+            else if (idx === q.ans) cls += " reveal-right";
+          }
+          return `<button class="${cls}" onclick="pickMCQ('${q.id}', ${idx})"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+        }).join("")}
+      </div>
+      ${answered ? `
+        <div class="explain-box ${picked === q.ans ? "" : "bad"}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <strong>${picked === q.ans ? "✓ Chính xác!" : `✕ Chưa đúng (Đáp án đúng: ${letters[q.ans]})`}</strong>
+            <button class="retry-btn" onclick="retryQuestion('${q.id}')">↺ Làm lại</button>
+          </div>
+          <div>${q.explain}</div>
+        </div>
+      ` : ""}`;
+  } else if (q.type === "tf") {
+    const arr = (saved && Array.isArray(saved.stmts)) ? saved.stmts : [];
+    bodyHtml = q.statements.map((st, idx) => {
+      const val = arr[idx];
+      const hasVal = val === true || val === false;
+      const stmtRight = hasVal && val === st.ans;
+      return `
+        <div class="tf-stmt">
+          <div class="tf-row">
+            <div class="tf-text">${st.text}</div>
+            <div class="tf-btns">
+              <button class="tf-btn ${val === true ? (st.ans === true ? "right" : "wrong") : ""}" onclick="pickTF('${q.id}', ${idx}, true)">Đúng</button>
+              <button class="tf-btn ${val === false ? (st.ans === false ? "right" : "wrong") : ""}" onclick="pickTF('${q.id}', ${idx}, false)">Sai</button>
+            </div>
+          </div>
+          ${hasVal ? `<div class="stmt-explain ${stmtRight ? "" : "bad"}"><strong>${stmtRight ? "✓ Chính xác!" : `✕ Chưa đúng (Đáp án: ${st.ans ? "Đúng" : "Sai"})`}:</strong> ${st.why}</div>` : ""}
+        </div>`;
+    }).join("");
+  } else if (q.type === "num") {
+    const rawVal = saved ? (saved.raw || "") : "";
+    const checked = saved && saved.checked;
+    const parsedNow = rawVal ? parseNum(rawVal) : null;
+    bodyHtml = `
+      <div class="num-row">
+        <input class="num-input" id="inp-${q.id}" type="text" value="${String(rawVal).replace(/"/g, "&quot;")}" placeholder="VD: 0.75 hoặc 3/4" onkeydown="if(event.key==='Enter') checkNum('${q.id}')" />
+        ${q.unit ? `<span style="font-size:13.5px; color:var(--muted); font-weight:650;">${q.unit}</span>` : ""}
+        <button class="check-btn" onclick="checkNum('${q.id}')">Kiểm tra ngay ✓</button>
+        ${checked ? `<button class="retry-btn" onclick="retryQuestion('${q.id}')">↺ Nhập lại</button>` : ""}
+      </div>
+      ${checked ? `
+        <div class="explain-box ${saved.correct ? "" : "bad"}">
+          <strong>${saved.correct ? "✓ Chính xác!" : `✕ Chưa đúng (Bạn nhập: ${parsedNow !== null ? Number(parsedNow.toFixed(4)) : "chưa hợp lệ"} · Đáp án chuẩn: ${Number(q.ans.toFixed(4))})`}</strong>
+          <div style="margin-top:4px;">${q.explain}</div>
+        </div>
+      ` : ""}`;
+  }
+
+  return `
+    <div class="q-box" id="qbox-${q.id}">
+      <div class="q-meta">
+        <span class="badge">${typeLabel}</span>
+        ${isOk ? `<span class="badge" style="background:var(--good-bg); border-color:var(--good); color:var(--good);">✓ Đã đạt</span>` : ""}
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+      ${bodyHtml}
+    </div>`;
+}
+
+function renderBlock(blk) {
+  if (blk.type === "prose") return `<div class="prose-block">${blk.html}</div>`;
+  if (blk.type === "formulaGrid") {
+    return `<div class="formula-grid">${blk.items.map(it => `
+      <div class="formula-box">
+        <div class="formula-name">${it.name}</div>
+        <div class="formula-val">${it.formula}</div>
+        <div class="formula-note">${it.note}</div>
+      </div>`).join("")}</div>`;
+  }
+  if (blk.type === "table") {
+    return `<div class="table-wrap"><table class="data-table"><thead><tr>${blk.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${blk.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  if (blk.type === "worked") return `<div class="worked-box">${blk.html}</div>`;
+  if (blk.type === "trap") return `<div class="trap-box"><strong>⚠️ Cạm bẫy thường gặp:</strong> ${blk.html}</div>`;
+  return "";
+}
+
+function renderWeekLesson(w) {
+  const lesson = LESSONS_15[w - 1] || LESSONS_15[0];
+  currentWeek = lesson.w;
+  const tag = String(lesson.w).padStart(2, "0");
+  const prog = getWeekProgress(lesson.w);
+
+  document.title = `Tuần ${tag} · ${lesson.title} — MAT1052`;
+  $("topWeekTitle").textContent = `MAT1052 · Tuần ${tag} / 15`;
+  $("topWeekSub").textContent = lesson.title;
+  $("lessonWeekJump").value = String(lesson.w);
+
+  // PDF refs in collapsed sidebar drawer
+  if (typeof resources !== "undefined") {
+    const docs = resources.filter(p => p.includes("week" + tag) || p.includes("set_" + tag) || (lesson.w === 1 && p.includes("week00")));
+    $("pdfLinksBox").innerHTML = docs.length
+      ? docs.map(p => `<a href="${p}" target="_blank" rel="noopener">${p.split("/").pop()} ↗</a>`).join("")
+      : `<span style="color:var(--muted);">Tuần ôn tập giữa kỳ — không có PDF bài mới riêng.</span>`;
+  }
+
+  const heroHtml = `
+    <section class="card hero-lesson" id="lesson-hero">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="badge clo">TUẦN ${tag}</span>
+        <span class="badge">${lesson.clo}</span>
+        <span class="badge scope">${lesson.w <= 8 ? "Phạm vi Giữa kỳ + Cuối kỳ" : "Phạm vi Cuối kỳ"}</span>
+      </div>
+      <h1>${lesson.title}</h1>
+      <p class="hero-sub">${lesson.subtitle}</p>
+      <ul class="obj-list">${lesson.objectives.map(o => `<li>✓ ${o}</li>`).join("")}</ul>
+      <div class="viz-wrap">${WEEK_SVGS[lesson.w] || ""}</div>
+    </section>`;
+
+  const sectionsHtml = lesson.sections.map((sec, idx) => `
+    <section class="card section-card" id="sec-${idx + 1}">
+      <h2>${sec.title}</h2>
+      ${sec.blocks.map(renderBlock).join("")}
+      <div class="practice-zone">
+        <div class="practice-zone-head">
+          <span>✍️ Vừa học vừa làm — Luyện tập nhanh Phần ${idx + 1}</span>
+          <span style="font-size:12px; color:var(--muted);">Hiện đáp án &amp; giải thích ngay khi chọn</span>
+        </div>
+        ${sec.checkpoint.map(q => renderQuestionBox(q, prog)).join("")}
+      </div>
+    </section>`).join("");
+
+  const capAllSolved = lesson.capstone.filter(q => isQuestionSolved(q, prog)).length;
+  const capstoneHtml = `
+    <section class="card section-card capstone-card" id="lesson-capstone">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; border:0; padding:0;">🏆 Bài tập Tổng hợp Cuối Tuần ${tag}</h2>
+        <span class="badge clo">Đạt ${capAllSolved}/${lesson.capstone.length} câu</span>
+      </div>
+      <p style="font-size:14px; color:var(--muted); margin:6px 0 14px;">Kết hợp đủ 3 dạng: Trắc nghiệm · Đúng/Sai nhiều ý · Trả lời ngắn tính tay.</p>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        ${lesson.capstone.map(q => renderQuestionBox(q, prog)).join("")}
+      </div>
+    </section>`;
+
+  const prevBtn = lesson.w > 1 ? `<a class="nav-btn" href="bai-giang.html?tuan=${lesson.w - 1}">← Tuần ${lesson.w - 1}</a>` : `<span></span>`;
+  const nextBtn = lesson.w < 15 ? `<a class="nav-btn primary" href="bai-giang.html?tuan=${lesson.w + 1}">Học tiếp Tuần ${lesson.w + 1} →</a>` : `<a class="nav-btn primary" href="on-tap.html">🎯 Vào Phòng luyện đề CK →</a>`;
+  const navHtml = `<div class="bottom-nav">${prevBtn}<a class="nav-btn" href="index.html#hoc">Về lộ trình 15 tuần</a>${nextBtn}</div>`;
+
+  $("lessonMain").innerHTML = heroHtml + sectionsHtml + capstoneHtml + navHtml;
+  renderProgressAndToc(lesson);
+}
+
+function findQuestion(qId) {
+  const lesson = LESSONS_15[currentWeek - 1];
+  return getAllQuestions(lesson).find(q => q.id === qId);
+}
+
+function updateSingleQuestionDOM(qId) {
+  const lesson = LESSONS_15[currentWeek - 1];
+  const prog = getWeekProgress(currentWeek);
+  const q = findQuestion(qId);
+  const el = document.getElementById("qbox-" + qId);
+  if (el && q) el.outerHTML = renderQuestionBox(q, prog);
+  renderProgressAndToc(lesson);
+}
+
+function pickMCQ(qId, optIdx) {
+  const prog = getWeekProgress(currentWeek);
+  prog[qId] = { choice: optIdx };
+  saveAppState();
+  updateSingleQuestionDOM(qId);
+}
+
+function pickTF(qId, stmtIdx, boolVal) {
+  const prog = getWeekProgress(currentWeek);
+  const cur = prog[qId] && Array.isArray(prog[qId].stmts) ? [...prog[qId].stmts] : [];
+  cur[stmtIdx] = boolVal;
+  prog[qId] = { stmts: cur };
+  saveAppState();
+  updateSingleQuestionDOM(qId);
+}
+
+function checkNum(qId) {
+  const q = findQuestion(qId);
+  const inp = document.getElementById("inp-" + qId);
+  if (!q || !inp) return;
+  const raw = inp.value;
+  const val = parseNum(raw);
+  const ok = val !== null && Math.abs(val - q.ans) <= q.tol;
+  const prog = getWeekProgress(currentWeek);
+  prog[qId] = { raw, checked: true, correct: ok };
+  saveAppState();
+  updateSingleQuestionDOM(qId);
+}
+
+function retryQuestion(qId) {
+  const prog = getWeekProgress(currentWeek);
+  delete prog[qId];
+  saveAppState();
+  updateSingleQuestionDOM(qId);
+}
+
+function resetWeekProgress() {
+  appState.lessonProgress[currentWeek] = {};
+  saveAppState();
+  renderWeekLesson(currentWeek);
+}
+
+function bootstrap() {
+  loadAppState();
+  applyTheme();
+  $("lessonWeekJump").innerHTML = LESSONS_15.map(l => `<option value="${l.w}">Tuần ${l.w} · ${l.title}</option>`).join("");
+  $("lessonWeekJump").onchange = e => {
+    const w = Number(e.target.value);
+    const url = new URL(window.location.href);
+    url.searchParams.set("tuan", String(w));
+    window.history.pushState({}, "", url.toString());
+    renderWeekLesson(w);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  let w = Number(params.get("tuan") || params.get("w") || 1);
+  if (!Number.isFinite(w) || w < 1 || w > 15) w = 1;
+  renderWeekLesson(w);
+}
+
+bootstrap();
+</script>
+</body>
+</html>
